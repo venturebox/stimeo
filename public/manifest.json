@@ -1,0 +1,32 @@
+{
+  "name": "Biuro",
+  "short_name": "Biuro",
+  "description": "Mobilna aplikacja biurowa dla użytkowników Grupa ADK",
+  "start_url": "/app",
+  "scope": "/app",
+  "display": "standalone",
+  "display_override": ["standalone"],
+  "orientation": "portrait",
+  "background_color": "#4abbc3",
+  "theme_color": "#4abbc3",
+  "icons": [
+    {
+      "src": "/icon-biuro-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-biuro-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-biuro.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
