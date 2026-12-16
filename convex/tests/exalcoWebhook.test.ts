@@ -788,6 +788,8 @@ describe("Exalco Webhook Delivery Date Logic", () => {
     });
 
     const originalFetch = globalThis.fetch;
+    const originalSiteUrl = process.env.CONVEX_SITE_URL;
+    process.env.CONVEX_SITE_URL = "https://stimeo.example.convex.site";
     let fetchCalled = false;
     globalThis.fetch = (async () => {
       fetchCalled = true;
@@ -804,6 +806,11 @@ describe("Exalco Webhook Delivery Date Logic", () => {
       expect(fetchCalled).toBe(false);
     } finally {
       globalThis.fetch = originalFetch;
+      if (originalSiteUrl === undefined) {
+        delete process.env.CONVEX_SITE_URL;
+      } else {
+        process.env.CONVEX_SITE_URL = originalSiteUrl;
+      }
     }
   });
 
@@ -917,6 +924,8 @@ describe("Exalco Webhook Delivery Date Logic", () => {
     });
 
     const originalFetch = globalThis.fetch;
+    const originalSiteUrl = process.env.CONVEX_SITE_URL;
+    process.env.CONVEX_SITE_URL = "https://stimeo.example.convex.site";
     let capturedPayload: { notes?: string } | null = null;
     globalThis.fetch = (async (_url: RequestInfo | URL, init?: RequestInit) => {
       capturedPayload = JSON.parse(String(init?.body ?? "{}")) as { notes?: string };
@@ -943,6 +952,11 @@ describe("Exalco Webhook Delivery Date Logic", () => {
       expect(capturedPayload?.notes).not.toContain("📋 Specyfikacja produktów:");
     } finally {
       globalThis.fetch = originalFetch;
+      if (originalSiteUrl === undefined) {
+        delete process.env.CONVEX_SITE_URL;
+      } else {
+        process.env.CONVEX_SITE_URL = originalSiteUrl;
+      }
     }
   });
 
@@ -1154,6 +1168,8 @@ describe("Exalco Webhook Delivery Date Logic", () => {
       );
     }) as typeof fetch;
 
+    const originalSiteUrl = process.env.CONVEX_SITE_URL;
+    process.env.CONVEX_SITE_URL = "https://stimeo.example.convex.site";
     try {
       // Unauthenticated call must reject before calling fetch
       await expect(
@@ -1172,10 +1188,15 @@ describe("Exalco Webhook Delivery Date Logic", () => {
       expect(capturedBody).not.toBeNull();
       expect(capturedBody!.partnerUserName).toBe("Jan Kowalski");
       expect(capturedBody!.senderName).toBe("Jan Kowalski");
-      expect(capturedBody!.authorName).toBe("ADK Okna");
+      expect(capturedBody!.authorName).toBe("Jan Kowalski");
       expect(capturedHeaders?.["X-Partner-User"]).toBe(encodeURIComponent("Jan Kowalski"));
     } finally {
       globalThis.fetch = originalFetch;
+      if (originalSiteUrl === undefined) {
+        delete process.env.CONVEX_SITE_URL;
+      } else {
+        process.env.CONVEX_SITE_URL = originalSiteUrl;
+      }
     }
   });
 
@@ -1269,7 +1290,7 @@ describe("Exalco Webhook Delivery Date Logic", () => {
         notes: "Zaliczka 7 800 brutto",
         partnerUserName: "Łukasz Żółć",
         senderName: "Łukasz Żółć",
-        authorName: "ADK Okna",
+        authorName: "Łukasz Żółć",
       });
       expect(calls[0].headers["X-Partner-User"]).toBe(encodeURIComponent("Łukasz Żółć"));
 
@@ -1278,7 +1299,7 @@ describe("Exalco Webhook Delivery Date Logic", () => {
         notes: "Potwierdzam termin",
         partnerUserName: "m.nowak@adk.pl",
         senderName: "m.nowak@adk.pl",
-        authorName: "ADK Okna",
+        authorName: "m.nowak@adk.pl",
       });
 
       const order = await t.run(async (ctx) => ctx.db.get(orderId));

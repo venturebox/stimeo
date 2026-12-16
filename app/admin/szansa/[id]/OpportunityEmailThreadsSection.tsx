@@ -427,7 +427,12 @@ export default function OpportunityEmailThreadsSection({
           error.includes("not connected") ||
           error.includes("401");
 
-        const GMAIL_AUTH_URL = "https://fearless-firefly-85.eu-west-1.convex.site/api/gmail/auth";
+        const convexSiteUrl = (
+          process.env.NEXT_PUBLIC_CONVEX_SITE_URL ||
+          process.env.NEXT_PUBLIC_CONVEX_URL?.replace(".cloud", ".site") ||
+          ""
+        ).replace(/\/+$/, "");
+        const GMAIL_AUTH_URL = convexSiteUrl ? `${convexSiteUrl}/api/gmail/auth` : "";
 
         if (isAuthError) {
           return (
@@ -439,27 +444,29 @@ export default function OpportunityEmailThreadsSection({
               <p style={{ margin: 0, fontSize: 11.5, color: "#7F1D1D" }}>
                 Token odświeżania OAuth w Google wygasł lub został cofnięty. Wystarczy kliknąć poniższy przycisk, aby połączyć konto ponownym logowaniem w Google.
               </p>
-              <a
-                href={GMAIL_AUTH_URL}
-                target="_blank"
-                rel="noreferrer"
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: 6,
-                  background: "#DC2626",
-                  color: "#ffffff",
-                  fontWeight: 700,
-                  fontSize: 12,
-                  padding: "6px 12px",
-                  borderRadius: 6,
-                  textDecoration: "none",
-                  width: "fit-content",
-                  marginTop: 4,
-                }}
-              >
-                <ExternalLink size={14} /> Ponownie połącz konto Gmail (Zaloguj przez Google)
-              </a>
+              {GMAIL_AUTH_URL && (
+                <a
+                  href={GMAIL_AUTH_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: 6,
+                    background: "#DC2626",
+                    color: "#ffffff",
+                    fontWeight: 700,
+                    fontSize: 12,
+                    padding: "6px 12px",
+                    borderRadius: 6,
+                    textDecoration: "none",
+                    width: "fit-content",
+                    marginTop: 4,
+                  }}
+                >
+                  <ExternalLink size={14} /> Ponownie połącz konto Gmail (Zaloguj przez Google)
+                </a>
+              )}
             </div>
           );
         }

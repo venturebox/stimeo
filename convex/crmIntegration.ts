@@ -85,8 +85,10 @@ export const sendDeliveryOrderToCrm = action({
 
     let rawSiteUrl =
       process.env.CONVEX_SITE_URL ||
-      process.env.NEXT_PUBLIC_CONVEX_SITE_URL ||
-      "https://fearless-firefly-85.eu-west-1.convex.site";
+      process.env.NEXT_PUBLIC_CONVEX_SITE_URL;
+    if (!rawSiteUrl) {
+      throw new ConvexError("Brak konfiguracji CONVEX_SITE_URL na serwerze.");
+    }
     if (!rawSiteUrl.startsWith("http://") && !rawSiteUrl.startsWith("https://")) {
       rawSiteUrl = `https://${rawSiteUrl}`;
     }
@@ -109,7 +111,7 @@ export const sendDeliveryOrderToCrm = action({
       notes: notesCombined,
       partnerUserName,
       senderName: partnerUserName,
-      authorName: "ADK Okna",
+      authorName: partnerUserName || "Stimeo",
       webhookUrl,
       callbackUrl: webhookUrl,
     };
@@ -210,7 +212,7 @@ export const addNoteToCrmOrder = action({
         notes: args.noteText,
         partnerUserName,
         senderName: partnerUserName,
-        authorName: "ADK Okna",
+        authorName: partnerUserName || "Stimeo",
       }),
     });
 
