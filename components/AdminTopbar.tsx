@@ -39,7 +39,7 @@ export function AdminTopbar() {
     >
       <SidebarTrigger />
       <div style={{ fontSize: 12.5 }}>
-        <span style={{ color: "var(--text-mute)" }}>Stimeo</span>
+        <span style={{ color: "var(--text-mute)" }}>Szklane ogrody</span>
         <span style={{ margin: "0 6px", color: "var(--text-mute)", opacity: 0.5 }}>›</span>
         <span style={{ color: "var(--text-strong)", fontWeight: 600 }}>
           {getTitle(pathname)}

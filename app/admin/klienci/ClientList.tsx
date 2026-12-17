@@ -179,7 +179,13 @@ export default function ClientList({ viewConfig }: { viewConfig?: ViewConfig }) 
             {!isLoading && displayClients?.length === 0 && (
               <tr>
                 <td colSpan={6}>
-                  <CrmEmptyState message={searchQuery ? "Brak klientów spełniających kryteria wyszukiwania." : "Brak klientów. Dodaj pierwszego klienta."} />
+                  <CrmEmptyState
+                    message={
+                      clientFilter !== "all"
+                        ? "Brak klientów spełniających wybrany filtr."
+                        : "Brak klientów. Dodaj pierwszego klienta."
+                    }
+                  />
                 </td>
               </tr>
             )}

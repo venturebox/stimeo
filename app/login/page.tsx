@@ -78,7 +78,7 @@ export default function LoginPage() {
               color: "var(--text-strong, #111)",
             }}
           >
-            Stimeo
+            Szklane ogrody
           </h1>
           <p style={{ fontSize: 13, color: "var(--text-mute, #666)" }}>
             Zaloguj się, aby uzyskać dostęp do panelu.

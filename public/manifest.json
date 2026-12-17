@@ -1,6 +1,6 @@
 {
-  "name": "Stimeo",
-  "short_name": "Stimeo",
+  "name": "Szklane ogrody",
+  "short_name": "Szklane ogrody",
   "description": "Panel sprzedaży, ofert i zleceń",
   "start_url": "/admin/szanse",
   "scope": "/",

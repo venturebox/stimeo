@@ -24,9 +24,9 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "Stimeo — Panel sprzedaży, ofert i zleceń",
+  title: "Szklane ogrody — Panel sprzedaży, ofert i zleceń",
   description:
-    "Stimeo — system zarządzania szansami sprzedaży, ofertami CAD i zleceniami.",
+    "Szklane ogrody — system zarządzania szansami sprzedaży, ofertami CAD i zleceniami.",
   icons: {
     icon: "/favicon.jpg",
     shortcut: "/favicon.ico",
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
-    title: "Stimeo",
+    title: "Szklane ogrody",
   },
 };
 

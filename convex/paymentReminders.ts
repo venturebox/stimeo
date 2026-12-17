@@ -53,7 +53,7 @@ function buildEmail(params: {
     "W razie jakichkolwiek pytań dotyczących faktury pozostajemy do dyspozycji.",
     "",
     "Z poważaniem,",
-    "Grupa ADK",
+    "Szklane ogrody",
   ].join("\n");
 
   const htmlLines = [
@@ -72,7 +72,7 @@ function buildEmail(params: {
     "<br>",
     "W razie jakichkolwiek pytań dotyczących faktury pozostajemy do dyspozycji.",
     "<br>",
-    "Z poważaniem,<br>Grupa ADK",
+    "Z poważaniem,<br>Szklane ogrody",
   ];
   const body = htmlLines.join("<br>\n");
 

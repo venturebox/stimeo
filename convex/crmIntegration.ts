@@ -111,7 +111,7 @@ export const sendDeliveryOrderToCrm = action({
       notes: notesCombined,
       partnerUserName,
       senderName: partnerUserName,
-      authorName: partnerUserName || "Stimeo",
+      authorName: partnerUserName || "Szklane ogrody",
       webhookUrl,
       callbackUrl: webhookUrl,
     };
@@ -212,7 +212,7 @@ export const addNoteToCrmOrder = action({
         notes: args.noteText,
         partnerUserName,
         senderName: partnerUserName,
-        authorName: partnerUserName || "Stimeo",
+        authorName: partnerUserName || "Szklane ogrody",
       }),
     });
 

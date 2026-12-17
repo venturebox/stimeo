@@ -109,13 +109,13 @@ export const classifyThread = action({
           messages: [
             {
               role: "user",
-              content: `Jesteś asystentem firmy Grupa ADK (sprzedaż i montaż okien, drzwi, rolet, bram, żaluzji i zabudów tarasowych).
+              content: `Jesteś asystentem firmy Szklane ogrody (sprzedaż i montaż okien, drzwi, rolet, bram, żaluzji i zabudów tarasowych).
 
 Twoje zadanie: zdecyduj, czy poniższa wiadomość jest zapytaniem o ofertę lub wycenę od potencjalnego klienta.
 
 LEAD — odpowiedz tak, jeśli wiadomość zawiera:
 - prośbę o wycenę, kosztorys lub ofertę handlową
-- pytanie o cenę, dostępność lub montaż produktów ADK
+- pytanie o cenę, dostępność lub montaż produktów Szklane ogrody
 - zapytanie o okna, drzwi, rolety, bramy, żaluzje, zabudowę tarasową, ogrodzenia
 - prośbę o pomiar lub wizytę handlowca
 - kontakt w sprawie zakupu lub wymiany stolarki

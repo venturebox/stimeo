@@ -1134,7 +1134,7 @@ function OfertaPageContent() {
                     Nowa oferta dla szansy sprzedaży
                   </h3>
                   <span className="text-[11px] text-[#64748b] mt-0.5 block">
-                    Konfigurator CAD Stimeo
+                    Konfigurator CAD Szklane ogrody
                   </span>
                 </div>
               </div>

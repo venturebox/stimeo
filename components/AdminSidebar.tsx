@@ -298,7 +298,7 @@ export function AdminSidebar() {
           </span>
           {!collapsed && (
             <div>
-              <span className="block text-[13px] font-semibold text-white">Stimeo</span>
+              <span className="block text-[13px] font-semibold text-white">Szklane ogrody</span>
               <span className="block text-[10.5px] text-slate-400">Panel zarządzania</span>
             </div>
           )}
