@@ -22,7 +22,7 @@ const badgeVariants = tv({
       orange: "bg-orange-50 text-orange-900 ring-orange-500/30",
       violet: "bg-violet-50 text-violet-900 ring-violet-500/30",
       teal: "bg-teal-50 text-teal-900 ring-teal-500/30",
-      cyan: "bg-cyan-50 text-cyan-900 ring-cyan-500/30",
+      cyan: "bg-blue-50 text-blue-900 ring-blue-500/30",
     },
   },
   defaultVariants: {

@@ -33,15 +33,15 @@ export function VerticalPositionsList({
     <aside className="w-72 bg-white border-l border-[#e3e7ee] flex flex-col h-full text-[#1f2937] select-none overflow-hidden shrink-0">
       {/* Header */}
       <div className="h-10 bg-[#f8fafc] border-b border-[#e3e7ee] px-3 flex items-center justify-between text-xs font-bold text-[#0b1220]">
-        <span className="flex items-center gap-1.5 text-[#0e7490]">
-          <Layers size={14} className="text-[#4ABBC3]" /> Pozycje w ofercie ({items.length})
+        <span className="flex items-center gap-1.5 text-[#2c73ff]">
+          <Layers size={14} className="text-[#2c73ff]" /> Pozycje w ofercie ({items.length})
         </span>
         {onAddNew && !readOnly && (
           <button
             type="button"
             onClick={onAddNew}
             title="Dodaj nową pozycję"
-            className="p-1 rounded bg-white hover:bg-slate-50 text-[#0e7490] border border-[#d4dae3] shadow-2xs transition-colors"
+            className="p-1 rounded bg-white hover:bg-slate-50 text-[#2c73ff] border border-[#d4dae3] shadow-2xs transition-colors"
           >
             <Plus size={14} />
           </button>
@@ -98,7 +98,7 @@ export function VerticalPositionsList({
                 onClick={() => onSelectItem(it._id)}
                 className={`relative group rounded-lg p-2.5 transition-all cursor-pointer border ${
                   isActive
-                    ? "bg-[rgba(74,187,195,0.08)] border-[#4ABBC3] shadow-xs ring-1 ring-[#4ABBC3]"
+                    ? "bg-[rgba(44, 115, 255,0.08)] border-[#2c73ff] shadow-xs ring-1 ring-[#2c73ff]"
                     : "bg-white border-[#e3e7ee] hover:border-[#b9c2d0] hover:bg-[#fafbfd]"
                 }`}
               >
@@ -108,7 +108,7 @@ export function VerticalPositionsList({
                     <span
                       className={`w-5 h-5 rounded flex items-center justify-center text-[11px] font-mono font-bold shrink-0 ${
                         isActive
-                          ? "bg-[#4ABBC3] text-white"
+                          ? "bg-[#2c73ff] text-white"
                           : "bg-[#f3f5f8] text-[#4b5563] border border-[#d4dae3]"
                       }`}
                     >
@@ -116,7 +116,7 @@ export function VerticalPositionsList({
                     </span>
                     <span
                       className={`text-xs font-semibold truncate ${
-                        isActive ? "text-[#0e7490]" : "text-[#0b1220]"
+                        isActive ? "text-[#2c73ff]" : "text-[#0b1220]"
                       }`}
                       title={it.name}
                     >
@@ -125,7 +125,7 @@ export function VerticalPositionsList({
                   </div>
 
                   {isActive && (
-                    <CheckCircle2 size={13} className="text-[#4ABBC3] shrink-0" />
+                    <CheckCircle2 size={13} className="text-[#2c73ff] shrink-0" />
                   )}
                 </div>
 
@@ -212,14 +212,14 @@ export function VerticalPositionsList({
                         {isPergola6Posts && (
                           <rect x="58" y="9" width="4" height="44" fill="#29323d" stroke="#1e242b" strokeWidth="0.6" />
                         )}
-                        <rect x="3" y="3" width="9" height="9" fill="#0f172a" stroke="#4ABBC3" strokeWidth="0.8" />
-                        <rect x="108" y="3" width="9" height="9" fill="#0f172a" stroke="#4ABBC3" strokeWidth="0.8" />
-                        <rect x="3" y="50" width="9" height="9" fill="#0f172a" stroke="#4ABBC3" strokeWidth="0.8" />
-                        <rect x="108" y="50" width="9" height="9" fill="#0f172a" stroke="#4ABBC3" strokeWidth="0.8" />
+                        <rect x="3" y="3" width="9" height="9" fill="#0f172a" stroke="#2c73ff" strokeWidth="0.8" />
+                        <rect x="108" y="3" width="9" height="9" fill="#0f172a" stroke="#2c73ff" strokeWidth="0.8" />
+                        <rect x="3" y="50" width="9" height="9" fill="#0f172a" stroke="#2c73ff" strokeWidth="0.8" />
+                        <rect x="108" y="50" width="9" height="9" fill="#0f172a" stroke="#2c73ff" strokeWidth="0.8" />
                         {isPergola6Posts && (
                           <>
-                            <rect x="55.5" y="3" width="9" height="9" fill="#0f172a" stroke="#4ABBC3" strokeWidth="0.8" />
-                            <rect x="55.5" y="50" width="9" height="9" fill="#0f172a" stroke="#4ABBC3" strokeWidth="0.8" />
+                            <rect x="55.5" y="3" width="9" height="9" fill="#0f172a" stroke="#2c73ff" strokeWidth="0.8" />
+                            <rect x="55.5" y="50" width="9" height="9" fill="#0f172a" stroke="#2c73ff" strokeWidth="0.8" />
                           </>
                         )}
                       </g>
@@ -232,8 +232,8 @@ export function VerticalPositionsList({
                         ))}
                         <rect x="3" y="3" width="114" height="5" fill="#1e293b" />
                         <rect x="3" y="53" width="114" height="6" fill="#29323d" />
-                        <rect x="3" y="50" width="9" height="9" fill="#0f172a" stroke="#4ABBC3" strokeWidth="0.8" />
-                        <rect x="108" y="50" width="9" height="9" fill="#0f172a" stroke="#4ABBC3" strokeWidth="0.8" />
+                        <rect x="3" y="50" width="9" height="9" fill="#0f172a" stroke="#2c73ff" strokeWidth="0.8" />
+                        <rect x="108" y="50" width="9" height="9" fill="#0f172a" stroke="#2c73ff" strokeWidth="0.8" />
                       </g>
                     ) : !isTriangle && !isPergola && !isRoof && (/drzwi/i.test(it.name || "") || /drzwi/i.test(it.systemName || "")) ? (
                       <g>
@@ -250,9 +250,9 @@ export function VerticalPositionsList({
                         <rect x="41" y="2" width="38" height="58" fill="none" stroke="#dc2626" strokeWidth="0.8" />
                         <rect x="42" y="3" width="36" height="56" fill="#29323d" stroke="#1e242b" strokeWidth="0.8" />
                         <rect x="45" y="6" width="30" height="50" fill="#ffffff" />
-                        <line x1="55" y1="26" x2="65" y2="26" stroke="#0e7490" strokeWidth="1.4" />
-                        <line x1="60" y1="21" x2="60" y2="31" stroke="#0e7490" strokeWidth="1.4" />
-                        <text x="60" y="46" fill="#0e7490" fontSize="9.5" fontWeight="800" textAnchor="middle">FIX</text>
+                        <line x1="55" y1="26" x2="65" y2="26" stroke="#2c73ff" strokeWidth="1.4" />
+                        <line x1="60" y1="21" x2="60" y2="31" stroke="#2c73ff" strokeWidth="1.4" />
+                        <text x="60" y="46" fill="#2c73ff" fontSize="9.5" fontWeight="800" textAnchor="middle">FIX</text>
                       </g>
                     ) : (
                       <>
@@ -343,7 +343,7 @@ export function VerticalPositionsList({
 
                 {/* Bottom Row: Price & Actions */}
                 <div className="flex items-center justify-between pt-1 border-t border-[#e3e7ee] text-xs">
-                  <span className="font-mono font-bold text-[#0e7490]">
+                  <span className="font-mono font-bold text-[#2c73ff]">
                     {price.toLocaleString("pl-PL")} zł{" "}
                     <span className="text-[10px] text-[#7c8597] font-normal">netto</span>
                   </span>

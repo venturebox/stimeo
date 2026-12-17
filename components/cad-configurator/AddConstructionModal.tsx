@@ -125,7 +125,7 @@ export function AddConstructionModal({
 
   return (
     <div
-      className="fixed inset-0 bg-[#0b1220]/50 backdrop-blur-xs z-50 flex items-center justify-center p-4"
+      className="fixed inset-0 bg-[#0b1220]/50 z-50 flex items-center justify-center p-4"
       onClick={handleClose}
     >
       <div
@@ -135,8 +135,8 @@ export function AddConstructionModal({
         {/* Header */}
         <div className="px-6 py-4 border-b border-[#e3e7ee] flex items-center justify-between bg-[#f8fafc] shrink-0">
           <div className="flex items-center gap-2.5">
-            <div className="p-1.5 bg-[rgba(74,187,195,0.12)] text-[#0e7490] rounded-md border border-[rgba(74,187,195,0.3)]">
-              <Layers size={18} className="text-[#4ABBC3]" />
+            <div className="p-1.5 bg-[rgba(44, 115, 255,0.12)] text-[#2c73ff] rounded-md border border-[rgba(44, 115, 255,0.3)]">
+              <Layers size={18} className="text-[#2c73ff]" />
             </div>
             <div>
               <h3 className="text-sm font-bold text-[#0b1220]">
@@ -170,7 +170,7 @@ export function AddConstructionModal({
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Szukaj konstrukcji po nazwie, kodzie, systemie lub szkle..."
-              className="w-full bg-[#f8fafc] hover:bg-white focus:bg-white border border-[#d4dae3] focus:border-[#4ABBC3] rounded-lg pl-9 pr-8 py-2 text-xs text-[#0b1220] focus:ring-2 focus:ring-[#4ABBC3]/20 focus:outline-none transition-all placeholder:text-[#94a3b8]"
+              className="w-full bg-[#f8fafc] hover:bg-white focus:bg-white border border-[#d4dae3] focus:border-[#2c73ff] rounded-lg pl-9 pr-8 py-2 text-xs text-[#0b1220] focus:ring-2 focus:ring-[#2c73ff]/20 focus:outline-none transition-all placeholder:text-[#94a3b8]"
             />
             {search && (
               <button
@@ -188,7 +188,7 @@ export function AddConstructionModal({
             </span>
             <div className="flex items-center gap-3">
               {search && (
-                <span className="text-[#0e7490] font-semibold">
+                <span className="text-[#2c73ff] font-semibold">
                   Filtrowanie: &quot;{search}&quot;
                 </span>
               )}
@@ -217,7 +217,7 @@ export function AddConstructionModal({
                       });
                     }
                   }}
-                  className="text-[#0e7490] hover:underline font-sans font-semibold cursor-pointer"
+                  className="text-[#2c73ff] hover:underline font-sans font-semibold cursor-pointer"
                 >
                   {filteredTemplates.every((t) => (selectedMap[t._id] || 0) > 0)
                     ? "Odznacz widoczne"
@@ -306,7 +306,7 @@ export function AddConstructionModal({
                   onClick={() => toggleTemplate(tpl._id)}
                   className={`group rounded-lg p-3 transition-all cursor-pointer flex items-center justify-between gap-3.5 border ${
                     isSelected
-                      ? "bg-[#f0fdff] border-[#4ABBC3] ring-2 ring-[#4ABBC3]/20 shadow-xs"
+                      ? "bg-[#f0fdff] border-[#2c73ff] ring-2 ring-[#2c73ff]/20 shadow-xs"
                       : "bg-white hover:bg-[#fafbfd] border-[#e3e7ee] hover:border-[#cbd5e1] shadow-2xs"
                   }`}
                 >
@@ -314,8 +314,8 @@ export function AddConstructionModal({
                   <div
                     className={`w-5 h-5 rounded-md flex items-center justify-center shrink-0 border transition-colors ${
                       isSelected
-                        ? "bg-[#0e7490] border-[#0e7490] text-white"
-                        : "bg-white border-[#cbd5e1] group-hover:border-[#4ABBC3]"
+                        ? "bg-[#2c73ff] border-[#2c73ff] text-white"
+                        : "bg-white border-[#cbd5e1] group-hover:border-[#2c73ff]"
                     }`}
                   >
                     {isSelected && <Check size={13} strokeWidth={3} />}
@@ -325,8 +325,8 @@ export function AddConstructionModal({
                   <div
                     className={`w-24 h-16 bg-white rounded border flex items-center justify-center p-1 shrink-0 transition-colors shadow-2xs ${
                       isSelected
-                        ? "border-[#4ABBC3]"
-                        : "border-[#cbd5e1] group-hover:border-[#4ABBC3]"
+                        ? "border-[#2c73ff]"
+                        : "border-[#cbd5e1] group-hover:border-[#2c73ff]"
                     }`}
                   >
                     <svg
@@ -418,14 +418,14 @@ export function AddConstructionModal({
                           {isPergola6Posts && (
                             <rect x="67.5" y="10" width="5" height="50" fill="#29323d" stroke="#1e242b" strokeWidth="0.7" />
                           )}
-                          <rect x="3" y="3" width="10" height="10" fill="#0f172a" stroke="#4ABBC3" strokeWidth="1" />
-                          <rect x="127" y="3" width="10" height="10" fill="#0f172a" stroke="#4ABBC3" strokeWidth="1" />
-                          <rect x="3" y="57" width="10" height="10" fill="#0f172a" stroke="#4ABBC3" strokeWidth="1" />
-                          <rect x="127" y="57" width="10" height="10" fill="#0f172a" stroke="#4ABBC3" strokeWidth="1" />
+                          <rect x="3" y="3" width="10" height="10" fill="#0f172a" stroke="#2c73ff" strokeWidth="1" />
+                          <rect x="127" y="3" width="10" height="10" fill="#0f172a" stroke="#2c73ff" strokeWidth="1" />
+                          <rect x="3" y="57" width="10" height="10" fill="#0f172a" stroke="#2c73ff" strokeWidth="1" />
+                          <rect x="127" y="57" width="10" height="10" fill="#0f172a" stroke="#2c73ff" strokeWidth="1" />
                           {isPergola6Posts && (
                             <>
-                              <rect x="65" y="3" width="10" height="10" fill="#0f172a" stroke="#4ABBC3" strokeWidth="1" />
-                              <rect x="65" y="57" width="10" height="10" fill="#0f172a" stroke="#4ABBC3" strokeWidth="1" />
+                              <rect x="65" y="3" width="10" height="10" fill="#0f172a" stroke="#2c73ff" strokeWidth="1" />
+                              <rect x="65" y="57" width="10" height="10" fill="#0f172a" stroke="#2c73ff" strokeWidth="1" />
                             </>
                           )}
                         </g>
@@ -438,8 +438,8 @@ export function AddConstructionModal({
                           ))}
                           <rect x="3" y="3" width="134" height="6" fill="#1e293b" />
                           <rect x="3" y="60" width="134" height="7" fill="#29323d" />
-                          <rect x="3" y="57" width="10" height="10" fill="#0f172a" stroke="#4ABBC3" strokeWidth="1" />
-                          <rect x="127" y="57" width="10" height="10" fill="#0f172a" stroke="#4ABBC3" strokeWidth="1" />
+                          <rect x="3" y="57" width="10" height="10" fill="#0f172a" stroke="#2c73ff" strokeWidth="1" />
+                          <rect x="127" y="57" width="10" height="10" fill="#0f172a" stroke="#2c73ff" strokeWidth="1" />
                         </g>
                       ) : isDoubleDoor ? (
                         <g>
@@ -456,9 +456,9 @@ export function AddConstructionModal({
                           <rect x="48" y="2" width="44" height="66" fill="none" stroke="#dc2626" strokeWidth="1" />
                           <rect x="49" y="3" width="42" height="64" fill="#29323d" stroke="#1e242b" strokeWidth="1" />
                           <rect x="52.5" y="6.5" width="35" height="57" fill="#ffffff" />
-                          <line x1="64" y1="29" x2="76" y2="29" stroke="#0e7490" strokeWidth="1.5" />
-                          <line x1="70" y1="23" x2="70" y2="35" stroke="#0e7490" strokeWidth="1.5" />
-                          <text x="70" y="51" fill="#0e7490" fontSize="10" fontWeight="800" textAnchor="middle">FIX</text>
+                          <line x1="64" y1="29" x2="76" y2="29" stroke="#2c73ff" strokeWidth="1.5" />
+                          <line x1="70" y1="23" x2="70" y2="35" stroke="#2c73ff" strokeWidth="1.5" />
+                          <text x="70" y="51" fill="#2c73ff" fontSize="10" fontWeight="800" textAnchor="middle">FIX</text>
                         </g>
                       ) : (
                         <>
@@ -537,10 +537,10 @@ export function AddConstructionModal({
                   {/* Center: Details */}
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 mb-1">
-                      <span className="text-[10px] font-mono font-bold text-[#0e7490] bg-[rgba(74,187,195,0.12)] border border-[rgba(74,187,195,0.25)] px-1.5 py-0.2 rounded shrink-0">
+                      <span className="text-[10px] font-mono font-bold text-[#2c73ff] bg-[rgba(44, 115, 255,0.12)] border border-[rgba(44, 115, 255,0.25)] px-1.5 py-0.2 rounded shrink-0">
                         {tpl.code}
                       </span>
-                      <h4 className="font-bold text-xs text-[#0b1220] group-hover:text-[#0e7490] transition-colors truncate">
+                      <h4 className="font-bold text-xs text-[#0b1220] group-hover:text-[#2c73ff] transition-colors truncate">
                         {tpl.name}
                       </h4>
                       {tpl.category && (
@@ -556,7 +556,7 @@ export function AddConstructionModal({
                       </span>
                       {tpl.defaultFillType && (
                         <span>
-                          Szkło: <strong className="text-[#0e7490]">{tpl.defaultFillType}</strong>
+                          Szkło: <strong className="text-[#2c73ff]">{tpl.defaultFillType}</strong>
                         </span>
                       )}
                       {tpl.defaultColor && (
@@ -584,7 +584,7 @@ export function AddConstructionModal({
                     ) : null}
 
                     {isSelected ? (
-                      <div className="inline-flex items-center rounded-lg border border-[#4ABBC3] bg-white shadow-2xs overflow-hidden">
+                      <div className="inline-flex items-center rounded-lg border border-[#2c73ff] bg-white shadow-2xs overflow-hidden">
                         <button
                           type="button"
                           onClick={() => updateQuantity(tpl._id, -1)}
@@ -593,7 +593,7 @@ export function AddConstructionModal({
                         >
                           <Minus size={12} />
                         </button>
-                        <span className="px-2.5 text-xs font-mono font-bold text-[#0e7490] min-w-[28px] text-center">
+                        <span className="px-2.5 text-xs font-mono font-bold text-[#2c73ff] min-w-[28px] text-center">
                           {qty}
                         </span>
                         <button
@@ -609,7 +609,7 @@ export function AddConstructionModal({
                       <button
                         type="button"
                         onClick={() => toggleTemplate(tpl._id)}
-                        className="btn ghost border border-[#d4dae3] hover:border-[#4ABBC3] hover:text-[#0e7490] flex items-center gap-1"
+                        className="btn ghost border border-[#d4dae3] hover:border-[#2c73ff] hover:text-[#2c73ff] flex items-center gap-1"
                         style={{ padding: "5px 11px", fontSize: 11.5 }}
                       >
                         <Plus size={13} />
@@ -644,7 +644,7 @@ export function AddConstructionModal({
                     <span className="text-slate-300">·</span>
                     <span className="text-[#475569]">
                       Suma netto:{" "}
-                      <strong className="text-[#0e7490] font-mono">
+                      <strong className="text-[#2c73ff] font-mono">
                         {totalSelectedPriceNet.toLocaleString("pl-PL")} zł
                       </strong>
                     </span>

@@ -472,7 +472,7 @@ export default function UsersAdminPage() {
                         <div className="flex items-center gap-1">
                           <input
                             type="color"
-                            defaultValue={u.color ?? "#50253F"}
+                            defaultValue={u.color ?? "#2c73ff"}
                             onChange={(e) => {
                               void setColor({ userId: u._id, color: e.target.value });
                             }}

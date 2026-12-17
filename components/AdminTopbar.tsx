@@ -6,21 +6,15 @@ import { UserMenu } from "@/components/UserMenu"
 import { NotificationBell } from "@/components/NotificationBell"
 
 const ROUTE_LABELS: Record<string, string> = {
-  "/admin": "Klienci",
-  "/admin/dashboard": "Dashboard",
+  "/admin/szanse": "Szansa sprzedaży",
+  "/admin/szansa/nowa": "Nowa szansa sprzedaży",
   "/admin/panel": "Zlecenia",
-  "/admin/zamowienia": "Lista zleceń",
-  "/admin/finanse": "Finanse",
-  "/admin/faktury": "Faktury",
-  "/admin/wydatki": "Wydatki",
-  "/admin/reklamacje": "Reklamacje",
-  "/admin/mail": "Mail",
+  "/admin/klienci": "Klienci",
   "/admin/szablony": "Szablony",
-  "/admin/dokumenty": "Dokumenty",
   "/admin/ustawienia": "Ustawienia",
+  "/admin/ustawienia/uzytkownicy": "Użytkownicy",
+  "/admin/ustawienia/konto": "Moje konto",
   "/admin/konfiguracje": "Konfiguracje",
-  "/admin/logi": "Logi systemu",
-  "/admin/nowy": "Nowy klient",
   "/admin/oferta": "Oferty & Konfigurator CAD",
   "/admin/oferta/cenniki": "Cenniki zabudowy i zadaszeń",
 }
@@ -39,14 +33,13 @@ export function AdminTopbar() {
     <header
       className="sticky top-0 z-20 flex h-[52px] items-center gap-3 border-b px-4 shrink-0"
       style={{
-        background: "rgba(246,247,249,0.92)",
-        backdropFilter: "blur(8px)",
+        background: "var(--panel)",
         borderColor: "var(--line)",
       }}
     >
       <SidebarTrigger />
       <div style={{ fontSize: 12.5 }}>
-        <span style={{ color: "var(--text-mute)" }}>ADK</span>
+        <span style={{ color: "var(--text-mute)" }}>Stimeo</span>
         <span style={{ margin: "0 6px", color: "var(--text-mute)", opacity: 0.5 }}>›</span>
         <span style={{ color: "var(--text-strong)", fontWeight: 600 }}>
           {getTitle(pathname)}

@@ -191,7 +191,7 @@ export function CrmTab() {
               </span>
 
               {s.isCore ? (
-                <span className="w-7 shrink-0 text-center text-[11px] text-slate-300" title="Status bazowy — nie można usunąć">🔒</span>
+                <span className="w-7 shrink-0 text-center text-[10px] font-medium text-slate-400" title="Status bazowy — nie można usunąć">Stały</span>
               ) : (
                 <button
                   type="button"

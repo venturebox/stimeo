@@ -419,7 +419,6 @@ export default function OpportunityDetailPage({
           flexWrap: "wrap",
         }}>
           <div style={{ display: "flex", alignItems: "center", gap: 10, fontSize: 13.5, fontWeight: 600, color: "#92400e" }}>
-            <span style={{ fontSize: 18 }}>ℹ️</span>
             <span>Ta szansa została już przekonwertowana do zlecenia. Możesz nadal przeglądać jej dane i historię.</span>
           </div>
           {opp.convertedOrder ? (
@@ -472,7 +471,7 @@ export default function OpportunityDetailPage({
             alignItems: "center",
             justifyContent: "space-between",
             padding: "10px 16px",
-            background: "#4abbc3",
+            background: "#2c73ff",
             borderBottom: "1px solid rgba(11, 18, 32, 0.15)",
           }}
         >
@@ -815,15 +814,15 @@ export default function OpportunityDetailPage({
                   fontWeight: 700,
                   padding: "5px 14px",
                   borderRadius: 8,
-                  background: "linear-gradient(135deg, #0f172a 0%, #1e293b 100%)",
+                  background: "#0f172a",
                   color: "#ffffff",
-                  border: "1px solid rgba(74, 187, 195, 0.4)",
+                  border: "1px solid rgba(44, 115, 255, 0.4)",
                   cursor: "pointer",
                   boxShadow: "0 2px 6px rgba(14, 116, 144, 0.2)",
                 }}
                 title="Utwórz pierwszą ofertę CAD dla tej szansy"
               >
-                <Layers size={14} style={{ color: "#4ABBC3" }} />
+                <Layers size={14} style={{ color: "#2c73ff" }} />
                 <span>{creatingOffer ? "Tworzenie..." : "Utwórz ofertę"}</span>
                 <ArrowRight size={13} style={{ opacity: 0.85 }} />
               </button>
@@ -1243,7 +1242,7 @@ export default function OpportunityDetailPage({
                 padding: "8px 10px",
                 borderRadius: 8,
                 background: "var(--accent-soft)",
-                border: "1px solid rgba(74, 187, 195, 0.25)",
+                border: "1px solid rgba(44, 115, 255, 0.25)",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "space-between",

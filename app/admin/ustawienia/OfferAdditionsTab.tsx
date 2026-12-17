@@ -9,7 +9,6 @@ import {
   Plus,
   Pencil,
   Trash2,
-  Sparkles,
   Search,
   CheckCircle2,
   XCircle,
@@ -166,8 +165,8 @@ export function OfferAdditionsTab() {
       {/* Nagłówek sekcji */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 rounded-xl border border-slate-200 shadow-2xs">
         <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-lg bg-[rgba(74,187,195,0.12)] text-[#0e7490] border border-[rgba(74,187,195,0.25)]">
-            <PackagePlus size={22} className="text-[#4ABBC3]" />
+          <div className="p-2.5 rounded-lg bg-[rgba(44, 115, 255,0.12)] text-[#2c73ff] border border-[rgba(44, 115, 255,0.25)]">
+            <PackagePlus size={22} className="text-[#2c73ff]" />
           </div>
           <div>
             <h1 className="text-base font-bold text-slate-900">
@@ -187,7 +186,7 @@ export function OfferAdditionsTab() {
               disabled={isSeeding}
               className="px-3 py-2 text-xs font-semibold text-amber-700 bg-amber-50 hover:bg-amber-100 border border-amber-200 rounded-lg flex items-center gap-1.5 transition-colors cursor-pointer shadow-2xs"
             >
-              {isSeeding ? <Loader2 size={14} className="animate-spin" /> : <Sparkles size={14} />}
+              {isSeeding ? <Loader2 size={14} className="animate-spin" /> : <Plus size={14} />}
               <span>Zainicjuj przykładowe dodatki</span>
             </button>
           )}
@@ -195,7 +194,7 @@ export function OfferAdditionsTab() {
           <button
             type="button"
             onClick={handleOpenCreate}
-            className="px-4 py-2 text-xs font-bold text-white bg-[#0e7490] hover:bg-[#085a70] rounded-lg flex items-center gap-2 transition-colors cursor-pointer shadow-xs"
+            className="px-4 py-2 text-xs font-bold text-white bg-[#2c73ff] hover:bg-[#085a70] rounded-lg flex items-center gap-2 transition-colors cursor-pointer shadow-xs"
           >
             <Plus size={15} strokeWidth={2.5} />
             <span>Dodaj do katalogu</span>
@@ -212,7 +211,7 @@ export function OfferAdditionsTab() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Szukaj dodatku..."
-            className="w-full pl-9 pr-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-md focus:outline-none focus:border-[#4ABBC3] focus:bg-white"
+            className="w-full pl-9 pr-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-md focus:outline-none focus:border-[#2c73ff] focus:bg-white"
           />
         </div>
 
@@ -223,7 +222,7 @@ export function OfferAdditionsTab() {
               onClick={() => setSelectedCategory("all")}
               className={`px-2.5 py-1 text-xs rounded-md font-medium transition-colors cursor-pointer whitespace-nowrap ${
                 selectedCategory === "all"
-                  ? "bg-[#0e7490] text-white"
+                  ? "bg-[#2c73ff] text-white"
                   : "bg-slate-100 text-slate-600 hover:bg-slate-200"
               }`}
             >
@@ -238,7 +237,7 @@ export function OfferAdditionsTab() {
                   onClick={() => setSelectedCategory(cat)}
                   className={`px-2.5 py-1 text-xs rounded-md font-medium transition-colors cursor-pointer whitespace-nowrap ${
                     selectedCategory === cat
-                      ? "bg-[#0e7490] text-white"
+                      ? "bg-[#2c73ff] text-white"
                       : "bg-slate-100 text-slate-600 hover:bg-slate-200"
                   }`}
                 >
@@ -254,7 +253,7 @@ export function OfferAdditionsTab() {
       <div className="bg-white rounded-xl border border-slate-200 shadow-2xs overflow-hidden">
         {templates === undefined ? (
           <div className="py-12 flex items-center justify-center text-xs text-slate-400 gap-2">
-            <Loader2 size={16} className="animate-spin text-[#0e7490]" />
+            <Loader2 size={16} className="animate-spin text-[#2c73ff]" />
             <span>Ładowanie katalogu...</span>
           </div>
         ) : filtered.length === 0 ? (
@@ -340,7 +339,7 @@ export function OfferAdditionsTab() {
                         <button
                           type="button"
                           onClick={() => handleOpenEdit(t)}
-                          className="p-1 text-slate-400 hover:text-[#0e7490] hover:bg-slate-100 rounded transition-colors cursor-pointer"
+                          className="p-1 text-slate-400 hover:text-[#2c73ff] hover:bg-slate-100 rounded transition-colors cursor-pointer"
                           title="Edytuj"
                         >
                           <Pencil size={13} />
@@ -365,11 +364,11 @@ export function OfferAdditionsTab() {
 
       {/* Modal dodawania / edycji szablonu */}
       {isModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-xs">
-          <div className="bg-white rounded-xl shadow-xl border border-slate-200 w-full max-w-lg overflow-hidden animate-in fade-in zoom-in-95 duration-150">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40">
+          <div className="bg-white rounded-xl shadow-lg border border-slate-200 w-full max-w-lg overflow-hidden">
             <div className="flex items-center justify-between px-5 py-4 border-b border-slate-100 bg-slate-50/70">
               <div className="flex items-center gap-2">
-                <PackagePlus size={18} className="text-[#0e7490]" />
+                <PackagePlus size={18} className="text-[#2c73ff]" />
                 <h3 className="font-bold text-sm text-slate-900">
                   {editingId ? "Edycja szablonu dodatku" : "Nowy szablon dodatku w katalogu"}
                 </h3>
@@ -394,7 +393,7 @@ export function OfferAdditionsTab() {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="np. Zamek hakowy z kluczem"
-                  className="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-none focus:border-[#4ABBC3]"
+                  className="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-none focus:border-[#2c73ff]"
                 />
               </div>
 
@@ -408,7 +407,7 @@ export function OfferAdditionsTab() {
                     value={category}
                     onChange={(e) => setCategory(e.target.value)}
                     placeholder="np. Zamki i pochwyty"
-                    className="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-none focus:border-[#4ABBC3]"
+                    className="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-none focus:border-[#2c73ff]"
                   />
                 </div>
                 <div>
@@ -418,7 +417,7 @@ export function OfferAdditionsTab() {
                   <select
                     value={unit}
                     onChange={(e) => setUnit(e.target.value)}
-                    className="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-none focus:border-[#4ABBC3] bg-white cursor-pointer"
+                    className="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-none focus:border-[#2c73ff] bg-white cursor-pointer"
                   >
                     <option value="szt.">szt. (sztuka)</option>
                     <option value="kpl.">kpl. (komplet)</option>
@@ -441,7 +440,7 @@ export function OfferAdditionsTab() {
                     value={defaultPriceNet || ""}
                     onChange={(e) => setDefaultPriceNet(parseFloat(e.target.value) || 0)}
                     placeholder="0"
-                    className="w-full px-2.5 py-1.5 text-xs font-mono font-bold text-slate-900 border border-slate-200 rounded-md bg-white focus:outline-none focus:border-[#4ABBC3]"
+                    className="w-full px-2.5 py-1.5 text-xs font-mono font-bold text-slate-900 border border-slate-200 rounded-md bg-white focus:outline-none focus:border-[#2c73ff]"
                   />
                 </div>
                 <div>
@@ -455,7 +454,7 @@ export function OfferAdditionsTab() {
                     value={defaultCostNet || ""}
                     onChange={(e) => setDefaultCostNet(parseFloat(e.target.value) || 0)}
                     placeholder="0"
-                    className="w-full px-2.5 py-1.5 text-xs font-mono text-slate-700 border border-slate-200 rounded-md bg-white focus:outline-none focus:border-[#4ABBC3]"
+                    className="w-full px-2.5 py-1.5 text-xs font-mono text-slate-700 border border-slate-200 rounded-md bg-white focus:outline-none focus:border-[#2c73ff]"
                   />
                 </div>
               </div>
@@ -474,7 +473,7 @@ export function OfferAdditionsTab() {
                       setDefaultInstallationPriceNet(parseFloat(e.target.value) || 0)
                     }
                     placeholder="0"
-                    className="w-full px-2.5 py-1.5 text-xs font-mono text-slate-900 border border-slate-200 rounded-md bg-white focus:outline-none focus:border-[#4ABBC3]"
+                    className="w-full px-2.5 py-1.5 text-xs font-mono text-slate-900 border border-slate-200 rounded-md bg-white focus:outline-none focus:border-[#2c73ff]"
                   />
                 </div>
                 <div>
@@ -490,7 +489,7 @@ export function OfferAdditionsTab() {
                       setDefaultInstallationCostNet(parseFloat(e.target.value) || 0)
                     }
                     placeholder="0"
-                    className="w-full px-2.5 py-1.5 text-xs font-mono text-slate-700 border border-slate-200 rounded-md bg-white focus:outline-none focus:border-[#4ABBC3]"
+                    className="w-full px-2.5 py-1.5 text-xs font-mono text-slate-700 border border-slate-200 rounded-md bg-white focus:outline-none focus:border-[#2c73ff]"
                   />
                 </div>
               </div>
@@ -504,7 +503,7 @@ export function OfferAdditionsTab() {
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
                   placeholder="Opcjonalny opis techniczny..."
-                  className="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-none focus:border-[#4ABBC3]"
+                  className="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-none focus:border-[#2c73ff]"
                 />
               </div>
 
@@ -514,7 +513,7 @@ export function OfferAdditionsTab() {
                   id="tpl-active"
                   checked={isActive}
                   onChange={(e) => setIsActive(e.target.checked)}
-                  className="rounded text-[#0e7490] focus:ring-[#0e7490] cursor-pointer"
+                  className="rounded text-[#2c73ff] focus:ring-[#2c73ff] cursor-pointer"
                 />
                 <label htmlFor="tpl-active" className="text-xs font-medium text-slate-700 cursor-pointer">
                   Szablon aktywny (widoczny w wyszukiwarce dodatków w ofercie)
@@ -532,7 +531,7 @@ export function OfferAdditionsTab() {
                 <button
                   type="submit"
                   disabled={isSaving}
-                  className="px-4 py-1.5 text-xs font-bold text-white bg-[#0e7490] hover:bg-[#085a70] rounded-lg transition-colors cursor-pointer flex items-center gap-1.5 shadow-xs"
+                  className="px-4 py-1.5 text-xs font-bold text-white bg-[#2c73ff] hover:bg-[#085a70] rounded-lg transition-colors cursor-pointer flex items-center gap-1.5 shadow-xs"
                 >
                   {isSaving && <Loader2 size={13} className="animate-spin" />}
                   <span>{editingId ? "Zapisz zmiany" : "Utwórz szablon"}</span>

@@ -158,7 +158,7 @@ export default function OrderDriveFilePicker({
                     : "text-amber-700 hover:text-amber-900 hover:bg-slate-200"
                 }`}
               >
-                {idx === 0 ? `📁 ${b.name}` : b.name}
+                {b.name}
               </button>
             </div>
           );

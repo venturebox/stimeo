@@ -330,7 +330,7 @@ export default function ClientDetailPage({
               rel="noopener noreferrer"
               style={{ fontSize: 11.5, color: "var(--accent)", textDecoration: "none" }}
             >
-              Google Maps ↗
+              Google Maps
             </a>
             <CityDistance city={client.city} />
           </div>

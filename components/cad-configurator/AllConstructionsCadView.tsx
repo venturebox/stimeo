@@ -1052,13 +1052,13 @@ export function AllConstructionsCadView({
               <span>Wróć do oferty</span>
             </button>
             <div className="flex items-center gap-2 text-xs font-bold text-[#0b1220]">
-              <Layers size={15} className="text-[#4ABBC3]" />
+              <Layers size={15} className="text-[#2c73ff]" />
               <span>Widok zbiorczy CAD</span>
             </div>
           </div>
         </div>
         <div className="flex-1 flex flex-col items-center justify-center p-8 text-center">
-          <div className="w-14 h-14 rounded-2xl bg-white border border-[#e2e8f0] shadow-xs flex items-center justify-center text-[#4ABBC3] mb-3">
+          <div className="w-14 h-14 rounded-2xl bg-white border border-[#e2e8f0] shadow-xs flex items-center justify-center text-[#2c73ff] mb-3">
             <Layers size={26} />
           </div>
           <h3 className="text-sm font-bold text-[#0b1220] mb-1">
@@ -1099,9 +1099,9 @@ export function AllConstructionsCadView({
           <div className="h-4 w-px bg-[#e3e7ee] hidden sm:block" />
 
           <div className="flex items-center gap-2 text-xs font-bold text-[#0b1220]">
-            <Layers size={15} className="text-[#4ABBC3]" />
+            <Layers size={15} className="text-[#2c73ff]" />
             <span>Wszystkie konstrukcje CAD</span>
-            <span className="px-2 py-0.5 rounded-full text-[11px] font-mono font-bold bg-[#f0fdff] text-[#0e7490] border border-[#a5f3fc]">
+            <span className="px-2 py-0.5 rounded-full text-[11px] font-mono font-bold bg-[#f0fdff] text-[#2c73ff] border border-[#a5f3fc]">
               {items.length}{" "}
               {items.length === 1
                 ? "pozycja"
@@ -1125,7 +1125,7 @@ export function AllConstructionsCadView({
               onClick={() => setDisplayMode("sheet")}
               className={`px-2.5 py-1 rounded text-[11px] font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
                 displayMode === "sheet"
-                  ? "bg-white text-[#0e7490] shadow-2xs"
+                  ? "bg-white text-[#2c73ff] shadow-2xs"
                   : "text-[#64748b] hover:text-[#0b1220]"
               }`}
               title="Wszystkie konstrukcje na jednym wspólnym arkuszu rysunkowym CAD"
@@ -1138,7 +1138,7 @@ export function AllConstructionsCadView({
               onClick={() => setDisplayMode("grid")}
               className={`px-2.5 py-1 rounded text-[11px] font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
                 displayMode === "grid"
-                  ? "bg-white text-[#0e7490] shadow-2xs"
+                  ? "bg-white text-[#2c73ff] shadow-2xs"
                   : "text-[#64748b] hover:text-[#0b1220]"
               }`}
               title="Siatka osobnych kart CAD dla każdej pozycji"
@@ -1187,7 +1187,7 @@ export function AllConstructionsCadView({
                 type="button"
                 onClick={handleFitToConstructions}
                 title="Dopasuj widok i wyśrodkuj konstrukcje w oknie"
-                className="px-2 py-1 rounded bg-white text-[#0e7490] hover:bg-[#f0fdff] border border-[#a5f3fc] text-[11px] font-semibold flex items-center gap-1 cursor-pointer transition-colors shadow-2xs"
+                className="px-2 py-1 rounded bg-white text-[#2c73ff] hover:bg-[#f0fdff] border border-[#a5f3fc] text-[11px] font-semibold flex items-center gap-1 cursor-pointer transition-colors shadow-2xs"
               >
                 <Focus size={12} />
                 <span className="hidden md:inline">Dopasuj</span>
@@ -1459,7 +1459,7 @@ export function AllConstructionsCadView({
                       y1={floorY + 4}
                       x2={floorEndX}
                       y2={floorY + 4}
-                      stroke="#0e7490"
+                      stroke="#2c73ff"
                       strokeWidth="3.5"
                       strokeDasharray="24 12"
                       strokeOpacity="0.75"
@@ -1467,13 +1467,13 @@ export function AllConstructionsCadView({
                     {/* Geodezyjny / architektoniczny znak rzędnej poziomu posadzki */}
                     <path
                       d={`M ${floorStartX} ${floorY + 4} l 28 -28 l -56 0 z`}
-                      fill="#0e7490"
+                      fill="#2c73ff"
                       opacity="0.85"
                     />
                     <text
                       x={floorStartX + 40}
                       y={floorY - 6}
-                      fill="#0e7490"
+                      fill="#2c73ff"
                       fontSize="34"
                       fontWeight="800"
                     >
@@ -1592,9 +1592,9 @@ export function AllConstructionsCadView({
                                     width={width + 240}
                                     height={height + (hasItemAbove ? 40 : 280)}
                                     rx="20"
-                                    fill="#0e7490"
+                                    fill="#2c73ff"
                                     fillOpacity="0.04"
-                                    stroke="#0e7490"
+                                    stroke="#2c73ff"
                                     strokeWidth="4"
                                     strokeDasharray="12 8"
                                   />
@@ -1839,7 +1839,7 @@ export function AllConstructionsCadView({
                                             y1={centerY - 46}
                                             x2={centerX + crossArm}
                                             y2={centerY - 46}
-                                            stroke="#0e7490"
+                                            stroke="#2c73ff"
                                             strokeWidth="2.5"
                                             strokeOpacity="0.7"
                                           />
@@ -1848,14 +1848,14 @@ export function AllConstructionsCadView({
                                             y1={centerY - 46 - crossArm}
                                             x2={centerX}
                                             y2={centerY - 46 + crossArm}
-                                            stroke="#0e7490"
+                                            stroke="#2c73ff"
                                             strokeWidth="2.5"
                                             strokeOpacity="0.7"
                                           />
                                           <text
                                             x={centerX}
                                             y={centerY + 62}
-                                            fill="#0e7490"
+                                            fill="#2c73ff"
                                             fontSize={Math.min(34, Math.max(20, Math.round(segW * 0.08)))}
                                             fontWeight="800"
                                             textAnchor="middle"
@@ -2245,7 +2245,7 @@ export function AllConstructionsCadView({
                                         <text
                                           x={0}
                                           y={-39}
-                                          fill="#0e7490"
+                                          fill="#2c73ff"
                                           fontSize="32"
                                           fontWeight="900"
                                           textAnchor="middle"
@@ -2797,7 +2797,7 @@ export function AllConstructionsCadView({
                                 y1={topY}
                                 x2={slotX}
                                 y2={rInfo.floorY}
-                                stroke={isTarget ? "#4ABBC3" : "#cbd5e1"}
+                                stroke={isTarget ? "#2c73ff" : "#cbd5e1"}
                                 strokeWidth={isTarget ? "6" : "2.5"}
                                 strokeDasharray={isTarget ? "none" : "8 8"}
                                 strokeOpacity={isTarget ? 0.95 : 0.45}
@@ -2813,7 +2813,7 @@ export function AllConstructionsCadView({
                                     width="48"
                                     height={barH}
                                     rx="12"
-                                    fill="#4ABBC3"
+                                    fill="#2c73ff"
                                     fillOpacity="0.2"
                                   />
 
@@ -2824,9 +2824,9 @@ export function AllConstructionsCadView({
                                     width={draggedItem.widthMm || 2880}
                                     height={draggedItem.heightMm || 2300}
                                     rx="10"
-                                    fill="#0e7490"
+                                    fill="#2c73ff"
                                     fillOpacity="0.1"
-                                    stroke="#4ABBC3"
+                                    stroke="#2c73ff"
                                     strokeWidth="4"
                                     strokeDasharray="14 8"
                                   />
@@ -2843,8 +2843,8 @@ export function AllConstructionsCadView({
                                       width="400"
                                       height="80"
                                       rx="18"
-                                      fill="#0e7490"
-                                      stroke="#4ABBC3"
+                                      fill="#2c73ff"
+                                      stroke="#2c73ff"
                                       strokeWidth="3.5"
                                     />
                                     <text
@@ -2917,7 +2917,7 @@ export function AllConstructionsCadView({
                             width={targetBox.width + 28}
                             height={targetBox.height + 28}
                             rx="14"
-                            fill="#0e7490"
+                            fill="#2c73ff"
                             fillOpacity="0.08"
                             stroke="#10b981"
                             strokeWidth="5"
@@ -2989,16 +2989,16 @@ export function AllConstructionsCadView({
                             width={newRowW}
                             height="160"
                             rx="20"
-                            fill={isTarget ? "#0e7490" : "#f8fafc"}
+                            fill={isTarget ? "#2c73ff" : "#f8fafc"}
                             fillOpacity={isTarget ? 0.16 : 0.6}
-                            stroke={isTarget ? "#4ABBC3" : "#cbd5e1"}
+                            stroke={isTarget ? "#2c73ff" : "#cbd5e1"}
                             strokeWidth={isTarget ? "4.5" : "2"}
                             strokeDasharray={isTarget ? "16 8" : "12 8"}
                           />
                           <text
                             x={sheetWidth / 2}
                             y={newRowY + 95}
-                            fill={isTarget ? "#0e7490" : "#64748b"}
+                            fill={isTarget ? "#2c73ff" : "#64748b"}
                             fontSize="34"
                             fontWeight="900"
                             textAnchor="middle"
@@ -3118,12 +3118,12 @@ export function AllConstructionsCadView({
                 <div
                   key={item._id}
                   onClick={() => onSelectPosition(item._id)}
-                  className="group bg-white rounded-xl border border-[#e2e8f0] hover:border-[#4ABBC3] shadow-xs hover:shadow-md transition-all overflow-hidden flex flex-col cursor-pointer"
+                  className="group bg-white rounded-xl border border-[#e2e8f0] hover:border-[#2c73ff] shadow-xs hover:shadow-md transition-all overflow-hidden flex flex-col cursor-pointer"
                 >
                   {/* Nagłówek karty pozycji */}
                   <div className="px-4 py-3 border-b border-[#e2e8f0] bg-[#fafbfd] flex items-center justify-between gap-3">
                     <div className="flex items-center gap-2.5 min-w-0">
-                      <span className="px-2 py-0.5 rounded text-xs font-mono font-bold bg-[#0b1220] text-[#4ABBC3] shrink-0">
+                      <span className="px-2 py-0.5 rounded text-xs font-mono font-bold bg-[#0b1220] text-[#2c73ff] shrink-0">
                         Poz. {item.positionIndex}
                       </span>
                       <div className="min-w-0">
@@ -3163,7 +3163,7 @@ export function AllConstructionsCadView({
                           e.stopPropagation();
                           onSelectPosition(item._id);
                         }}
-                        className="px-2.5 py-1 rounded-md bg-[#f0fdff] hover:bg-[#4ABBC3] text-[#0e7490] hover:text-white border border-[#a5f3fc] text-[11px] font-semibold flex items-center gap-1 transition-colors cursor-pointer"
+                        className="px-2.5 py-1 rounded-md bg-[#f0fdff] hover:bg-[#2c73ff] text-[#2c73ff] hover:text-white border border-[#a5f3fc] text-[11px] font-semibold flex items-center gap-1 transition-colors cursor-pointer"
                         title="Edytuj tę konstrukcję w konfiguratorze CAD"
                       >
                         <Edit3 size={12} />
@@ -3432,7 +3432,7 @@ export function AllConstructionsCadView({
                                     width={postSize}
                                     height={postSize}
                                     fill="#0f172a"
-                                    stroke="#4ABBC3"
+                                    stroke="#2c73ff"
                                     strokeWidth="3"
                                   />
                                   <text
@@ -3475,7 +3475,7 @@ export function AllConstructionsCadView({
                                 const px = padLeft + Math.round((width - postSize) * ratio);
                                 const py = padTop + height - postSize;
                                 return (
-                                  <rect key={idx} x={px} y={py} width={postSize} height={postSize} fill="#0f172a" stroke="#4ABBC3" strokeWidth="3" />
+                                  <rect key={idx} x={px} y={py} width={postSize} height={postSize} fill="#0f172a" stroke="#2c73ff" strokeWidth="3" />
                                 );
                               })}
                             </g>
@@ -3735,7 +3735,7 @@ export function AllConstructionsCadView({
 
         return (
           <div
-            className="fixed inset-0 z-50 bg-[#0b1220]/15 backdrop-blur-[0.5px]"
+            className="fixed inset-0 z-50 bg-[#0b1220]/15"
             onClick={() => setActiveDimEdit(null)}
           >
             <div
@@ -3750,7 +3750,7 @@ export function AllConstructionsCadView({
               {/* Nagłówek */}
               <div className="flex items-center justify-between pb-1.5 border-b border-slate-100">
                 <div className="flex items-center gap-1.5 min-w-0">
-                  <span className="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold bg-[#0b1220] text-[#4ABBC3] shrink-0">
+                  <span className="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold bg-[#0b1220] text-[#2c73ff] shrink-0">
                     Poz. {targetItem.positionIndex}
                   </span>
                   <span className="text-xs font-bold text-slate-900 truncate">
@@ -3944,14 +3944,14 @@ export function AllConstructionsCadView({
               pointerEvents: "none",
               zIndex: 9999,
             }}
-            className="bg-[#0b1220]/95 backdrop-blur-md text-white border-2 border-[#4ABBC3] rounded-xl px-3.5 py-2.5 shadow-2xl flex items-center gap-3 text-xs animate-in fade-in zoom-in-95 duration-75 select-none"
+            className="bg-[#0b1220]/95 text-white border-2 border-[#2c73ff] rounded-xl px-3.5 py-2.5 shadow-2xl flex items-center gap-3 text-xs animate-in fade-in zoom-in-95 duration-75 select-none"
           >
-            <div className="w-7 h-7 rounded-lg bg-[#4ABBC3]/20 flex items-center justify-center text-[#4ABBC3] shrink-0">
+            <div className="w-7 h-7 rounded-lg bg-[#2c73ff]/20 flex items-center justify-center text-[#2c73ff] shrink-0">
               <Move size={15} />
             </div>
             <div className="flex flex-col min-w-0">
               <div className="flex items-center gap-2 font-bold">
-                <span className="text-[#4ABBC3] font-mono">
+                <span className="text-[#2c73ff] font-mono">
                   Poz. {draggedItem.positionIndex}
                 </span>
                 <span className="truncate max-w-[180px]">
@@ -3968,7 +3968,7 @@ export function AllConstructionsCadView({
                   </span>
                 )}
                 {activeDropTarget?.type === "slot" && (
-                  <span className="px-1.5 py-0.2 rounded bg-cyan-500/20 text-cyan-300 font-bold border border-cyan-500/40">
+                  <span className="px-1.5 py-0.2 rounded bg-blue-500/20 text-blue-300 font-bold border border-blue-500/40">
                     ↓ {activeDropTarget.insertDescription}
                   </span>
                 )}

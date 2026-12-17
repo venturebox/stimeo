@@ -72,7 +72,7 @@ function getDocStatus(doc: DocEntry | undefined, label: string): DocStatusInfo {
       fontWeight: 800,
       boxShadow: "0 0 0 1px rgba(239, 68, 68, 0.2)",
     },
-    statusLabel: `⚠️ ${label}: WGRANY, BRAK PODPISU!`,
+    statusLabel: `${label}: wgrany, brak podpisu`,
     isUnsigned: true,
   };
 }

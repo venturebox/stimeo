@@ -58,8 +58,8 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
               <AdminTopbar />
               <StatusLabelsProvider>
                 <main
-                  className="flex-1"
-                  style={{ background: "var(--background)", padding: "20px 24px 40px" }}
+                  className="flex-1 px-4 py-4 pb-10 sm:px-6 sm:py-5"
+                  style={{ background: "var(--background)" }}
                 >
                   {children}
                 </main>

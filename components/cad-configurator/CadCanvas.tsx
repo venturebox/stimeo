@@ -422,7 +422,7 @@ export function CadCanvas({
       {/* Top CAD Controls Bar - Czysty pasek z kontrolkami widoku */}
       <div className="h-10 bg-white border-b border-[#e3e7ee] px-4 flex items-center justify-between z-10 shadow-2xs shrink-0">
         <div className="flex items-center gap-2 text-xs font-bold text-[#0b1220]">
-          <Layers size={15} className="text-[#4ABBC3]" />
+          <Layers size={15} className="text-[#2c73ff]" />
           <span>Rysunek CAD</span>
           <span className="text-[#7c8597] font-normal hidden sm:inline">
             · {width} × {height} mm (
@@ -794,8 +794,8 @@ export function CadCanvas({
                                     strokeDasharray="8 6"
                                   />
                                   {/* Czopy obrotu lameli przy belce */}
-                                  <circle cx={effModX + 18} cy={cy} r="4.5" fill="#0e7490" />
-                                  <circle cx={effModX + effModW - 18} cy={cy} r="4.5" fill="#0e7490" />
+                                  <circle cx={effModX + 18} cy={cy} r="4.5" fill="#2c73ff" />
+                                  <circle cx={effModX + effModW - 18} cy={cy} r="4.5" fill="#2c73ff" />
                                 </g>
                               );
                             })}
@@ -841,7 +841,7 @@ export function CadCanvas({
                             width={postSize}
                             height={postSize}
                             fill="#0f172a"
-                            stroke="#4ABBC3"
+                            stroke="#2c73ff"
                             strokeWidth="3"
                           />
                           {/* Przekątne oznaczenia przekroju słupa CAD */}
@@ -981,7 +981,7 @@ export function CadCanvas({
                               y1={cy - Math.min(180, innerH * 0.14)}
                               x2={cx}
                               y2={cy + Math.min(180, innerH * 0.14)}
-                              stroke="#0e7490"
+                              stroke="#2c73ff"
                               strokeWidth="2.5"
                               markerEnd="url(#cadArrowEnd)"
                               strokeOpacity="0.55"
@@ -1058,7 +1058,7 @@ export function CadCanvas({
                             width={postSize}
                             height={postSize}
                             fill="#0f172a"
-                            stroke="#4ABBC3"
+                            stroke="#2c73ff"
                             strokeWidth="3"
                           />
                           {idx === 0 && (
@@ -1263,7 +1263,7 @@ export function CadCanvas({
                                 y1={centerY - 46}
                                 x2={centerX + crossArm}
                                 y2={centerY - 46}
-                                stroke="#0e7490"
+                                stroke="#2c73ff"
                                 strokeWidth="2.5"
                                 strokeOpacity="0.7"
                               />
@@ -1272,14 +1272,14 @@ export function CadCanvas({
                                 y1={centerY - 46 - crossArm}
                                 x2={centerX}
                                 y2={centerY - 46 + crossArm}
-                                stroke="#0e7490"
+                                stroke="#2c73ff"
                                 strokeWidth="2.5"
                                 strokeOpacity="0.7"
                               />
                               <text
                                 x={centerX}
                                 y={centerY + 62}
-                                fill="#0e7490"
+                                fill="#2c73ff"
                                 fontSize={Math.min(34, Math.max(20, Math.round(segW * 0.08)))}
                                 fontWeight="800"
                                 textAnchor="middle"
@@ -1382,7 +1382,7 @@ export function CadCanvas({
                         <text
                           x={originX + width / 2}
                           y={originY + height + 112}
-                          fill={hoveredDim === "width" ? "#0e7490" : "#0b1220"}
+                          fill={hoveredDim === "width" ? "#2c73ff" : "#0b1220"}
                           fontSize="46"
                           fontWeight="900"
                           textAnchor="middle"
@@ -1453,7 +1453,7 @@ export function CadCanvas({
                           <text
                             x="0"
                             y="6"
-                            fill={hoveredDim === "height" ? "#0e7490" : "#0b1220"}
+                            fill={hoveredDim === "height" ? "#2c73ff" : "#0b1220"}
                             fontSize="46"
                             fontWeight="900"
                             textAnchor="middle"
@@ -1543,7 +1543,7 @@ export function CadCanvas({
                             <text
                               x={segCenterX}
                               y={dimY - 14}
-                              fill={isSegHovered ? "#0e7490" : "#0b1220"}
+                              fill={isSegHovered ? "#2c73ff" : "#0b1220"}
                               fontSize="40"
                               fontWeight="800"
                               textAnchor="middle"
@@ -1609,7 +1609,7 @@ export function CadCanvas({
                         <text
                           x={originX + width / 2}
                           y={originY - 154}
-                          fill={hoveredDim === "width" ? "#0e7490" : "#0b1220"}
+                          fill={hoveredDim === "width" ? "#2c73ff" : "#0b1220"}
                           fontSize="48"
                           fontWeight="900"
                           textAnchor="middle"
@@ -1678,7 +1678,7 @@ export function CadCanvas({
                           <text
                             x="0"
                             y="6"
-                            fill={hoveredDim === "height" ? "#0e7490" : "#0b1220"}
+                            fill={hoveredDim === "height" ? "#2c73ff" : "#0b1220"}
                             fontSize="48"
                             fontWeight="900"
                             textAnchor="middle"
@@ -1728,7 +1728,7 @@ export function CadCanvas({
                 left: `${popX}px`,
                 top: `${popY}px`,
               }}
-              className="bg-white rounded-xl shadow-2xl border border-[#4ABBC3] w-[260px] p-3 z-50 text-[#0b1220] animate-in fade-in zoom-in-95 duration-75 space-y-2.5"
+              className="bg-white rounded-xl shadow-2xl border border-[#2c73ff] w-[260px] p-3 z-50 text-[#0b1220] animate-in fade-in zoom-in-95 duration-75 space-y-2.5"
               onClick={(e) => e.stopPropagation()}
             >
               {/* Przełącznik trybu wymiaru + zamknięcie */}
@@ -1746,7 +1746,7 @@ export function CadCanvas({
                     }}
                     className={`px-2 py-0.5 rounded text-[10px] font-bold transition-colors cursor-pointer ${
                       activeDimEdit.target === "width"
-                        ? "bg-[#0b1220] text-[#4ABBC3]"
+                        ? "bg-[#0b1220] text-[#2c73ff]"
                         : "bg-slate-100 text-slate-600 hover:bg-slate-200"
                     }`}
                   >
@@ -1764,14 +1764,14 @@ export function CadCanvas({
                     }}
                     className={`px-2 py-0.5 rounded text-[10px] font-bold transition-colors cursor-pointer ${
                       activeDimEdit.target === "height"
-                        ? "bg-[#0b1220] text-[#4ABBC3]"
+                        ? "bg-[#0b1220] text-[#2c73ff]"
                         : "bg-slate-100 text-slate-600 hover:bg-slate-200"
                     }`}
                   >
                     Wysokość H
                   </button>
                   {activeDimEdit.target === "segment" && (
-                    <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-[#0b1220] text-[#4ABBC3]">
+                    <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-[#0b1220] text-[#2c73ff]">
                       Tor #{(activeDimEdit.segmentIndex ?? 0) + 1}
                     </span>
                   )}
@@ -1805,7 +1805,7 @@ export function CadCanvas({
                         setActiveDimEdit(null);
                       }
                     }}
-                    className="w-full bg-slate-50 border border-slate-300 focus:border-[#4ABBC3] focus:bg-white rounded-lg pl-2.5 pr-9 py-1.5 font-mono text-sm font-bold text-[#0b1220] focus:outline-none focus:ring-2 focus:ring-[#4ABBC3]/20"
+                    className="w-full bg-slate-50 border border-slate-300 focus:border-[#2c73ff] focus:bg-white rounded-lg pl-2.5 pr-9 py-1.5 font-mono text-sm font-bold text-[#0b1220] focus:outline-none focus:ring-2 focus:ring-[#2c73ff]/20"
                   />
                   <span className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] font-mono font-bold text-slate-400 pointer-events-none">
                     mm
@@ -1815,7 +1815,7 @@ export function CadCanvas({
                   type="button"
                   onClick={handleApplyDimension}
                   title="Zatwierdź wymiar (Enter)"
-                  className="px-2.5 py-1.5 rounded-lg bg-[#0b1220] hover:bg-slate-800 text-[#4ABBC3] font-bold text-xs flex items-center gap-1 transition-colors cursor-pointer shrink-0"
+                  className="px-2.5 py-1.5 rounded-lg bg-[#0b1220] hover:bg-slate-800 text-[#2c73ff] font-bold text-xs flex items-center gap-1 transition-colors cursor-pointer shrink-0"
                 >
                   <Check size={14} strokeWidth={3} />
                 </button>
@@ -1835,7 +1835,7 @@ export function CadCanvas({
                       setDraftDimValue(String(next));
                       dimInputRef.current?.focus();
                     }}
-                    className="py-1 rounded bg-slate-100 hover:bg-[#f0fdff] hover:text-[#0e7490] hover:border-[#4ABBC3] border border-transparent text-[10px] font-mono font-bold text-slate-600 transition-colors cursor-pointer"
+                    className="py-1 rounded bg-slate-100 hover:bg-[#f0fdff] hover:text-[#2c73ff] hover:border-[#2c73ff] border border-transparent text-[10px] font-mono font-bold text-slate-600 transition-colors cursor-pointer"
                   >
                     {delta > 0 ? `+${delta}` : delta}
                   </button>

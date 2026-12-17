@@ -966,7 +966,7 @@ export default function SzansePage() {
             onMouseEnter={() => showLeftScroll && startScrolling('left')}
             onMouseLeave={stopScrolling}
             className={`flex size-9 items-center justify-center rounded-full shadow transition-all ${
-              showLeftScroll ? "bg-[#4abbc3] text-white hover:opacity-90 hover:scale-110 cursor-pointer" : "bg-gray-100 text-gray-400 cursor-not-allowed opacity-50"
+              showLeftScroll ? "bg-[#2c73ff] text-white hover:opacity-90 cursor-pointer" : "bg-gray-100 text-gray-400 cursor-not-allowed opacity-50"
             }`}
           >
             <ChevronLeft className="size-5" />
@@ -975,7 +975,7 @@ export default function SzansePage() {
             onMouseEnter={() => showRightScroll && startScrolling('right')}
             onMouseLeave={stopScrolling}
             className={`flex size-9 items-center justify-center rounded-full shadow transition-all ${
-              showRightScroll ? "bg-[#4abbc3] text-white hover:opacity-90 hover:scale-110 cursor-pointer" : "bg-gray-100 text-gray-400 cursor-not-allowed opacity-50"
+              showRightScroll ? "bg-[#2c73ff] text-white hover:opacity-90 cursor-pointer" : "bg-gray-100 text-gray-400 cursor-not-allowed opacity-50"
             }`}
           >
             <ChevronRight className="size-5" />
@@ -1117,7 +1117,6 @@ export default function SzansePage() {
               inset: 0,
               zIndex: 100,
               backgroundColor: "rgba(15, 23, 42, 0.6)",
-              backdropFilter: "blur(4px)",
               display: "flex",
               alignItems: "flex-start",
               justifyContent: "center",

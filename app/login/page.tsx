@@ -2,32 +2,7 @@
 
 import { useAuthActions } from "@convex-dev/auth/react";
 import { useRouter, useSearchParams } from "next/navigation";
-import Script from "next/script";
-import { FormEvent, useCallback, useEffect, useRef, useState } from "react";
-
-interface Grecaptcha {
-  ready: (cb: () => void) => void;
-  render: (
-    container: HTMLElement,
-    parameters: {
-      sitekey: string;
-      callback?: (token: string) => void;
-      "expired-callback"?: () => void;
-      "error-callback"?: () => void;
-    },
-  ) => number;
-  reset: (widgetId?: number) => void;
-}
-
-declare global {
-  interface Window {
-    grecaptcha?: Grecaptcha;
-  }
-}
-
-const RECAPTCHA_SITE_KEY =
-  process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY ||
-  "6Lc8fykuAAAAAHaKhCBymLze0Wktfqm2xMjUltkN";
+import { FormEvent, useState } from "react";
 
 export default function LoginPage() {
   const { signIn } = useAuthActions();
@@ -35,55 +10,19 @@ export default function LoginPage() {
   const search = useSearchParams();
   const [login, setLogin] = useState("");
   const [password, setPassword] = useState("");
-  const [recaptchaToken, setRecaptchaToken] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
-  const recaptchaContainerRef = useRef<HTMLDivElement | null>(null);
-  const widgetIdRef = useRef<number | null>(null);
-
-  const renderRecaptcha = useCallback(() => {
-    if (!RECAPTCHA_SITE_KEY) return;
-    if (!recaptchaContainerRef.current) return;
-    if (widgetIdRef.current !== null) return;
-    const grecaptcha = window.grecaptcha;
-    if (!grecaptcha?.ready) return;
-
-    grecaptcha.ready(() => {
-      if (!recaptchaContainerRef.current || widgetIdRef.current !== null) return;
-      if (!window.grecaptcha?.render) return;
-      widgetIdRef.current = window.grecaptcha.render(recaptchaContainerRef.current, {
-        sitekey: RECAPTCHA_SITE_KEY,
-        callback: (token: string) => {
-          setRecaptchaToken(token);
-          setError(null);
-        },
-        "expired-callback": () => {
-          setRecaptchaToken(null);
-        },
-        "error-callback": () => {
-          setRecaptchaToken(null);
-          setError("Błąd ładowania reCAPTCHA. Odśwież stronę i spróbuj ponownie.");
-        },
-      });
-    });
-  }, []);
-
-  useEffect(() => {
-    renderRecaptcha();
-  }, [renderRecaptcha]);
-
-  async function handleSubmit(e: FormEvent) {
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setError(null);
 
-    if (!RECAPTCHA_SITE_KEY) {
-      setError("Brak konfiguracji klucza reCAPTCHA.");
-      return;
-    }
+    const formData = new FormData(e.currentTarget);
+    const loginValue = (login || String(formData.get("login") ?? "")).trim().toLowerCase();
+    const passwordValue = password || String(formData.get("password") ?? "");
 
-    if (!recaptchaToken) {
-      setError("Potwierdź, że nie jesteś robotem.");
+    if (!loginValue || !passwordValue) {
+      setError("Podaj login i hasło.");
       return;
     }
 
@@ -91,18 +30,13 @@ export default function LoginPage() {
     try {
       await signIn("password", {
         flow: "signIn",
-        email: login.trim().toLowerCase(),
-        password,
-        recaptchaToken,
+        email: loginValue,
+        password: passwordValue,
       });
-      const next = search.get("next") ?? "/admin/kalendarz";
+      const next = search.get("next") ?? "/admin/szanse";
       router.replace(next);
     } catch {
-      setError("Nieprawidłowy login, hasło lub wygasła weryfikacja reCAPTCHA.");
-      setRecaptchaToken(null);
-      if (widgetIdRef.current !== null) {
-        window.grecaptcha?.reset(widgetIdRef.current);
-      }
+      setError("Nieprawidłowy login lub hasło.");
     } finally {
       setSubmitting(false);
     }
@@ -131,10 +65,10 @@ export default function LoginPage() {
               style={{
                 fontSize: 24,
                 fontWeight: 800,
-                color: "var(--accent, #50253F)",
+                color: "var(--accent, #2c73ff)",
               }}
             >
-              A
+              S
             </span>
           </div>
           <h1
@@ -144,7 +78,7 @@ export default function LoginPage() {
               color: "var(--text-strong, #111)",
             }}
           >
-            ADK CRM
+            Stimeo
           </h1>
           <p style={{ fontSize: 13, color: "var(--text-mute, #666)" }}>
             Zaloguj się, aby uzyskać dostęp do panelu.
@@ -154,6 +88,7 @@ export default function LoginPage() {
         <label style={{ fontSize: 13, fontWeight: 500 }}>
           Login
           <input
+            name="login"
             type="text"
             value={login}
             onChange={(e) => setLogin(e.target.value)}
@@ -172,6 +107,7 @@ export default function LoginPage() {
         <label style={{ fontSize: 13, fontWeight: 500 }}>
           Hasło
           <input
+            name="password"
             type="password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
@@ -185,33 +121,6 @@ export default function LoginPage() {
             }}
           />
         </label>
-
-        {RECAPTCHA_SITE_KEY ? (
-          <>
-            <Script
-              src="https://www.google.com/recaptcha/api.js?render=explicit"
-              strategy="afterInteractive"
-              onLoad={renderRecaptcha}
-              onReady={renderRecaptcha}
-            />
-            <div className="flex justify-center">
-              <div ref={recaptchaContainerRef} />
-            </div>
-          </>
-        ) : (
-          <div
-            style={{
-              fontSize: 12,
-              color: "#92400e",
-              background: "#fffbeb",
-              padding: "8px 12px",
-              borderRadius: 6,
-              border: "1px solid #fde68a",
-            }}
-          >
-            Brak klucza reCAPTCHA (`NEXT_PUBLIC_RECAPTCHA_SITE_KEY`). Jeśli działasz lokalnie, zrestartuj serwer (`npm run dev`).
-          </div>
-        )}
 
         {error && (
           <div
@@ -230,7 +139,7 @@ export default function LoginPage() {
 
         <button
           type="submit"
-          disabled={submitting || !login || !password}
+          disabled={submitting}
           className="btn primary"
           style={{
             padding: "10px 24px",

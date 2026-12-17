@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useQuery, useMutation, useAction } from "convex/react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { api } from "@/convex/_generated/api";
 import { Plus, Search, Loader2, X } from "lucide-react";
 import ClientList from "./ClientList";
@@ -33,9 +33,6 @@ const EMPTY_FORM = {
 
 export default function KlienciPage() {
   const router = useRouter();
-  const searchParams = useSearchParams();
-  const fromTab = searchParams.get("fromTab");
-  const backHref = fromTab ? `/admin/panel?tab=${fromTab}` : "/admin/panel";
 
   const viewConfig = useQuery(api.viewConfig.getForUser, {});
   const createClient = useMutation(api.clients.create);
@@ -166,9 +163,6 @@ export default function KlienciPage() {
       <CrmPageHeader
         title="Klienci"
         sub="Lista wszystkich klientów w systemie."
-        backHref={backHref}
-        backLabel="Powrót do Panelu zleceń"
-
         actions={
           <button onClick={() => setShowModal(true)} className="btn primary">
             <Plus size={13} /> Dodaj klienta
@@ -194,7 +188,7 @@ export default function KlienciPage() {
         <ModalPortal>
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
           <div
-            className="absolute inset-0 bg-slate-950/50 backdrop-blur-sm"
+            className="absolute inset-0 bg-slate-950/50"
             onClick={handleClose}
           />
           <div className="relative w-full max-w-2xl rounded-2xl border border-slate-200 bg-white shadow-2xl max-h-[90vh] overflow-y-auto">
@@ -425,7 +419,7 @@ export default function KlienciPage() {
                           value={form.firstName}
                           onChange={(e) => handleChange("firstName", e.target.value)}
                           className={inputClass("firstName")}
-                          placeholder="np. Jan"
+                          placeholder="np. Tomasz"
                         />
                         {errors.firstName && <p className="mt-1 text-xs text-red-600">{errors.firstName}</p>}
                       </div>
@@ -439,7 +433,7 @@ export default function KlienciPage() {
                           value={form.lastName}
                           onChange={(e) => handleChange("lastName", e.target.value)}
                           className={inputClass("lastName")}
-                          placeholder="np. Kowalski"
+                          placeholder="np. Zieliński"
                         />
                         {errors.lastName && <p className="mt-1 text-xs text-red-600">{errors.lastName}</p>}
                       </div>

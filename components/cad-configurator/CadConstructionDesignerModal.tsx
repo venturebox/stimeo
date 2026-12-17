@@ -580,7 +580,7 @@ export function CadConstructionDesignerModal({
           >
             <ArrowLeft size={18} />
           </button>
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-500 to-cyan-700 flex items-center justify-center text-white shadow-xs shadow-cyan-600/30">
+          <div className="w-9 h-9 rounded-xl bg-[#2c73ff] flex items-center justify-center text-white shadow-xs">
             <Ruler size={19} />
           </div>
           <div>
@@ -608,7 +608,7 @@ export function CadConstructionDesignerModal({
                 {fillType && (
                   <>
                     <span>·</span>
-                    <span className="font-mono text-cyan-700 font-medium">{fillType}</span>
+                    <span className="font-mono text-blue-700 font-medium">{fillType}</span>
                   </>
                 )}
                 {color && (
@@ -670,7 +670,7 @@ export function CadConstructionDesignerModal({
                       : "text-slate-600 hover:text-slate-900"
                   }`}
                 >
-                  <Sliders size={13} className={activeSidebarTab === "params" ? "text-cyan-600" : "text-slate-500"} />
+                  <Sliders size={13} className={activeSidebarTab === "params" ? "text-blue-600" : "text-slate-500"} />
                   <span>Parametry CAD</span>
                 </button>
 
@@ -683,7 +683,7 @@ export function CadConstructionDesignerModal({
                       : "text-slate-600 hover:text-slate-900"
                   }`}
                 >
-                  <DollarSign size={13} className={activeSidebarTab === "pricing" ? "text-cyan-600" : "text-slate-500"} />
+                  <DollarSign size={13} className={activeSidebarTab === "pricing" ? "text-blue-600" : "text-slate-500"} />
                   <span>Cennik i marża</span>
                   {totalPrice > 0 && (
                     <span className="font-mono text-[9px] px-1 py-0.2 rounded bg-emerald-100 text-emerald-800 font-bold ml-0.5">
@@ -714,7 +714,7 @@ export function CadConstructionDesignerModal({
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="np. System całoszklany 3-torowy"
-                    className="w-full bg-white border border-slate-300 rounded-lg px-3 py-1.5 text-slate-900 font-medium focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500"
+                    className="w-full bg-white border border-slate-300 rounded-lg px-3 py-1.5 text-slate-900 font-medium focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
                   />
                 </div>
 
@@ -727,7 +727,7 @@ export function CadConstructionDesignerModal({
                       <button
                         type="button"
                         onClick={generateCode}
-                        className="text-[10px] text-cyan-600 hover:text-cyan-800 font-semibold"
+                        className="text-[10px] text-blue-600 hover:text-blue-800 font-semibold"
                         title="Wygeneruj automatyczny kod z parametrów"
                       >
                         Auto
@@ -738,7 +738,7 @@ export function CadConstructionDesignerModal({
                       value={code}
                       onChange={(e) => setCode(e.target.value.toUpperCase())}
                       placeholder="np. SZKLO-3T"
-                      className="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-slate-900 font-mono font-bold uppercase focus:outline-none focus:border-cyan-500"
+                      className="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-slate-900 font-mono font-bold uppercase focus:outline-none focus:border-blue-500"
                     />
                   </div>
 
@@ -749,7 +749,7 @@ export function CadConstructionDesignerModal({
                     <select
                       value={categoryId}
                       onChange={(e) => handleCategorySelect(e.target.value)}
-                      className="w-full bg-white border border-slate-300 rounded-lg px-2 py-1.5 text-slate-900 font-medium focus:outline-none focus:border-cyan-500"
+                      className="w-full bg-white border border-slate-300 rounded-lg px-2 py-1.5 text-slate-900 font-medium focus:outline-none focus:border-blue-500"
                     >
                       {categories?.map((cat) => (
                         <option key={cat._id} value={cat._id}>
@@ -810,7 +810,7 @@ export function CadConstructionDesignerModal({
                       aria-checked={hasTracks}
                       onClick={() => toggleHasTracks(!hasTracks)}
                       className={`relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
-                        hasTracks ? "bg-cyan-600" : "bg-slate-300"
+                        hasTracks ? "bg-blue-600" : "bg-slate-300"
                       }`}
                     >
                       <span
@@ -823,13 +823,13 @@ export function CadConstructionDesignerModal({
                       onClick={() => toggleHasTracks(!hasTracks)}
                       className="text-[11px] font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5 cursor-pointer select-none"
                     >
-                      <Layers size={13} className="text-cyan-600" /> Liczba torów
+                      <Layers size={13} className="text-blue-600" /> Liczba torów
                       <span className="text-[10px] text-slate-400 font-normal lowercase">(opcjonalnie)</span>
                     </label>
                   </div>
 
                   {hasTracks && panesCount ? (
-                    <span className="font-mono text-[11px] font-bold px-2 py-0.5 rounded border text-cyan-800 bg-cyan-50 border-cyan-200">
+                    <span className="font-mono text-[11px] font-bold px-2 py-0.5 rounded border text-blue-800 bg-blue-50 border-blue-200">
                       {panesCount} {panesCount === 1 ? "tor" : panesCount < 5 ? "tory" : "torów"}
                     </span>
                   ) : null}
@@ -854,7 +854,7 @@ export function CadConstructionDesignerModal({
                           onClick={() => setPanesCount(cnt)}
                           className={`flex-1 py-1.5 rounded-lg text-xs font-mono font-bold transition-all cursor-pointer border ${
                             panesCount === cnt
-                              ? "bg-cyan-600 text-white border-cyan-700 shadow-xs ring-2 ring-cyan-500/20"
+                              ? "bg-blue-600 text-white border-blue-700 shadow-xs ring-2 ring-blue-500/20"
                               : "bg-white text-slate-700 border-slate-200 hover:bg-slate-100 hover:border-slate-300"
                           }`}
                         >
@@ -910,7 +910,7 @@ export function CadConstructionDesignerModal({
                                 }}
                                 className={`w-full text-left p-2 rounded-lg border transition-all flex items-center justify-between gap-2 cursor-pointer ${
                                   isSelected
-                                    ? "bg-cyan-50/90 border-cyan-500 shadow-xs ring-1 ring-cyan-500/30"
+                                    ? "bg-blue-50/90 border-blue-500 shadow-xs ring-1 ring-blue-500/30"
                                     : "bg-white border-slate-200 hover:border-slate-300 hover:bg-slate-50/80"
                                 }`}
                               >
@@ -918,7 +918,7 @@ export function CadConstructionDesignerModal({
                                   <span
                                     className={`w-5 h-5 rounded flex items-center justify-center font-mono font-bold text-[10px] shrink-0 ${
                                       isSelected
-                                        ? "bg-cyan-600 text-white"
+                                        ? "bg-blue-600 text-white"
                                         : "bg-slate-100 text-slate-700"
                                     }`}
                                   >
@@ -963,7 +963,7 @@ export function CadConstructionDesignerModal({
                       aria-checked={hasDimensions}
                       onClick={() => setHasDimensions(!hasDimensions)}
                       className={`relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
-                        hasDimensions ? "bg-cyan-600" : "bg-slate-300"
+                        hasDimensions ? "bg-blue-600" : "bg-slate-300"
                       }`}
                     >
                       <span
@@ -976,13 +976,13 @@ export function CadConstructionDesignerModal({
                       onClick={() => setHasDimensions(!hasDimensions)}
                       className="text-[11px] font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5 cursor-pointer select-none"
                     >
-                      <Ruler size={13} className="text-cyan-600" /> Wymiary całkowite [mm]
+                      <Ruler size={13} className="text-blue-600" /> Wymiary całkowite [mm]
                       <span className="text-[10px] text-slate-400 font-normal lowercase">(opcjonalnie)</span>
                     </label>
                   </div>
 
                   {hasDimensions ? (
-                    <span className="font-mono text-[10px] text-cyan-700 font-bold bg-cyan-50 px-2 py-0.5 rounded border border-cyan-200">
+                    <span className="font-mono text-[10px] text-blue-700 font-bold bg-blue-50 px-2 py-0.5 rounded border border-blue-200">
                       {widthMm} × {heightMm} mm
                     </span>
                   ) : null}
@@ -1007,7 +1007,7 @@ export function CadConstructionDesignerModal({
                         step={10}
                         value={widthMm}
                         onChange={(e) => setWidthMm(Math.max(400, parseInt(e.target.value) || 400))}
-                        className="w-full bg-white border border-slate-300 rounded-lg px-3 py-1.5 text-slate-900 font-mono font-bold focus:outline-none focus:border-cyan-500"
+                        className="w-full bg-white border border-slate-300 rounded-lg px-3 py-1.5 text-slate-900 font-mono font-bold focus:outline-none focus:border-blue-500"
                       />
                     </div>
 
@@ -1024,7 +1024,7 @@ export function CadConstructionDesignerModal({
                         step={10}
                         value={heightMm}
                         onChange={(e) => setHeightMm(Math.max(400, parseInt(e.target.value) || 400))}
-                        className="w-full bg-white border border-slate-300 rounded-lg px-3 py-1.5 text-slate-900 font-mono font-bold focus:outline-none focus:border-cyan-500"
+                        className="w-full bg-white border border-slate-300 rounded-lg px-3 py-1.5 text-slate-900 font-mono font-bold focus:outline-none focus:border-blue-500"
                       />
                     </div>
                   </div>
@@ -1041,7 +1041,7 @@ export function CadConstructionDesignerModal({
                       aria-checked={hasGlassAndColor}
                       onClick={() => setHasGlassAndColor(!hasGlassAndColor)}
                       className={`relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
-                        hasGlassAndColor ? "bg-cyan-600" : "bg-slate-300"
+                        hasGlassAndColor ? "bg-blue-600" : "bg-slate-300"
                       }`}
                     >
                       <span
@@ -1054,13 +1054,13 @@ export function CadConstructionDesignerModal({
                       onClick={() => setHasGlassAndColor(!hasGlassAndColor)}
                       className="text-[11px] font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5 cursor-pointer select-none"
                     >
-                      <Palette size={13} className="text-cyan-600" /> Szklenie i Kolorystyka profili
+                      <Palette size={13} className="text-blue-600" /> Szklenie i Kolorystyka profili
                       <span className="text-[10px] text-slate-400 font-normal lowercase">(opcjonalnie)</span>
                     </label>
                   </div>
 
                   {hasGlassAndColor && (fillType || color) ? (
-                    <span className="font-mono text-[10px] text-cyan-700 font-bold bg-cyan-50 px-2 py-0.5 rounded border border-cyan-200 truncate max-w-[170px]">
+                    <span className="font-mono text-[10px] text-blue-700 font-bold bg-blue-50 px-2 py-0.5 rounded border border-blue-200 truncate max-w-[170px]">
                       {[fillType, color].filter(Boolean).join(" • ")}
                     </span>
                   ) : null}
@@ -1079,7 +1079,7 @@ export function CadConstructionDesignerModal({
                           Szklenie / Wypełnienie
                         </label>
                         {fillType && (
-                          <span className="font-mono text-[10px] text-cyan-700 font-bold">
+                          <span className="font-mono text-[10px] text-blue-700 font-bold">
                             {fillType}
                           </span>
                         )}
@@ -1089,7 +1089,7 @@ export function CadConstructionDesignerModal({
                         value={fillType}
                         onChange={(e) => setFillType(e.target.value)}
                         placeholder="np. HART 10, VSG 44.2, PAKIET 4/16/4..."
-                        className="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-slate-900 font-medium focus:outline-none focus:border-cyan-500 text-xs"
+                        className="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-slate-900 font-medium focus:outline-none focus:border-blue-500 text-xs"
                       />
                     </div>
 
@@ -1100,7 +1100,7 @@ export function CadConstructionDesignerModal({
                           Kolor profili (RAL)
                         </label>
                         {color && (
-                          <span className="font-mono text-[10px] text-cyan-700 font-bold">
+                          <span className="font-mono text-[10px] text-blue-700 font-bold">
                             {color}
                           </span>
                         )}
@@ -1110,7 +1110,7 @@ export function CadConstructionDesignerModal({
                         value={color}
                         onChange={(e) => setColor(e.target.value)}
                         placeholder="np. RAL 7016MAT, RAL 9005MAT, RAL 9016..."
-                        className="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-slate-900 font-mono font-medium focus:outline-none focus:border-cyan-500 text-xs"
+                        className="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-slate-900 font-mono font-medium focus:outline-none focus:border-blue-500 text-xs"
                       />
                     </div>
                   </div>
@@ -1127,7 +1127,7 @@ export function CadConstructionDesignerModal({
                       aria-checked={hasDescription}
                       onClick={() => setHasDescription(!hasDescription)}
                       className={`relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
-                        hasDescription ? "bg-cyan-600" : "bg-slate-300"
+                        hasDescription ? "bg-blue-600" : "bg-slate-300"
                       }`}
                     >
                       <span
@@ -1140,7 +1140,7 @@ export function CadConstructionDesignerModal({
                       onClick={() => setHasDescription(!hasDescription)}
                       className="text-[11px] font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5 cursor-pointer select-none"
                     >
-                      <FileText size={13} className="text-cyan-600" /> Opis techniczny szablonu
+                      <FileText size={13} className="text-blue-600" /> Opis techniczny szablonu
                       <span className="text-[10px] text-slate-400 font-normal lowercase">(opcjonalnie)</span>
                     </label>
                   </div>
@@ -1157,7 +1157,7 @@ export function CadConstructionDesignerModal({
                       value={description}
                       onChange={(e) => setDescription(e.target.value)}
                       placeholder="Krótki opis przeznaczenia, montażu i parametrów"
-                      className="w-full bg-white border border-slate-300 rounded-lg px-3 py-1.5 text-slate-700 text-xs focus:outline-none focus:border-cyan-500 resize-none"
+                      className="w-full bg-white border border-slate-300 rounded-lg px-3 py-1.5 text-slate-700 text-xs focus:outline-none focus:border-blue-500 resize-none"
                     />
                   </div>
                 )}
@@ -1182,7 +1182,7 @@ export function CadConstructionDesignerModal({
                 <button
                   type="button"
                   onClick={() => setActiveSidebarTab("params")}
-                  className="text-[10px] font-semibold text-cyan-600 hover:text-cyan-800 flex items-center gap-0.5 shrink-0 cursor-pointer"
+                  className="text-[10px] font-semibold text-blue-600 hover:text-blue-800 flex items-center gap-0.5 shrink-0 cursor-pointer"
                 >
                   <span>Parametry</span>
                   <ArrowRight size={11} />
@@ -1208,10 +1208,10 @@ export function CadConstructionDesignerModal({
                     setInstallationMarkupType("percent");
                     setInstallationMarkupValue(20);
                   }}
-                  className="w-full text-center text-xs font-semibold text-cyan-800 hover:text-cyan-950 bg-cyan-50 hover:bg-cyan-100 border border-cyan-200 py-2 px-3 rounded-xl transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-2xs"
+                  className="w-full text-center text-xs font-semibold text-blue-800 hover:text-cyan-950 bg-blue-50 hover:bg-blue-100 border border-blue-200 py-2 px-3 rounded-xl transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-2xs"
                   title="Wczytaj automatycznie koszty i ceny z oficjalnego kalkulatora szkła (Excel)"
                 >
-                  <Calculator size={14} className="text-cyan-600" />
+                  <Calculator size={14} className="text-blue-600" />
                   <span>Przelicz z kalkulatora szkła (Excel)</span>
                 </button>
               )}
@@ -1220,7 +1220,7 @@ export function CadConstructionDesignerModal({
               <div className="bg-white p-3.5 rounded-xl border border-slate-200 space-y-3 shadow-2xs">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <span className="w-5 h-5 rounded-md bg-cyan-100 text-cyan-800 flex items-center justify-center text-[10px] font-bold">1</span>
+                    <span className="w-5 h-5 rounded-md bg-blue-100 text-blue-800 flex items-center justify-center text-[10px] font-bold">1</span>
                     <div>
                       <span className="text-[11px] font-bold uppercase tracking-wider text-slate-800 block">
                         Materiał
@@ -1256,7 +1256,7 @@ export function CadConstructionDesignerModal({
                           setMaterialCostNet(val);
                         }}
                         placeholder="0"
-                        className="w-full h-8 bg-slate-50 border border-slate-300 rounded-lg px-2.5 text-slate-900 font-mono font-bold focus:outline-none focus:border-cyan-500 text-xs pr-7"
+                        className="w-full h-8 bg-slate-50 border border-slate-300 rounded-lg px-2.5 text-slate-900 font-mono font-bold focus:outline-none focus:border-blue-500 text-xs pr-7"
                       />
                       <span className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 font-medium text-[10px] pointer-events-none">
                         zł
@@ -1274,7 +1274,7 @@ export function CadConstructionDesignerModal({
                           type="button"
                           onClick={() => setMaterialMarkupType("percent")}
                           className={`px-1.5 py-0.5 transition-colors cursor-pointer ${
-                            materialMarkupType === "percent" ? "bg-cyan-600 text-white" : "text-slate-600 hover:bg-slate-200"
+                            materialMarkupType === "percent" ? "bg-blue-600 text-white" : "text-slate-600 hover:bg-slate-200"
                           }`}
                         >
                           %
@@ -1283,7 +1283,7 @@ export function CadConstructionDesignerModal({
                           type="button"
                           onClick={() => setMaterialMarkupType("amount")}
                           className={`px-1.5 py-0.5 transition-colors cursor-pointer ${
-                            materialMarkupType === "amount" ? "bg-cyan-600 text-white" : "text-slate-600 hover:bg-slate-200"
+                            materialMarkupType === "amount" ? "bg-blue-600 text-white" : "text-slate-600 hover:bg-slate-200"
                           }`}
                         >
                           zł
@@ -1301,7 +1301,7 @@ export function CadConstructionDesignerModal({
                           setMaterialMarkupValue(val);
                         }}
                         placeholder="0"
-                        className="w-full h-8 bg-slate-50 border border-slate-300 rounded-lg px-2.5 text-slate-900 font-mono font-bold focus:outline-none focus:border-cyan-500 text-xs pr-7"
+                        className="w-full h-8 bg-slate-50 border border-slate-300 rounded-lg px-2.5 text-slate-900 font-mono font-bold focus:outline-none focus:border-blue-500 text-xs pr-7"
                       />
                       <span className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 font-medium text-[10px] pointer-events-none">
                         {materialMarkupType === "percent" ? "%" : "zł"}
@@ -1317,7 +1317,7 @@ export function CadConstructionDesignerModal({
                       Akcesoria szklarskie (szczotki i uchwyty)
                     </label>
                     {(numBrushesCost > 0 || numHandlesCost > 0) && (
-                      <span className="text-[10px] font-mono text-cyan-700 bg-cyan-50 px-1.5 py-0.5 rounded border border-cyan-200">
+                      <span className="text-[10px] font-mono text-blue-700 bg-blue-50 px-1.5 py-0.5 rounded border border-blue-200">
                         Suma materiału: {totalMaterialCost.toLocaleString("pl-PL")} zł
                       </span>
                     )}
@@ -1339,7 +1339,7 @@ export function CadConstructionDesignerModal({
                             setBrushesCostNet(val);
                           }}
                           placeholder="0"
-                          className="w-full h-8 bg-slate-50 border border-slate-300 rounded-lg px-2.5 text-slate-900 font-mono font-bold focus:outline-none focus:border-cyan-500 text-xs pr-7"
+                          className="w-full h-8 bg-slate-50 border border-slate-300 rounded-lg px-2.5 text-slate-900 font-mono font-bold focus:outline-none focus:border-blue-500 text-xs pr-7"
                         />
                         <span className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 font-medium text-[10px] pointer-events-none">
                           zł
@@ -1362,7 +1362,7 @@ export function CadConstructionDesignerModal({
                             setHandlesCostNet(val);
                           }}
                           placeholder="0"
-                          className="w-full h-8 bg-slate-50 border border-slate-300 rounded-lg px-2.5 text-slate-900 font-mono font-bold focus:outline-none focus:border-cyan-500 text-xs pr-7"
+                          className="w-full h-8 bg-slate-50 border border-slate-300 rounded-lg px-2.5 text-slate-900 font-mono font-bold focus:outline-none focus:border-blue-500 text-xs pr-7"
                         />
                         <span className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 font-medium text-[10px] pointer-events-none">
                           zł
@@ -1377,7 +1377,7 @@ export function CadConstructionDesignerModal({
               <div className="bg-white p-3.5 rounded-xl border border-slate-200 space-y-3 shadow-2xs">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <span className="w-5 h-5 rounded-md bg-cyan-100 text-cyan-800 flex items-center justify-center text-[10px] font-bold">2</span>
+                    <span className="w-5 h-5 rounded-md bg-blue-100 text-blue-800 flex items-center justify-center text-[10px] font-bold">2</span>
                     <div>
                       <span className="text-[11px] font-bold uppercase tracking-wider text-slate-800 block">
                         Montaż
@@ -1412,7 +1412,7 @@ export function CadConstructionDesignerModal({
                       onClick={() => setInstallationUnit("m2")}
                       className={`px-2 py-0.5 rounded transition-all cursor-pointer ${
                         installationUnit === "m2"
-                          ? "bg-cyan-600 text-white shadow-xs"
+                          ? "bg-blue-600 text-white shadow-xs"
                           : "text-slate-600 hover:text-slate-900"
                       }`}
                       title="Kalkulacja wg powierzchni w m²"
@@ -1424,7 +1424,7 @@ export function CadConstructionDesignerModal({
                       onClick={() => setInstallationUnit("mb")}
                       className={`px-2 py-0.5 rounded transition-all cursor-pointer ${
                         installationUnit === "mb"
-                          ? "bg-cyan-600 text-white shadow-xs"
+                          ? "bg-blue-600 text-white shadow-xs"
                           : "text-slate-600 hover:text-slate-900"
                       }`}
                       title="Kalkulacja wg szerokości w mb"
@@ -1436,7 +1436,7 @@ export function CadConstructionDesignerModal({
                       onClick={() => setInstallationUnit("fixed")}
                       className={`px-2 py-0.5 rounded transition-all cursor-pointer ${
                         installationUnit === "fixed"
-                          ? "bg-cyan-600 text-white shadow-xs"
+                          ? "bg-blue-600 text-white shadow-xs"
                           : "text-slate-600 hover:text-slate-900"
                       }`}
                       title="Stała kwota bez przeliczania"
@@ -1480,7 +1480,7 @@ export function CadConstructionDesignerModal({
                             setInstallationCostNet(val);
                           }}
                           placeholder="0"
-                          className="w-full h-8 bg-slate-50 border border-slate-300 rounded-lg px-2.5 text-slate-900 font-mono font-bold focus:outline-none focus:border-cyan-500 text-xs pr-7"
+                          className="w-full h-8 bg-slate-50 border border-slate-300 rounded-lg px-2.5 text-slate-900 font-mono font-bold focus:outline-none focus:border-blue-500 text-xs pr-7"
                         />
                         <span className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 font-medium text-[10px] pointer-events-none">
                           zł
@@ -1498,7 +1498,7 @@ export function CadConstructionDesignerModal({
                             setInstallationUnitRate(val);
                           }}
                           placeholder="0"
-                          className="w-full h-8 bg-slate-50 border border-slate-300 rounded-lg px-2.5 text-slate-900 font-mono font-bold focus:outline-none focus:border-cyan-500 text-xs pr-12"
+                          className="w-full h-8 bg-slate-50 border border-slate-300 rounded-lg px-2.5 text-slate-900 font-mono font-bold focus:outline-none focus:border-blue-500 text-xs pr-12"
                         />
                         <span className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 font-medium text-[10px] pointer-events-none">
                           {installationUnit === "m2" ? "zł/m²" : "zł/mb"}
@@ -1528,7 +1528,7 @@ export function CadConstructionDesignerModal({
                           type="button"
                           onClick={() => setInstallationMarkupType("percent")}
                           className={`px-1.5 py-0.5 transition-colors cursor-pointer ${
-                            installationMarkupType === "percent" ? "bg-cyan-600 text-white" : "text-slate-600 hover:bg-slate-200"
+                            installationMarkupType === "percent" ? "bg-blue-600 text-white" : "text-slate-600 hover:bg-slate-200"
                           }`}
                         >
                           %
@@ -1537,7 +1537,7 @@ export function CadConstructionDesignerModal({
                           type="button"
                           onClick={() => setInstallationMarkupType("amount")}
                           className={`px-1.5 py-0.5 transition-colors cursor-pointer ${
-                            installationMarkupType === "amount" ? "bg-cyan-600 text-white" : "text-slate-600 hover:bg-slate-200"
+                            installationMarkupType === "amount" ? "bg-blue-600 text-white" : "text-slate-600 hover:bg-slate-200"
                           }`}
                         >
                           zł
@@ -1555,7 +1555,7 @@ export function CadConstructionDesignerModal({
                           setInstallationMarkupValue(val);
                         }}
                         placeholder="0"
-                        className="w-full h-8 bg-slate-50 border border-slate-300 rounded-lg px-2.5 text-slate-900 font-mono font-bold focus:outline-none focus:border-cyan-500 text-xs pr-7"
+                        className="w-full h-8 bg-slate-50 border border-slate-300 rounded-lg px-2.5 text-slate-900 font-mono font-bold focus:outline-none focus:border-blue-500 text-xs pr-7"
                       />
                       <span className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 font-medium text-[10px] pointer-events-none">
                         {installationMarkupType === "percent"
@@ -1838,7 +1838,7 @@ export function CadConstructionDesignerModal({
           {/* PRAWA STRONA: PŁÓTNO CAD NA ŻYWO (CadCanvas) */}
           <div className="flex-1 min-w-0 min-h-0 bg-slate-100 flex flex-col relative overflow-hidden">
             {/* Informacja na górze podglądu CAD */}
-            <div className="h-9 bg-white/80 backdrop-blur-xs border-b border-slate-200 px-4 flex items-center justify-between text-xs font-sans shrink-0">
+            <div className="h-9 bg-white/80 border-b border-slate-200 px-4 flex items-center justify-between text-xs font-sans shrink-0">
               <div className="flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                 <span className="font-semibold text-slate-700">Rysunek CAD na żywo</span>

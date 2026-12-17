@@ -45,7 +45,7 @@ export default function SideDrawer({
       {/* tło */}
       <div
         onClick={onClose}
-        className="absolute inset-0 bg-black/30 backdrop-blur-[1px] transition-opacity duration-300 ease-out"
+        className="absolute inset-0 bg-black/30 transition-opacity duration-300 ease-out"
         style={{ opacity: open ? 1 : 0 }}
       />
       {/* panel */}

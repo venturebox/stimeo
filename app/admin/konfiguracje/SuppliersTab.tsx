@@ -292,7 +292,7 @@ function SupplierProductsEditor({
                     }`}
                     title="Ustaw pytania zadawane podczas składania zamówienia dla tego produktu"
                   >
-                    ❓ Pytania ({questions.length}) {isExpanded ? "▲" : "▼"}
+                    Pytania ({questions.length})
                   </button>
                   <button
                     type="button"

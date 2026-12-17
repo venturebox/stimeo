@@ -191,13 +191,13 @@ export function BottomTabsBar({
             onClick={() => onSelectTab("offer")}
             className={`px-3 py-1.5 rounded-md text-xs font-bold flex items-center gap-1.5 transition-all shadow-xs shrink-0 cursor-pointer ${
               activeTab === "offer"
-                ? "bg-[#4ABBC3] text-white ring-2 ring-[#4ABBC3]/30"
+                ? "bg-[#2c73ff] text-white ring-2 ring-[#2c73ff]/30"
                 : "bg-[#f3f5f8] text-[#1f2937] hover:bg-[#e8ecf2] border border-[#d4dae3]"
             }`}
           >
             <FileText
               size={13}
-              className={activeTab === "offer" ? "text-white" : "text-[#4ABBC3]"}
+              className={activeTab === "offer" ? "text-white" : "text-[#2c73ff]"}
             />
             <span>OFERTA</span>
             <span
@@ -226,7 +226,7 @@ export function BottomTabsBar({
             >
               <Layers
                 size={13}
-                className={activeTab === "all-cad" ? "text-[#4ABBC3]" : "text-[#0e7490]"}
+                className={activeTab === "all-cad" ? "text-[#2c73ff]" : "text-[#2c73ff]"}
               />
               <span>WSZYSTKIE CAD</span>
             </button>
@@ -247,7 +247,7 @@ export function BottomTabsBar({
                 title={`${it.name} (${it.widthMm}x${it.heightMm}mm)`}
                 className={`px-3.5 py-1.5 rounded-md text-xs font-mono font-bold transition-all flex items-center gap-1.5 shrink-0 cursor-pointer ${
                   isActive
-                    ? "bg-[#0e7490] text-white shadow-xs ring-2 ring-[#0e7490]/30"
+                    ? "bg-[#2c73ff] text-white shadow-xs ring-2 ring-[#2c73ff]/30"
                     : "bg-white text-[#4b5563] hover:text-[#0b1220] hover:bg-[#f8fafc] border border-[#d4dae3]"
                 }`}
               >
@@ -283,7 +283,7 @@ export function BottomTabsBar({
               disabled={isGeneratingOffer}
               onClick={toggleDropdown}
               title="Wybierz szablon i wygeneruj ofertę w PDF"
-              className="px-3 py-1.5 rounded-md text-xs font-semibold bg-[#4ABBC3] hover:bg-[#35a3ab] disabled:opacity-60 text-white flex items-center gap-1.5 transition-colors shadow-2xs shrink-0 cursor-pointer"
+              className="px-3 py-1.5 rounded-md text-xs font-semibold bg-[#2c73ff] hover:bg-[#1f5fe0] disabled:opacity-60 text-white flex items-center gap-1.5 transition-colors shadow-2xs shrink-0 cursor-pointer"
             >
               {isGeneratingOffer ? (
                 <Loader2 size={13} className="animate-spin text-white" />
@@ -312,7 +312,7 @@ export function BottomTabsBar({
                     <Link
                       href="/admin/ustawienia?tab=szablony-ofert"
                       onClick={() => setShowTemplateDropdown(false)}
-                      className="text-[10.5px] text-[#0e7490] hover:underline flex items-center gap-1 font-medium"
+                      className="text-[10.5px] text-[#2c73ff] hover:underline flex items-center gap-1 font-medium"
                     >
                       <Settings size={10} />
                       <span>Zarządzaj</span>
@@ -347,7 +347,7 @@ export function BottomTabsBar({
                         >
                           <div className="min-w-0">
                             <div className="font-semibold text-[#0b1220] flex items-center gap-1.5">
-                              <FileText size={12} className="text-[#0e7490] shrink-0" />
+                              <FileText size={12} className="text-[#2c73ff] shrink-0" />
                               <span className="truncate">{tpl.name}</span>
                             </div>
                             {tpl.description && (
@@ -357,8 +357,8 @@ export function BottomTabsBar({
                             )}
                           </div>
                           {tpl.isDefault && (
-                            <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-[rgba(74,187,195,0.14)] text-[#0e7490] text-[9.5px] font-bold shrink-0">
-                              <Star size={9} className="fill-[#0e7490]" />
+                            <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-[rgba(44, 115, 255,0.14)] text-[#2c73ff] text-[9.5px] font-bold shrink-0">
+                              <Star size={9} className="fill-[#2c73ff]" />
                               Domyślny
                             </span>
                           )}

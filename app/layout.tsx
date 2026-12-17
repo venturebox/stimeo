@@ -24,9 +24,9 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "ADK — System zarzadzania klientami",
+  title: "Stimeo — Panel sprzedaży, ofert i zleceń",
   description:
-    "ADK CRM — panel zarzadzania klientami, harmonogramem i ustawieniami.",
+    "Stimeo — system zarządzania szansami sprzedaży, ofertami CAD i zleceniami.",
   icons: {
     icon: "/favicon.jpg",
     shortcut: "/favicon.ico",
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
-    title: "Grupa ADK",
+    title: "Stimeo",
   },
 };
 

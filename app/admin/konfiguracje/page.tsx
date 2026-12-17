@@ -1,10 +1,6 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { ExpenseCategoriesTab } from "./ExpenseCategoriesTab";
-import { EventTypesTab } from "./EventTypesTab";
-import { InstallationTeamsTab } from "./InstallationTeamsTab";
-import { TaskTemplatesTab } from "./TaskTemplatesTab";
 import { VatRateNamesTab } from "./VatRateNamesTab";
 import { SzablonyTab } from "./SzablonyTab";
 import { SuppliersTab } from "./SuppliersTab";
@@ -12,26 +8,18 @@ import { CrmTab } from "./CrmTab";
 import { ServicesTab } from "./ServicesTab";
 
 type ConfigTab =
-  | "wydatki"
-  | "typy-wydarzen"
-  | "ekipy-montazowe"
-  | "szablony-zadan"
+  | "uslugi"
+  | "dostawcy"
   | "nazwy-vat"
   | "szablony"
-  | "dostawcy"
-  | "crm"
-  | "uslugi";
+  | "crm";
 
 const TABS: Array<{ key: ConfigTab; label: string }> = [
-  { key: "wydatki", label: "Kategorie wydatków" },
-  { key: "typy-wydarzen", label: "Typy wydarzeń" },
-  { key: "ekipy-montazowe", label: "Ekipy montażowe" },
-  { key: "szablony-zadan", label: "Szablony zadań" },
+  { key: "uslugi", label: "Usługi" },
+  { key: "dostawcy", label: "Dostawcy" },
   { key: "nazwy-vat", label: "Nazwy pozycji (VAT)" },
   { key: "szablony", label: "Szablony" },
-  { key: "dostawcy", label: "Dostawcy" },
   { key: "crm", label: "CRM" },
-  { key: "uslugi", label: "Usługi" },
 ];
 
 export default function KonfiguracjePage() {
@@ -43,7 +31,7 @@ export default function KonfiguracjePage() {
         return tabParam as ConfigTab;
       }
     }
-    return "wydatki";
+    return "uslugi";
   });
 
   useEffect(() => {
@@ -96,15 +84,11 @@ export default function KonfiguracjePage() {
       </div>
 
       {/* Tab content */}
-      {activeTab === "wydatki" && <ExpenseCategoriesTab />}
-      {activeTab === "typy-wydarzen" && <EventTypesTab />}
-      {activeTab === "ekipy-montazowe" && <InstallationTeamsTab />}
-      {activeTab === "szablony-zadan" && <TaskTemplatesTab />}
+      {activeTab === "uslugi" && <ServicesTab />}
+      {activeTab === "dostawcy" && <SuppliersTab />}
       {activeTab === "nazwy-vat" && <VatRateNamesTab />}
       {activeTab === "szablony" && <SzablonyTab />}
-      {activeTab === "dostawcy" && <SuppliersTab />}
       {activeTab === "crm" && <CrmTab />}
-      {activeTab === "uslugi" && <ServicesTab />}
     </div>
   );
 }

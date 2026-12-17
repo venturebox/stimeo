@@ -77,24 +77,9 @@ export function LeftPropertiesPanel({
   const [isDescModalOpen, setIsDescModalOpen] = React.useState(false);
   const [descModalDraft, setDescModalDraft] = React.useState<string>("");
   const [focusedField, setFocusedField] = React.useState<string | null>(null);
-  const [openRoofDropdown, setOpenRoofDropdown] = React.useState<"width" | "height" | null>(null);
   const roofDimContainerRef = React.useRef<HTMLDivElement | null>(null);
   const widthInputRef = React.useRef<HTMLInputElement | null>(null);
   const heightInputRef = React.useRef<HTMLInputElement | null>(null);
-
-  React.useEffect(() => {
-    if (!openRoofDropdown) return;
-    const onMouseDown = (e: MouseEvent) => {
-      if (
-        roofDimContainerRef.current &&
-        !roofDimContainerRef.current.contains(e.target as Node)
-      ) {
-        setOpenRoofDropdown(null);
-      }
-    };
-    document.addEventListener("mousedown", onMouseDown);
-    return () => document.removeEventListener("mousedown", onMouseDown);
-  }, [openRoofDropdown]);
 
   React.useEffect(() => {
     if (focusedField !== "width") setWidthInput(String(item.widthMm || 2880));
@@ -417,8 +402,8 @@ export function LeftPropertiesPanel({
     <aside className="w-80 bg-white border-r border-[#e3e7ee] flex flex-col h-full text-[#1f2937] select-none overflow-hidden shrink-0">
       {/* Header */}
       <div className="h-10 bg-[#f8fafc] border-b border-[#e3e7ee] px-4 flex items-center justify-between text-xs font-bold text-[#0b1220]">
-        <span className="flex items-center gap-1.5 text-[#0e7490]">
-          <Settings2 size={14} className="text-[#4ABBC3]" /> Parametry konstrukcji #{item.positionIndex}
+        <span className="flex items-center gap-1.5 text-[#2c73ff]">
+          <Settings2 size={14} className="text-[#2c73ff]" /> Parametry konstrukcji #{item.positionIndex}
         </span>
         <span className="text-[11px] font-mono text-[#7c8597]">
           Pozycja {item.positionIndex}
@@ -433,7 +418,7 @@ export function LeftPropertiesPanel({
             <label className="block text-[10px] font-bold uppercase tracking-wider text-[#7c8597] mb-1">
               Nr pozycji
             </label>
-            <div className="bg-[#f3f5f8] border border-[#e3e7ee] rounded-md px-2.5 py-1.5 font-mono font-bold text-[#0e7490]">
+            <div className="bg-[#f3f5f8] border border-[#e3e7ee] rounded-md px-2.5 py-1.5 font-mono font-bold text-[#2c73ff]">
               #{item.positionIndex}
             </div>
           </div>
@@ -449,7 +434,7 @@ export function LeftPropertiesPanel({
               onChange={(e) =>
                 onChange({ quantity: Math.max(1, parseInt(e.target.value) || 1) })
               }
-              className="w-full bg-white border border-[#d4dae3] rounded-md px-2.5 py-1.5 text-[#0b1220] font-mono focus:border-[#4ABBC3] focus:ring-2 focus:ring-[#4ABBC3]/20 focus:outline-none"
+              className="w-full bg-white border border-[#d4dae3] rounded-md px-2.5 py-1.5 text-[#0b1220] font-mono focus:border-[#2c73ff] focus:ring-2 focus:ring-[#2c73ff]/20 focus:outline-none"
             />
           </div>
         </div>
@@ -475,7 +460,7 @@ export function LeftPropertiesPanel({
                 e.currentTarget.blur();
               }
             }}
-            className="w-full bg-white border border-[#d4dae3] rounded-md px-2.5 py-1.5 text-[#0b1220] font-medium focus:border-[#4ABBC3] focus:ring-2 focus:ring-[#4ABBC3]/20 focus:outline-none text-xs"
+            className="w-full bg-white border border-[#d4dae3] rounded-md px-2.5 py-1.5 text-[#0b1220] font-medium focus:border-[#2c73ff] focus:ring-2 focus:ring-[#2c73ff]/20 focus:outline-none text-xs"
             placeholder="np. System całoszklany 3-torowy"
           />
         </div>
@@ -483,8 +468,8 @@ export function LeftPropertiesPanel({
         {/* Sekcja: Wymiary i podział CAD */}
         <div className="bg-[#f8fafc] p-3 rounded-lg border border-[#e3e7ee] space-y-2.5">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-1.5 text-[#0e7490] font-bold text-[11px] uppercase tracking-wide">
-              <Ruler size={13} className="text-[#4ABBC3]" /> Wymiary CAD
+            <div className="flex items-center gap-1.5 text-[#2c73ff] font-bold text-[11px] uppercase tracking-wide">
+              <Ruler size={13} className="text-[#2c73ff]" /> Wymiary CAD
             </div>
             <div className="flex items-center gap-1.5">
               <span className="text-[10px] text-[#7c8597] font-mono">
@@ -502,43 +487,52 @@ export function LeftPropertiesPanel({
                 <div className="relative flex items-center">
                   <input
                     ref={widthInputRef}
-                    type={isRoof ? "text" : "number"}
+                    type="number"
                     inputMode="numeric"
                     step={10}
                     min={300}
                     max={12000}
                     disabled={readOnly}
                     value={widthInput}
-                    onFocus={() => {
-                      setFocusedField("width");
-                      if (isRoof) setOpenRoofDropdown("width");
-                    }}
+                    onFocus={() => setFocusedField("width")}
                     onChange={(e) => setWidthInput(e.target.value)}
                     onBlur={commitWidth}
                     onKeyDown={(e) => {
                       if (e.key === "Enter") {
-                        setOpenRoofDropdown(null);
                         e.currentTarget.blur();
                       }
                     }}
-                    className={`w-full bg-white border border-[#d4dae3] rounded-md px-2.5 py-1 text-[#0b1220] font-mono font-bold focus:border-[#4ABBC3] focus:outline-none ${
-                      isRoof && !readOnly ? "pr-7" : ""
-                    }`}
+                    className="w-full bg-white border border-[#d4dae3] rounded-md px-2.5 py-1 text-[#0b1220] font-mono font-bold focus:border-[#2c73ff] focus:outline-none"
                   />
-                  {isRoof && !readOnly && (
-                    <button
-                      type="button"
-                      onMouseDown={(e) => {
-                        e.preventDefault();
-                        setOpenRoofDropdown((prev) => (prev === "width" ? null : "width"));
-                      }}
-                      className="absolute right-1.5 p-0.5 text-[#64748b] hover:text-[#0e7490] cursor-pointer"
-                      title="Wybierz szerokość z tabeli"
-                    >
-                      <ChevronDown size={13} />
-                    </button>
-                  )}
                 </div>
+                {isRoof && !readOnly && (
+                  <select
+                    aria-label="Standardowa szerokość zadaszenia"
+                    value={
+                      ROOF_STANDARD_WIDTHS_CM.includes(Math.round((item.widthMm || 0) / 10) as (typeof ROOF_STANDARD_WIDTHS_CM)[number])
+                        ? String(item.widthMm)
+                        : ""
+                    }
+                    onChange={(e) => {
+                      if (!e.target.value) return;
+                      const wMm = Number(e.target.value);
+                      setWidthInput(String(wMm));
+                      setFocusedField(null);
+                      applyDimensionChange(wMm, item.heightMm || 3000);
+                    }}
+                    className="mt-1 w-full bg-[#f8fafc] border border-[#d4dae3] rounded-md px-2 py-1 text-[11px] font-mono text-[#334155] focus:border-[#2c73ff] focus:outline-none cursor-pointer"
+                  >
+                    <option value="">Wymiar standardowy...</option>
+                    {ROOF_STANDARD_WIDTHS_CM.map((wCm) => {
+                      const wMm = wCm * 10;
+                      return (
+                        <option key={wCm} value={String(wMm)}>
+                          {wCm} cm ({wMm} mm)
+                        </option>
+                      );
+                    })}
+                  </select>
+                )}
               </div>
 
               <div>
@@ -548,149 +542,54 @@ export function LeftPropertiesPanel({
                 <div className="relative flex items-center">
                   <input
                     ref={heightInputRef}
-                    type={isRoof ? "text" : "number"}
+                    type="number"
                     inputMode="numeric"
                     step={10}
                     min={300}
                     max={8000}
                     disabled={readOnly}
                     value={heightInput}
-                    onFocus={() => {
-                      setFocusedField("height");
-                      if (isRoof) setOpenRoofDropdown("height");
-                    }}
+                    onFocus={() => setFocusedField("height")}
                     onChange={(e) => setHeightInput(e.target.value)}
                     onBlur={commitHeight}
                     onKeyDown={(e) => {
                       if (e.key === "Enter") {
-                        setOpenRoofDropdown(null);
                         e.currentTarget.blur();
                       }
                     }}
-                    className={`w-full bg-white border border-[#d4dae3] rounded-md px-2.5 py-1 text-[#0b1220] font-mono font-bold focus:border-[#4ABBC3] focus:outline-none ${
-                      isRoof && !readOnly ? "pr-7" : ""
-                    }`}
+                    className="w-full bg-white border border-[#d4dae3] rounded-md px-2.5 py-1 text-[#0b1220] font-mono font-bold focus:border-[#2c73ff] focus:outline-none"
                   />
-                  {isRoof && !readOnly && (
-                    <button
-                      type="button"
-                      onMouseDown={(e) => {
-                        e.preventDefault();
-                        setOpenRoofDropdown((prev) => (prev === "height" ? null : "height"));
-                      }}
-                      className="absolute right-1.5 p-0.5 text-[#64748b] hover:text-[#0e7490] cursor-pointer"
-                      title="Wybierz głębokość z tabeli"
-                    >
-                      <ChevronDown size={13} />
-                    </button>
-                  )}
                 </div>
+                {isRoof && !readOnly && (
+                  <select
+                    aria-label="Standardowa głębokość zadaszenia"
+                    value={
+                      ROOF_STANDARD_DEPTHS_CM.includes(Math.round((item.heightMm || 0) / 10) as (typeof ROOF_STANDARD_DEPTHS_CM)[number])
+                        ? String(item.heightMm)
+                        : ""
+                    }
+                    onChange={(e) => {
+                      if (!e.target.value) return;
+                      const dMm = Number(e.target.value);
+                      setHeightInput(String(dMm));
+                      setFocusedField(null);
+                      applyDimensionChange(item.widthMm || 4060, dMm);
+                    }}
+                    className="mt-1 w-full bg-[#f8fafc] border border-[#d4dae3] rounded-md px-2 py-1 text-[11px] font-mono text-[#334155] focus:border-[#2c73ff] focus:outline-none cursor-pointer"
+                  >
+                    <option value="">Wymiar standardowy...</option>
+                    {ROOF_STANDARD_DEPTHS_CM.map((dCm) => {
+                      const dMm = dCm * 10;
+                      return (
+                        <option key={dCm} value={String(dMm)}>
+                          {dCm} cm ({dCm <= 400 ? "STD" : "PRO+"})
+                        </option>
+                      );
+                    })}
+                  </select>
+                )}
               </div>
             </div>
-
-            {isRoof && openRoofDropdown === "width" && !readOnly && (
-              <div className="absolute left-0 right-0 top-full mt-1.5 z-40 bg-white border border-[#cbd5e1] rounded-lg shadow-lg overflow-hidden">
-                <div className="p-2 grid grid-cols-2 gap-1.5 max-h-56 overflow-y-auto">
-                  {ROOF_STANDARD_WIDTHS_CM.map((wCm) => {
-                    const wMm = wCm * 10;
-                    const isCurrent = item.widthMm === wMm;
-                    const badgeCls =
-                      wCm <= 606
-                        ? "bg-emerald-50 text-emerald-700 border-emerald-200"
-                        : wCm <= 906
-                        ? "bg-amber-50 text-amber-700 border-amber-200"
-                        : "bg-rose-50 text-rose-700 border-rose-200";
-                    return (
-                      <button
-                        key={wCm}
-                        type="button"
-                        onMouseDown={(e) => {
-                          e.preventDefault();
-                          setWidthInput(String(wMm));
-                          setOpenRoofDropdown(null);
-                          setFocusedField(null);
-                          applyDimensionChange(wMm, item.heightMm || 3000);
-                        }}
-                        className={`px-2 py-1 rounded-md border text-[11px] font-mono font-bold flex items-center justify-between transition-all cursor-pointer ${
-                          isCurrent
-                            ? "ring-2 ring-[#4ABBC3] bg-[#f0fdff] border-[#4ABBC3]"
-                            : `${badgeCls} hover:brightness-95`
-                        }`}
-                      >
-                        <span>{wCm} cm</span>
-                        <span className="text-[9.5px] opacity-65 font-normal">{wMm}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-                <button
-                  type="button"
-                  onMouseDown={(e) => {
-                    e.preventDefault();
-                    setOpenRoofDropdown(null);
-                    widthInputRef.current?.focus();
-                    widthInputRef.current?.select();
-                  }}
-                  className="w-full px-2.5 py-1.5 bg-slate-50 hover:bg-slate-100 border-t border-slate-200 flex items-center justify-between text-[11px] font-medium text-[#475569] cursor-pointer"
-                >
-                  <span>Wpisz własną szerokość (mm)</span>
-                  <Pencil size={11} />
-                </button>
-              </div>
-            )}
-
-            {isRoof && openRoofDropdown === "height" && !readOnly && (
-              <div className="absolute left-0 right-0 top-full mt-1.5 z-40 bg-white border border-[#cbd5e1] rounded-lg shadow-lg overflow-hidden">
-                <div className="p-2 grid grid-cols-2 gap-1.5 max-h-56 overflow-y-auto">
-                  {ROOF_STANDARD_DEPTHS_CM.map((dCm) => {
-                    const dMm = dCm * 10;
-                    const isCurrent = item.heightMm === dMm;
-                    const badgeCls =
-                      dCm <= 400
-                        ? "bg-emerald-50 text-emerald-700 border-emerald-200"
-                        : dCm <= 500
-                        ? "bg-amber-50 text-amber-700 border-amber-200"
-                        : "bg-rose-50 text-rose-700 border-rose-200";
-                    return (
-                      <button
-                        key={dCm}
-                        type="button"
-                        onMouseDown={(e) => {
-                          e.preventDefault();
-                          setHeightInput(String(dMm));
-                          setOpenRoofDropdown(null);
-                          setFocusedField(null);
-                          applyDimensionChange(item.widthMm || 4060, dMm);
-                        }}
-                        className={`px-2 py-1 rounded-md border text-[11px] font-mono font-bold flex items-center justify-between transition-all cursor-pointer ${
-                          isCurrent
-                            ? "ring-2 ring-[#4ABBC3] bg-[#f0fdff] border-[#4ABBC3]"
-                            : `${badgeCls} hover:brightness-95`
-                        }`}
-                      >
-                        <span>{dCm} cm</span>
-                        <span className="text-[9.5px] opacity-70 font-sans font-semibold">
-                          {dCm <= 400 ? "STD" : "PRO+"}
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
-                <button
-                  type="button"
-                  onMouseDown={(e) => {
-                    e.preventDefault();
-                    setOpenRoofDropdown(null);
-                    heightInputRef.current?.focus();
-                    heightInputRef.current?.select();
-                  }}
-                  className="w-full px-2.5 py-1.5 bg-slate-50 hover:bg-slate-100 border-t border-slate-200 flex items-center justify-between text-[11px] font-medium text-[#475569] cursor-pointer"
-                >
-                  <span>Wpisz własną głębokość (mm)</span>
-                  <Pencil size={11} />
-                </button>
-              </div>
-            )}
           </div>
 
           {isTriangle ? (
@@ -728,8 +627,8 @@ export function LeftPropertiesPanel({
                       onClick={() => onChange({ panesCount: modCount })}
                       className={`py-1 rounded text-xs font-mono font-bold border transition-colors cursor-pointer ${
                         active
-                          ? "bg-[#0e7490] text-white border-[#0e7490]"
-                          : "bg-white text-[#0b1220] border-[#d4dae3] hover:border-[#4ABBC3]"
+                          ? "bg-[#2c73ff] text-white border-[#2c73ff]"
+                          : "bg-white text-[#0b1220] border-[#d4dae3] hover:border-[#2c73ff]"
                       }`}
                     >
                       {modCount} mod.
@@ -827,7 +726,7 @@ export function LeftPropertiesPanel({
             <div className="flex items-center justify-between pt-2 border-t border-[#e3e7ee]">
               <span className="text-[10px] text-[#7c8597] font-medium">Zakres szerokości B:</span>
               <span
-                className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-bold bg-[#e0f9fe] text-[#0e7490] border border-[#bae6fd]"
+                className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-bold bg-[#e0f9fe] text-[#2c73ff] border border-[#bae6fd]"
                 title={`Próg dla B=${item.widthMm || 0} mm: ${matchedRange.minWidthMm}–${matchedRange.maxWidthMm} mm (Koszt: ${matchedRange.costNet} zł, Cena z narzutem: ${matchedRange.priceNet} zł)`}
               >
                 {matchedRange.minWidthMm}–{matchedRange.maxWidthMm} mm (koszt: {matchedRange.costNet} zł)
@@ -838,8 +737,8 @@ export function LeftPropertiesPanel({
 
         {/* Sekcja: Kolor i Wypełnienie */}
         <div className="bg-[#f8fafc] p-3 rounded-lg border border-[#e3e7ee] space-y-3">
-          <div className="flex items-center gap-1.5 text-[#0e7490] font-bold text-[11px] uppercase tracking-wide">
-            <Palette size={13} className="text-[#4ABBC3]" /> Kolor i Wypełnienie
+          <div className="flex items-center gap-1.5 text-[#2c73ff] font-bold text-[11px] uppercase tracking-wide">
+            <Palette size={13} className="text-[#2c73ff]" /> Kolor i Wypełnienie
           </div>
 
           {/* Kolor profili */}
@@ -849,7 +748,7 @@ export function LeftPropertiesPanel({
                 Kolor profili (RAL)
               </label>
               {colorInput && (
-                <span className="font-mono text-[10px] text-[#0e7490] font-bold">
+                <span className="font-mono text-[10px] text-[#2c73ff] font-bold">
                   {colorInput}
                 </span>
               )}
@@ -871,7 +770,7 @@ export function LeftPropertiesPanel({
                 onChange({ color: v });
               }}
               placeholder="np. RAL 7016MAT"
-              className="w-full bg-white border border-[#d4dae3] rounded-md px-2.5 py-1.5 text-[#0b1220] font-mono text-xs focus:border-[#4ABBC3] focus:ring-2 focus:ring-[#4ABBC3]/20 focus:outline-none"
+              className="w-full bg-white border border-[#d4dae3] rounded-md px-2.5 py-1.5 text-[#0b1220] font-mono text-xs focus:border-[#2c73ff] focus:ring-2 focus:ring-[#2c73ff]/20 focus:outline-none"
             />
             {!readOnly && (
               <div className="flex flex-wrap gap-1 mt-1.5">
@@ -885,7 +784,7 @@ export function LeftPropertiesPanel({
                     }}
                     className={`px-1.5 py-0.5 rounded text-[10px] font-mono transition-colors border cursor-pointer ${
                       (colorInput || "RAL 7016MAT") === c
-                        ? "bg-[#e0f9fe] border-[#4ABBC3] text-[#0e7490] font-bold"
+                        ? "bg-[#e0f9fe] border-[#2c73ff] text-[#2c73ff] font-bold"
                         : "bg-white border-[#e2e8f0] text-[#64748b] hover:border-[#cbd5e1]"
                     }`}
                   >
@@ -903,7 +802,7 @@ export function LeftPropertiesPanel({
                 Wypełnienie (szkło / panel)
               </label>
               {fillTypeInput && (
-                <span className="font-mono text-[10px] text-[#0e7490] font-bold">
+                <span className="font-mono text-[10px] text-[#2c73ff] font-bold">
                   {fillTypeInput}
                 </span>
               )}
@@ -925,7 +824,7 @@ export function LeftPropertiesPanel({
                 onChange({ fillType: v });
               }}
               placeholder="np. HART 10"
-              className="w-full bg-white border border-[#d4dae3] rounded-md px-2.5 py-1.5 text-[#0b1220] font-mono text-xs focus:border-[#4ABBC3] focus:ring-2 focus:ring-[#4ABBC3]/20 focus:outline-none"
+              className="w-full bg-white border border-[#d4dae3] rounded-md px-2.5 py-1.5 text-[#0b1220] font-mono text-xs focus:border-[#2c73ff] focus:ring-2 focus:ring-[#2c73ff]/20 focus:outline-none"
             />
             {!readOnly && (
               <div className="flex flex-wrap gap-1 mt-1.5">
@@ -939,7 +838,7 @@ export function LeftPropertiesPanel({
                     }}
                     className={`px-1.5 py-0.5 rounded text-[10px] font-mono transition-colors border cursor-pointer ${
                       (fillTypeInput || "HART 10") === f
-                        ? "bg-[#e0f9fe] border-[#4ABBC3] text-[#0e7490] font-bold"
+                        ? "bg-[#e0f9fe] border-[#2c73ff] text-[#2c73ff] font-bold"
                         : "bg-white border-[#e2e8f0] text-[#64748b] hover:border-[#cbd5e1]"
                     }`}
                   >
@@ -963,7 +862,7 @@ export function LeftPropertiesPanel({
                 setDescModalDraft(descriptionInput);
                 setIsDescModalOpen(true);
               }}
-              className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-semibold text-[#0e7490] bg-[rgba(74,187,195,0.12)] hover:bg-[rgba(74,187,195,0.22)] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-semibold text-[#2c73ff] bg-[rgba(44, 115, 255,0.12)] hover:bg-[rgba(44, 115, 255,0.22)] transition-colors cursor-pointer"
               title="Otwórz opis techniczny w dużym oknie"
             >
               <Maximize2 size={10} />
@@ -986,7 +885,7 @@ export function LeftPropertiesPanel({
               setDescriptionInput(v);
               onChange({ description: v });
             }}
-            className="w-full min-h-[110px] bg-white border border-[#d4dae3] rounded-md px-2.5 py-2 text-[#4b5563] leading-relaxed focus:border-[#4ABBC3] focus:ring-2 focus:ring-[#4ABBC3]/20 focus:outline-none resize-y text-xs"
+            className="w-full min-h-[110px] bg-white border border-[#d4dae3] rounded-md px-2.5 py-2 text-[#4b5563] leading-relaxed focus:border-[#2c73ff] focus:ring-2 focus:ring-[#2c73ff]/20 focus:outline-none resize-y text-xs"
             placeholder="np. Przesuwna zabudowa tarasowa"
           />
         </div>
@@ -994,7 +893,7 @@ export function LeftPropertiesPanel({
         {isDescModalOpen && (
           <ModalPortal>
             <div
-              className="fixed inset-0 z-50 flex items-center justify-center bg-[#0b1220]/45 backdrop-blur-2xs p-4"
+              className="fixed inset-0 z-50 flex items-center justify-center bg-[#0b1220]/45 p-4"
               onClick={() => setIsDescModalOpen(false)}
             >
               <div
@@ -1037,7 +936,7 @@ export function LeftPropertiesPanel({
                       }
                     }}
                     placeholder="Wpisz pełny opis techniczny konstrukcji (kolor profili, okucia, wypełnienie, uwagi montażowe)..."
-                    className="w-full min-h-[300px] bg-white border border-[#cbd5e1] rounded-lg px-3.5 py-3 text-sm text-[#0b1220] leading-relaxed focus:border-[#4ABBC3] focus:ring-2 focus:ring-[#4ABBC3]/20 focus:outline-none resize-y"
+                    className="w-full min-h-[300px] bg-white border border-[#cbd5e1] rounded-lg px-3.5 py-3 text-sm text-[#0b1220] leading-relaxed focus:border-[#2c73ff] focus:ring-2 focus:ring-[#2c73ff]/20 focus:outline-none resize-y"
                   />
                 </div>
 
@@ -1061,7 +960,7 @@ export function LeftPropertiesPanel({
                           onChange({ description: descModalDraft });
                           setIsDescModalOpen(false);
                         }}
-                        className="px-4 py-1.5 rounded-md text-xs font-semibold bg-[#4ABBC3] hover:bg-[#35a3ab] text-white inline-flex items-center gap-1.5 transition-colors cursor-pointer shadow-2xs"
+                        className="px-4 py-1.5 rounded-md text-xs font-semibold bg-[#2c73ff] hover:bg-[#1f5fe0] text-white inline-flex items-center gap-1.5 transition-colors cursor-pointer shadow-2xs"
                       >
                         <Check size={13} />
                         <span>Zapisz opis</span>
@@ -1077,8 +976,8 @@ export function LeftPropertiesPanel({
         {/* Sekcja: Finanse pozycji */}
         <div className="bg-[#f8fafc] p-3 rounded-lg border border-[#e3e7ee] space-y-3">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-1.5 text-[#0e7490] font-bold text-[11px] uppercase tracking-wide">
-              <DollarSign size={13} className="text-[#4ABBC3]" /> Finanse pozycji
+            <div className="flex items-center gap-1.5 text-[#2c73ff] font-bold text-[11px] uppercase tracking-wide">
+              <DollarSign size={13} className="text-[#2c73ff]" /> Finanse pozycji
             </div>
             {item.isCustomPricing && (
               <button
@@ -1155,7 +1054,7 @@ export function LeftPropertiesPanel({
                     });
                   }
                 }}
-                className="text-[10px] text-[#0e7490] hover:underline font-semibold cursor-pointer"
+                className="text-[10px] text-[#2c73ff] hover:underline font-semibold cursor-pointer"
                 title="Przywraca kalkulację z cennika standardowego"
               >
                 Przywróć cennik
@@ -1192,7 +1091,7 @@ export function LeftPropertiesPanel({
                     }
                   }}
                   placeholder="0"
-                  className="w-full bg-white border border-[#d4dae3] rounded px-2 py-1 text-xs text-[#0b1220] font-mono focus:border-[#4ABBC3] focus:outline-none"
+                  className="w-full bg-white border border-[#d4dae3] rounded px-2 py-1 text-xs text-[#0b1220] font-mono focus:border-[#2c73ff] focus:outline-none"
                 />
               </div>
               <div>
@@ -1218,7 +1117,7 @@ export function LeftPropertiesPanel({
                     }
                   }}
                   placeholder="0"
-                  className="w-full bg-white border border-[#d4dae3] rounded px-2 py-1 text-xs text-[#0e7490] font-mono font-bold focus:border-[#4ABBC3] focus:outline-none"
+                  className="w-full bg-white border border-[#d4dae3] rounded px-2 py-1 text-xs text-[#2c73ff] font-mono font-bold focus:border-[#2c73ff] focus:outline-none"
                 />
               </div>
             </div>
@@ -1248,7 +1147,7 @@ export function LeftPropertiesPanel({
                     });
                   }}
                   placeholder="0"
-                  className="w-full bg-white border border-[#d4dae3] rounded px-2 py-1 text-xs text-[#0b1220] font-mono focus:border-[#4ABBC3] focus:outline-none"
+                  className="w-full bg-white border border-[#d4dae3] rounded px-2 py-1 text-xs text-[#0b1220] font-mono focus:border-[#2c73ff] focus:outline-none"
                 />
               </div>
               <div>
@@ -1274,7 +1173,7 @@ export function LeftPropertiesPanel({
                     });
                   }}
                   placeholder="0"
-                  className="w-full bg-white border border-[#d4dae3] rounded px-2 py-1 text-xs text-[#0b1220] font-mono focus:border-[#4ABBC3] focus:outline-none"
+                  className="w-full bg-white border border-[#d4dae3] rounded px-2 py-1 text-xs text-[#0b1220] font-mono focus:border-[#2c73ff] focus:outline-none"
                 />
               </div>
             </div>
@@ -1316,7 +1215,7 @@ export function LeftPropertiesPanel({
                     }
                   }}
                   placeholder="0"
-                  className="w-full bg-white border border-[#d4dae3] rounded px-2 py-1 text-xs text-[#0b1220] font-mono focus:border-[#4ABBC3] focus:outline-none"
+                  className="w-full bg-white border border-[#d4dae3] rounded px-2 py-1 text-xs text-[#0b1220] font-mono focus:border-[#2c73ff] focus:outline-none"
                 />
               </div>
               <div>
@@ -1342,7 +1241,7 @@ export function LeftPropertiesPanel({
                     }
                   }}
                   placeholder="0"
-                  className="w-full bg-white border border-[#d4dae3] rounded px-2 py-1 text-xs text-[#0e7490] font-mono font-bold focus:border-[#4ABBC3] focus:outline-none"
+                  className="w-full bg-white border border-[#d4dae3] rounded px-2 py-1 text-xs text-[#2c73ff] font-mono font-bold focus:border-[#2c73ff] focus:outline-none"
                 />
               </div>
             </div>
@@ -1368,7 +1267,7 @@ export function LeftPropertiesPanel({
                     isCustomPricing: true,
                   });
                 }}
-                className="w-full bg-[#f1f5f9] border border-[#d4dae3] rounded-md px-2.5 py-1 text-[#0b1220] font-mono font-extrabold focus:border-[#4ABBC3] focus:outline-none"
+                className="w-full bg-[#f1f5f9] border border-[#d4dae3] rounded-md px-2.5 py-1 text-[#0b1220] font-mono font-extrabold focus:border-[#2c73ff] focus:outline-none"
               />
             </div>
 
@@ -1390,7 +1289,7 @@ export function LeftPropertiesPanel({
                     isCustomPricing: true,
                   });
                 }}
-                className="w-full bg-[#f1f5f9] border border-[#d4dae3] rounded-md px-2.5 py-1 text-[#0b1220] font-mono focus:border-[#4ABBC3] focus:outline-none"
+                className="w-full bg-[#f1f5f9] border border-[#d4dae3] rounded-md px-2.5 py-1 text-[#0b1220] font-mono focus:border-[#2c73ff] focus:outline-none"
               />
             </div>
           </div>
@@ -1435,10 +1334,10 @@ export function LeftPropertiesPanel({
                   standardWidthCm: calc.standardWidthCm,
                 });
               }}
-              className="w-full text-center text-[11px] font-semibold text-[#0e7490] hover:text-[#085366] bg-[#f0fdfa] hover:bg-[#ccfbf1] border border-[#99f6e4] py-1.5 rounded transition-colors flex items-center justify-center gap-1.5"
+              className="w-full text-center text-[11px] font-semibold text-[#2c73ff] hover:text-[#085366] bg-[#f0fdfa] hover:bg-[#ccfbf1] border border-[#99f6e4] py-1.5 rounded transition-colors flex items-center justify-center gap-1.5"
               title="Przelicz automatycznie koszty i ceny wg formuł z kalkulatora szkła (Excel)"
             >
-              <Calculator size={13} className="text-[#0e7490]" />
+              <Calculator size={13} className="text-[#2c73ff]" />
               <span>Przelicz z kalkulatora szkła (Excel)</span>
             </button>
           )}
@@ -1454,7 +1353,7 @@ export function LeftPropertiesPanel({
             disabled={readOnly}
             value={item.notes || ""}
             onChange={(e) => onChange({ notes: e.target.value })}
-            className="w-full bg-white border border-[#d4dae3] rounded-md px-2.5 py-1.5 text-[#4b5563] focus:border-[#4ABBC3] focus:outline-none resize-none text-xs"
+            className="w-full bg-white border border-[#d4dae3] rounded-md px-2.5 py-1.5 text-[#4b5563] focus:border-[#2c73ff] focus:outline-none resize-none text-xs"
             placeholder="Dodatkowe uwagi dla produkcji i montażu"
           />
         </div>

@@ -22,25 +22,15 @@ import {
 import { cx, focusRing } from "@/components/ui/utils"
 import {
   Layers,
-  LayoutDashboard,
-  LayoutGrid,
+  ClipboardList,
+  Users,
   UserCog,
   Settings,
   SlidersHorizontal,
-  ScrollText,
   PanelLeftClose,
   PanelLeftOpen,
-  Calendar,
-  CalendarRange,
-  Clock,
-  CircleDollarSign,
-  AlertCircle,
-  Truck,
-  Kanban,
-  Database,
   Search,
   TrendingUp,
-  ClipboardList,
 } from "lucide-react"
 
 type NavItem = {
@@ -58,27 +48,23 @@ type NavItem = {
 const mainItems: NavItem[] = [
   { href: "/admin/szanse", label: "Szansa sprzedaży", icon: TrendingUp, alsoActiveFor: ["/admin/szanse", "/admin/szansa"] },
   { href: "/admin/oferta", label: "Oferta", icon: Layers, alsoActiveFor: ["/admin/oferta"] },
-  { href: "/admin/panel", label: "Zlecenia", icon: LayoutGrid },
-  { href: "/admin/zamowienia", label: "Lista zleceń", icon: ClipboardList },
-  { href: "/admin/dashboard", label: "Dashboard", icon: LayoutDashboard, exactMatch: true },
-  { href: "/admin/kalendarz", label: "Kalendarz", icon: Calendar },
-  { href: "/admin/harmonogram", label: "Harmonogram", icon: CalendarRange },
-  { href: "/admin/reklamacje", label: "Reklamacje", icon: AlertCircle },
-  { href: "/admin/zamowienia-dostawcy", label: "Dostawcy", icon: Truck },
-  { href: "/admin/hr", label: "HR (Urlopy, Ekipy, Flota)", icon: Clock, alsoActiveFor: ["/admin/hr/", "/admin/ekipy/", "/admin/flota/"] },
-  { href: "/admin/finanse", label: "Finanse", icon: CircleDollarSign, alsoActiveFor: ["/admin/finanse", "/admin/faktury", "/admin/wydatki"], roles: ["admin"] },
+  { href: "/admin/panel", label: "Zlecenia", icon: ClipboardList },
+  { href: "/admin/klienci", label: "Klienci", icon: Users },
 ]
 
 const adminItems: NavItem[] = [
   { href: "/admin/ustawienia", label: "Ustawienia", icon: Settings, exactMatch: true, roles: ["admin"] },
   { href: "/admin/konfiguracje", label: "Konfiguracje", icon: SlidersHorizontal },
   { href: "/admin/ustawienia/uzytkownicy", label: "Użytkownicy", icon: UserCog, roles: ["admin"] },
-  { href: "/admin/backups", label: "Kopie zapasowe", icon: Database, roles: ["admin"] },
-  { href: "/admin/praca-it", label: "Praca IT", icon: Kanban, roles: ["admin"] },
-  { href: "/admin/logi", label: "Logi systemu", icon: ScrollText, roles: ["admin"] },
 ]
 
 function isNavItemActive(item: NavItem, pathname: string): boolean {
+  if (item.href === "/admin/panel" && pathname.startsWith("/admin/klient/") && pathname.includes("/zlecenie/")) {
+    return true
+  }
+  if (item.href === "/admin/klienci" && pathname.startsWith("/admin/klient/") && !pathname.includes("/zlecenie/")) {
+    return true
+  }
   if (item.exactMatch) {
     if (pathname === item.href) return true
   } else if (pathname.startsWith(item.href)) {
@@ -307,12 +293,12 @@ export function AdminSidebar() {
     <Sidebar>
       <SidebarHeader className="border-b border-slate-800 px-3 py-3.5">
         <div className={cx("flex items-center", collapsed ? "justify-center" : "gap-3")}>
-          <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-brand shadow-sm">
-            <span className="text-[13px] font-bold text-white">A</span>
+          <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-brand">
+            <span className="text-[13px] font-bold text-white">S</span>
           </span>
           {!collapsed && (
             <div>
-              <span className="block text-[13px] font-semibold text-white">ADK</span>
+              <span className="block text-[13px] font-semibold text-white">Stimeo</span>
               <span className="block text-[10.5px] text-slate-400">Panel zarządzania</span>
             </div>
           )}

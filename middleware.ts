@@ -7,33 +7,27 @@ import {
 const isProtectedRoute = createRouteMatcher(["/admin(.*)"]);
 const isLoginRoute = createRouteMatcher(["/login"]);
 const isRootRoute = createRouteMatcher(["/"]);
-const isEkipaRoute = createRouteMatcher(["/ekipa(.*)"]);
-const isAppRoute = createRouteMatcher(["/app(.*)"]);
-
 const isAdminRootRoute = createRouteMatcher(["/admin"]);
 
-export default convexAuthNextjsMiddleware(async (request, { convexAuth }) => {
-  // Public PWA routes — no Convex Auth check needed
-  if (isEkipaRoute(request) || isAppRoute(request)) {
-    return;
-  }
+const HOME_ROUTE = "/admin/szanse";
 
+export default convexAuthNextjsMiddleware(async (request, { convexAuth }) => {
   const isAuthed = await convexAuth.isAuthenticated();
 
   if (isProtectedRoute(request) && !isAuthed) {
     return nextjsMiddlewareRedirect(request, "/login");
   }
   if (isLoginRoute(request) && isAuthed) {
-    return nextjsMiddlewareRedirect(request, "/admin/kalendarz");
+    return nextjsMiddlewareRedirect(request, HOME_ROUTE);
   }
   if (isAdminRootRoute(request) && isAuthed) {
-    return nextjsMiddlewareRedirect(request, "/admin/kalendarz");
+    return nextjsMiddlewareRedirect(request, HOME_ROUTE);
   }
   if (isRootRoute(request)) {
     if (!isAuthed) {
       return nextjsMiddlewareRedirect(request, "/login");
     } else {
-      return nextjsMiddlewareRedirect(request, "/admin/kalendarz");
+      return nextjsMiddlewareRedirect(request, HOME_ROUTE);
     }
   }
 });

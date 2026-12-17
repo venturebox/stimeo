@@ -3,8 +3,8 @@
 :root {
   --background: #f6f7f9;
   --foreground: #0b1220;
-  --brand: #4ABBC3;
-  --brand-hover: #35a3ab;
+  --brand: #2c73ff;
+  --brand-hover: #1f5fe0;
 
   /* Surface */
   --panel: #ffffff;
@@ -21,9 +21,9 @@
   --text-strong: #0b1220;
 
   /* Semantic colors */
-  --accent: #4ABBC3;
-  --accent-soft: rgba(74, 187, 195, 0.08);
-  --accent-line: rgba(74, 187, 195, 0.30);
+  --accent: #2c73ff;
+  --accent-soft: rgba(44, 115, 255, 0.08);
+  --accent-line: rgba(44, 115, 255, 0.28);
   --ok: oklch(0.78 0.14 155);
   --ok-soft: oklch(0.78 0.14 155 / 0.15);
   --warn: oklch(0.82 0.14 75);
@@ -194,10 +194,22 @@ a.btn, a.btn:hover { text-decoration: none; }
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  background: linear-gradient(135deg, #dbe2ee, #c7d0de);
+  background: var(--panel-3);
   color: #2a3550;
   font-weight: 600;
   flex-shrink: 0;
+}
+
+@media (max-width: 639px) {
+  .btn {
+    min-height: 40px;
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+  .btn.icon {
+    min-width: 40px;
+    justify-content: center;
+  }
 }
 
 /* ── Dividers ───────────────────────────────────────────────────── */

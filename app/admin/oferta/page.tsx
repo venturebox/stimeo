@@ -640,8 +640,8 @@ function OfertaPageContent() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <div className="p-2 bg-[rgba(74,187,195,0.12)] text-[#0e7490] rounded-lg border border-[rgba(74,187,195,0.3)]">
-              <Layers size={22} className="text-[#4ABBC3]" />
+            <div className="p-2 bg-[rgba(44, 115, 255,0.12)] text-[#2c73ff] rounded-lg border border-[rgba(44, 115, 255,0.3)]">
+              <Layers size={22} className="text-[#2c73ff]" />
             </div>
             <div>
               <h1 className="text-2xl font-bold text-[#0b1220]">
@@ -660,7 +660,7 @@ function OfertaPageContent() {
             className="btn"
             style={{ padding: "8px 14px", fontSize: 13 }}
           >
-            <TableProperties size={15} className="text-[#0e7490]" />
+            <TableProperties size={15} className="text-[#2c73ff]" />
             <span>Cenniki zabudowy i zadaszeń</span>
           </Link>
 
@@ -677,7 +677,7 @@ function OfertaPageContent() {
       </div>
 
       {/* Search Bar & View Mode Toggle */}
-      <div className="panel p-3 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-xs">
+      <div className="panel p-3 flex flex-col sm:flex-row items-center justify-between gap-3">
         <div className="flex items-center gap-3 w-full sm:w-auto flex-1">
           <div className="relative flex-1 w-full max-w-md">
             <Search
@@ -689,7 +689,7 @@ function OfertaPageContent() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Szukaj po numerze oferty, nazwie klienta..."
-              className="w-full pl-9 pr-3 py-1.5 text-xs bg-[#f8fafc] border border-[#d4dae3] rounded-md focus:outline-none focus:border-[#4ABBC3] focus:bg-white"
+              className="w-full pl-9 pr-3 py-1.5 text-xs bg-[#f8fafc] border border-[#d4dae3] rounded-md focus:outline-none focus:border-[#2c73ff] focus:bg-white"
             />
           </div>
         </div>
@@ -718,7 +718,7 @@ function OfertaPageContent() {
             </div>
           )}
           {offers && (
-            <span className="text-xs font-medium text-[#7c8597]">
+            <span className="text-xs font-medium text-[#7c8597] tabular-nums">
               Łącznie: <strong className="text-[#0b1220]">{sortedOffers.length}</strong>
             </span>
           )}
@@ -728,7 +728,7 @@ function OfertaPageContent() {
       {/* Offers Content */}
       {offers === undefined ? (
         <div className="py-20 flex flex-col items-center justify-center text-[#7c8597] gap-2">
-          <Loader2 className="animate-spin text-[#4ABBC3]" size={28} />
+          <Loader2 className="animate-spin text-[#2c73ff]" size={28} />
           <span className="text-xs">Ładowanie ofert...</span>
         </div>
       ) : sortedOffers.length === 0 ? (
@@ -752,7 +752,7 @@ function OfertaPageContent() {
         </div>
       ) : (
         /* WIDOK LISTY (TABELA) */
-        <div className="panel overflow-hidden shadow-xs">
+        <div className="panel overflow-hidden">
           <div className="overflow-x-auto">
             <table className="tbl">
               <thead>
@@ -766,7 +766,7 @@ function OfertaPageContent() {
                       }}
                       onChange={toggleSelectAllVisible}
                       aria-label="Zaznacz wszystkie widoczne oferty"
-                      className="size-3.5 rounded border-[#cbd5e1] accent-[#0e7490] cursor-pointer align-middle"
+                      className="size-3.5 rounded border-[#cbd5e1] accent-[#2c73ff] cursor-pointer align-middle"
                     />
                   </th>
                   <th
@@ -861,16 +861,16 @@ function OfertaPageContent() {
                         checked={isSelected}
                         onChange={() => toggleSelectOffer(o._id)}
                         aria-label={`Zaznacz ofertę ${o.offerNumber}`}
-                        className="size-3.5 rounded border-[#cbd5e1] accent-[#0e7490] cursor-pointer align-middle"
+                        className="size-3.5 rounded border-[#cbd5e1] accent-[#2c73ff] cursor-pointer align-middle"
                       />
                     </td>
                     <td className="mono">
-                      <span className="font-bold text-xs text-[#0e7490] bg-[rgba(74,187,195,0.12)] border border-[rgba(74,187,195,0.3)] px-2 py-0.5 rounded inline-block">
+                      <span className="font-bold text-xs text-[#2c73ff] bg-[rgba(44, 115, 255,0.12)] border border-[rgba(44, 115, 255,0.3)] px-2 py-0.5 rounded inline-block">
                         {o.offerNumber}
                       </span>
                     </td>
                     <td>
-                      <div className="font-semibold text-[#0b1220] group-hover:text-[#0e7490] transition-colors flex items-center gap-1.5">
+                      <div className="font-semibold text-[#0b1220] group-hover:text-[#2c73ff] transition-colors flex items-center gap-1.5">
                         <User size={13} className="text-[#7c8597] shrink-0" />
                         <span>{o.clientName}</span>
                       </div>
@@ -927,11 +927,11 @@ function OfertaPageContent() {
                             target="_blank"
                             rel="noopener noreferrer"
                             title="Otwórz wygenerowaną ofertę PDF w Google Drive"
-                            className="btn icon border border-[#4ABBC3]/40 bg-[#4ABBC3]/10 text-[#0e7490] hover:bg-[#4ABBC3]/20 transition-colors"
+                            className="btn icon border border-[#2c73ff]/40 bg-[#2c73ff]/10 text-[#2c73ff] hover:bg-[#2c73ff]/20 transition-colors"
                             style={{ padding: "4px 7px", fontSize: 11 }}
                             onClick={(e) => e.stopPropagation()}
                           >
-                            <FileText size={12} className="text-[#0e7490]" />
+                            <FileText size={12} className="text-[#2c73ff]" />
                             <span className="font-semibold text-[11px]">PDF</span>
                           </a>
                         )}
@@ -979,13 +979,13 @@ function OfertaPageContent() {
       {/* Modal potwierdzenia usunięcia oferty */}
       {offerToDelete && (
         <div
-          className="fixed inset-0 bg-[#0b1220]/45 backdrop-blur-2xs z-50 flex items-center justify-center p-4"
+          className="fixed inset-0 bg-[#0b1220]/45 z-50 flex items-center justify-center p-4"
           onClick={() => {
             if (!isDeletingOffer) setOfferToDelete(null);
           }}
         >
           <div
-            className="bg-white rounded-xl shadow-2xl max-w-sm w-full border border-[#e3e7ee] p-5 space-y-4"
+            className="bg-white rounded-xl shadow-lg max-w-sm w-full border border-[#e3e7ee] p-5 space-y-4"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start gap-3">
@@ -1035,13 +1035,13 @@ function OfertaPageContent() {
       {/* Modal potwierdzenia zbiorczego usunięcia ofert */}
       {showBulkDeleteModal && selectedVisibleOffers.length > 0 && (
         <div
-          className="fixed inset-0 bg-[#0b1220]/45 backdrop-blur-2xs z-50 flex items-center justify-center p-4"
+          className="fixed inset-0 bg-[#0b1220]/45 z-50 flex items-center justify-center p-4"
           onClick={() => {
             if (!isBulkDeleting) setShowBulkDeleteModal(false);
           }}
         >
           <div
-            className="bg-white rounded-xl shadow-2xl max-w-md w-full border border-[#e3e7ee] p-5 space-y-4"
+            className="bg-white rounded-xl shadow-lg max-w-md w-full border border-[#e3e7ee] p-5 space-y-4"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start gap-3">
@@ -1061,7 +1061,7 @@ function OfertaPageContent() {
                       key={o._id}
                       className="flex items-center justify-between gap-2 text-xs"
                     >
-                      <span className="font-mono font-semibold text-[#0e7490] shrink-0">
+                      <span className="font-mono font-semibold text-[#2c73ff] shrink-0">
                         {o.offerNumber}
                       </span>
                       <span className="text-[#475569] truncate">
@@ -1112,7 +1112,7 @@ function OfertaPageContent() {
       {/* Modal: Utwórz nową ofertę dla szansy */}
       {showNewOfferModal && (
         <div
-          className="fixed inset-0 bg-[#0b1220]/50 backdrop-blur-xs z-50 flex items-center justify-center p-4"
+          className="fixed inset-0 bg-[#0b1220]/50 z-50 flex items-center justify-center p-4"
           onClick={() => {
             if (!creating) {
               setShowNewOfferModal(false);
@@ -1120,21 +1120,21 @@ function OfertaPageContent() {
           }}
         >
           <div
-            className="bg-white rounded-xl shadow-2xl max-w-2xl w-full border border-[#e3e7ee] overflow-hidden flex flex-col max-h-[92vh]"
+            className="bg-white rounded-xl shadow-lg max-w-2xl w-full border border-[#e3e7ee] overflow-hidden flex flex-col max-h-[92vh]"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Header */}
             <div className="px-6 py-3.5 border-b border-[#e3e7ee] flex items-center justify-between bg-[#f8fafc] shrink-0">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-lg bg-[rgba(74,187,195,0.12)] text-[#0e7490] flex items-center justify-center border border-[rgba(74,187,195,0.3)]">
-                  <Layers size={17} className="text-[#4ABBC3]" />
+                <div className="w-8 h-8 rounded-lg bg-[rgba(44, 115, 255,0.12)] text-[#2c73ff] flex items-center justify-center border border-[rgba(44, 115, 255,0.3)]">
+                  <Layers size={17} className="text-[#2c73ff]" />
                 </div>
                 <div>
                   <h3 className="text-sm font-bold text-[#0b1220] leading-none">
                     Nowa oferta dla szansy sprzedaży
                   </h3>
                   <span className="text-[11px] text-[#64748b] mt-0.5 block">
-                    Konfigurator CAD ADK CRM
+                    Konfigurator CAD Stimeo
                   </span>
                 </div>
               </div>
@@ -1160,11 +1160,11 @@ function OfertaPageContent() {
                   }}
                   className={`flex-1 py-2 px-3 rounded-lg text-xs font-semibold transition-all flex items-center justify-center gap-2 cursor-pointer ${
                     modalMode === "select"
-                      ? "bg-white text-[#0e7490] shadow-2xs border border-[#cbd5e1]/40"
+                      ? "bg-white text-[#2c73ff] shadow-2xs border border-[#cbd5e1]/40"
                       : "text-[#64748b] hover:text-[#0b1220] hover:bg-white/60"
                   }`}
                 >
-                  <Search size={14} className={modalMode === "select" ? "text-[#0e7490]" : "text-[#94a3b8]"} />
+                  <Search size={14} className={modalMode === "select" ? "text-[#2c73ff]" : "text-[#94a3b8]"} />
                   <span>Wybierz z bazy</span>
                 </button>
 
@@ -1175,7 +1175,7 @@ function OfertaPageContent() {
                   }}
                   className={`flex-1 py-2 px-3 rounded-lg text-xs font-semibold transition-all flex items-center justify-center gap-2 cursor-pointer ${
                     modalMode === "create"
-                      ? "bg-[#0e7490] text-white shadow-2xs"
+                      ? "bg-[#2c73ff] text-white shadow-2xs"
                       : "text-[#64748b] hover:text-[#0b1220] hover:bg-white/60"
                   }`}
                 >
@@ -1211,9 +1211,9 @@ function OfertaPageContent() {
                         name="clientType"
                         checked={clientType === "individual"}
                         onChange={() => setClientType("individual")}
-                        className="text-[#0e7490] focus:ring-[#0e7490] cursor-pointer"
+                        className="text-[#2c73ff] focus:ring-[#2c73ff] cursor-pointer"
                       />
-                      <User size={14} className={clientType === "individual" ? "text-[#0e7490]" : "text-[#7c8597]"} />
+                      <User size={14} className={clientType === "individual" ? "text-[#2c73ff]" : "text-[#7c8597]"} />
                       <span>Osoba prywatna</span>
                     </label>
 
@@ -1223,9 +1223,9 @@ function OfertaPageContent() {
                         name="clientType"
                         checked={clientType === "business"}
                         onChange={() => setClientType("business")}
-                        className="text-[#0e7490] focus:ring-[#0e7490] cursor-pointer"
+                        className="text-[#2c73ff] focus:ring-[#2c73ff] cursor-pointer"
                       />
-                      <Building2 size={14} className={clientType === "business" ? "text-[#0e7490]" : "text-[#7c8597]"} />
+                      <Building2 size={14} className={clientType === "business" ? "text-[#2c73ff]" : "text-[#7c8597]"} />
                       <span>Firma (B2B)</span>
                     </label>
                   </div>
@@ -1260,16 +1260,16 @@ function OfertaPageContent() {
                               }
                             }}
                             placeholder="np. 1234567890"
-                            className="flex-1 bg-white border border-[#d4dae3] focus:border-[#4ABBC3] rounded-lg px-3 py-1.5 text-xs text-[#0b1220] focus:ring-2 focus:ring-[#4ABBC3]/20 focus:outline-none placeholder:text-[#94a3b8]"
+                            className="flex-1 bg-white border border-[#d4dae3] focus:border-[#2c73ff] rounded-lg px-3 py-1.5 text-xs text-[#0b1220] focus:ring-2 focus:ring-[#2c73ff]/20 focus:outline-none placeholder:text-[#94a3b8]"
                           />
                           <button
                             type="button"
                             onClick={() => void handleNipLookup()}
                             disabled={nipLoading}
-                            className="btn ghost border border-[#d4dae3] hover:border-[#4ABBC3] bg-white flex items-center gap-1.5 shrink-0 cursor-pointer"
+                            className="btn ghost border border-[#d4dae3] hover:border-[#2c73ff] bg-white flex items-center gap-1.5 shrink-0 cursor-pointer"
                             style={{ padding: "6px 12px", fontSize: 11 }}
                           >
-                            {nipLoading ? <Loader2 size={12} className="animate-spin text-[#0e7490]" /> : <Search size={12} />}
+                            {nipLoading ? <Loader2 size={12} className="animate-spin text-[#2c73ff]" /> : <Search size={12} />}
                             <span>Pobierz z GUS</span>
                           </button>
                         </div>
@@ -1292,8 +1292,8 @@ function OfertaPageContent() {
                           required
                           value={newOppCompanyName}
                           onChange={(e) => setNewOppCompanyName(e.target.value)}
-                          placeholder="np. ABC Sp. z o.o."
-                          className="w-full bg-white border border-[#d4dae3] focus:border-[#4ABBC3] rounded-lg px-3 py-1.5 text-xs text-[#0b1220] focus:ring-2 focus:ring-[#4ABBC3]/20 focus:outline-none placeholder:text-[#94a3b8]"
+                          placeholder="np. Alumet Sp. z o.o."
+                          className="w-full bg-white border border-[#d4dae3] focus:border-[#2c73ff] rounded-lg px-3 py-1.5 text-xs text-[#0b1220] focus:ring-2 focus:ring-[#2c73ff]/20 focus:outline-none placeholder:text-[#94a3b8]"
                         />
                       </div>
 
@@ -1306,8 +1306,8 @@ function OfertaPageContent() {
                             type="text"
                             value={newOppFirstName}
                             onChange={(e) => setNewOppFirstName(e.target.value)}
-                            placeholder="np. Jan"
-                            className="w-full bg-white border border-[#d4dae3] focus:border-[#4ABBC3] rounded-lg px-3 py-1.5 text-xs text-[#0b1220] focus:ring-2 focus:ring-[#4ABBC3]/20 focus:outline-none placeholder:text-[#94a3b8]"
+                            placeholder="np. Tomasz"
+                            className="w-full bg-white border border-[#d4dae3] focus:border-[#2c73ff] rounded-lg px-3 py-1.5 text-xs text-[#0b1220] focus:ring-2 focus:ring-[#2c73ff]/20 focus:outline-none placeholder:text-[#94a3b8]"
                           />
                         </div>
                         <div>
@@ -1318,8 +1318,8 @@ function OfertaPageContent() {
                             type="text"
                             value={newOppLastName}
                             onChange={(e) => setNewOppLastName(e.target.value)}
-                            placeholder="np. Kowalski"
-                            className="w-full bg-white border border-[#d4dae3] focus:border-[#4ABBC3] rounded-lg px-3 py-1.5 text-xs text-[#0b1220] focus:ring-2 focus:ring-[#4ABBC3]/20 focus:outline-none placeholder:text-[#94a3b8]"
+                            placeholder="np. Zieliński"
+                            className="w-full bg-white border border-[#d4dae3] focus:border-[#2c73ff] rounded-lg px-3 py-1.5 text-xs text-[#0b1220] focus:ring-2 focus:ring-[#2c73ff]/20 focus:outline-none placeholder:text-[#94a3b8]"
                           />
                         </div>
                       </div>
@@ -1341,8 +1341,8 @@ function OfertaPageContent() {
                             required
                             value={newOppFirstName}
                             onChange={(e) => setNewOppFirstName(e.target.value)}
-                            placeholder="np. Jan"
-                            className="w-full bg-[#f8fafc] hover:bg-white focus:bg-white border border-[#d4dae3] focus:border-[#4ABBC3] rounded-lg pl-9 pr-3 py-2 text-xs text-[#0b1220] focus:ring-2 focus:ring-[#4ABBC3]/20 focus:outline-none transition-all placeholder:text-[#94a3b8]"
+                            placeholder="np. Tomasz"
+                            className="w-full bg-[#f8fafc] hover:bg-white focus:bg-white border border-[#d4dae3] focus:border-[#2c73ff] rounded-lg pl-9 pr-3 py-2 text-xs text-[#0b1220] focus:ring-2 focus:ring-[#2c73ff]/20 focus:outline-none transition-all placeholder:text-[#94a3b8]"
                           />
                         </div>
                       </div>
@@ -1355,8 +1355,8 @@ function OfertaPageContent() {
                           required
                           value={newOppLastName}
                           onChange={(e) => setNewOppLastName(e.target.value)}
-                          placeholder="np. Kowalski"
-                          className="w-full bg-[#f8fafc] hover:bg-white focus:bg-white border border-[#d4dae3] focus:border-[#4ABBC3] rounded-lg px-3 py-2 text-xs text-[#0b1220] focus:ring-2 focus:ring-[#4ABBC3]/20 focus:outline-none transition-all placeholder:text-[#94a3b8]"
+                          placeholder="np. Zieliński"
+                          className="w-full bg-[#f8fafc] hover:bg-white focus:bg-white border border-[#d4dae3] focus:border-[#2c73ff] rounded-lg px-3 py-2 text-xs text-[#0b1220] focus:ring-2 focus:ring-[#2c73ff]/20 focus:outline-none transition-all placeholder:text-[#94a3b8]"
                         />
                       </div>
                     </div>
@@ -1375,7 +1375,7 @@ function OfertaPageContent() {
                           value={newOppPhone}
                           onChange={(e) => setNewOppPhone(e.target.value)}
                           placeholder="np. +48 500 600 700"
-                          className="w-full bg-[#f8fafc] hover:bg-white focus:bg-white border border-[#d4dae3] focus:border-[#4ABBC3] rounded-lg pl-9 pr-3 py-2 text-xs text-[#0b1220] focus:ring-2 focus:ring-[#4ABBC3]/20 focus:outline-none transition-all placeholder:text-[#94a3b8]"
+                          className="w-full bg-[#f8fafc] hover:bg-white focus:bg-white border border-[#d4dae3] focus:border-[#2c73ff] rounded-lg pl-9 pr-3 py-2 text-xs text-[#0b1220] focus:ring-2 focus:ring-[#2c73ff]/20 focus:outline-none transition-all placeholder:text-[#94a3b8]"
                         />
                       </div>
                     </div>
@@ -1390,7 +1390,7 @@ function OfertaPageContent() {
                           value={newOppEmail}
                           onChange={(e) => setNewOppEmail(e.target.value)}
                           placeholder={clientType === "business" ? "biuro@firma.pl" : "klient@domena.pl"}
-                          className="w-full bg-[#f8fafc] hover:bg-white focus:bg-white border border-[#d4dae3] focus:border-[#4ABBC3] rounded-lg pl-9 pr-3 py-2 text-xs text-[#0b1220] focus:ring-2 focus:ring-[#4ABBC3]/20 focus:outline-none transition-all placeholder:text-[#94a3b8]"
+                          className="w-full bg-[#f8fafc] hover:bg-white focus:bg-white border border-[#d4dae3] focus:border-[#2c73ff] rounded-lg pl-9 pr-3 py-2 text-xs text-[#0b1220] focus:ring-2 focus:ring-[#2c73ff]/20 focus:outline-none transition-all placeholder:text-[#94a3b8]"
                         />
                       </div>
                     </div>
@@ -1399,7 +1399,7 @@ function OfertaPageContent() {
                   {/* Adres klienta / siedziby (identyczny jak w NewOpportunityForm) */}
                   <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
                     <div className="text-[11px] font-bold text-slate-700 flex items-center gap-1">
-                      <MapPin className="w-3 h-3 text-[#0e7490]" />
+                      <MapPin className="w-3 h-3 text-[#2c73ff]" />
                       {clientType === "business" ? "Adres siedziby firmy" : "Adres zamieszkania klienta"}
                     </div>
                     <div className="grid grid-cols-3 gap-2">
@@ -1410,7 +1410,7 @@ function OfertaPageContent() {
                           value={newOppStreet}
                           onChange={(e) => setNewOppStreet(e.target.value)}
                           placeholder="np. Główna"
-                          className="w-full px-2 py-1.5 rounded-lg border border-slate-300 bg-white text-xs focus:outline-hidden focus:border-[#0e7490]"
+                          className="w-full px-2 py-1.5 rounded-lg border border-slate-300 bg-white text-xs focus:outline-hidden focus:border-[#2c73ff]"
                         />
                       </div>
                       <div>
@@ -1434,7 +1434,7 @@ function OfertaPageContent() {
                             }
                           }}
                           placeholder="np. 10/2"
-                          className="w-full px-2 py-1.5 rounded-lg border border-slate-300 bg-white text-xs focus:outline-hidden focus:border-[#0e7490]"
+                          className="w-full px-2 py-1.5 rounded-lg border border-slate-300 bg-white text-xs focus:outline-hidden focus:border-[#2c73ff]"
                         />
                       </div>
                     </div>
@@ -1446,7 +1446,7 @@ function OfertaPageContent() {
                           value={newOppPostalCode}
                           onChange={(e) => setNewOppPostalCode(e.target.value)}
                           placeholder="np. 00-001"
-                          className="w-full px-2 py-1.5 rounded-lg border border-slate-300 bg-white text-xs focus:outline-hidden focus:border-[#0e7490]"
+                          className="w-full px-2 py-1.5 rounded-lg border border-slate-300 bg-white text-xs focus:outline-hidden focus:border-[#2c73ff]"
                         />
                       </div>
                       <div className="col-span-2">
@@ -1456,7 +1456,7 @@ function OfertaPageContent() {
                           value={newOppCity}
                           onChange={(e) => setNewOppCity(e.target.value)}
                           placeholder="np. Warszawa"
-                          className="w-full px-2 py-1.5 rounded-lg border border-slate-300 bg-white text-xs focus:outline-hidden focus:border-[#0e7490]"
+                          className="w-full px-2 py-1.5 rounded-lg border border-slate-300 bg-white text-xs focus:outline-hidden focus:border-[#2c73ff]"
                         />
                       </div>
                     </div>
@@ -1469,7 +1469,7 @@ function OfertaPageContent() {
                         type="checkbox"
                         checked={hasSeparateAddress}
                         onChange={(e) => setHasSeparateAddress(e.target.checked)}
-                        className="w-3.5 h-3.5 rounded text-[#0e7490] focus:ring-[#0e7490] accent-[#0e7490]"
+                        className="w-3.5 h-3.5 rounded text-[#2c73ff] focus:ring-[#2c73ff] accent-[#2c73ff]"
                       />
                       <span>Inny adres inwestycji (montażu)</span>
                     </label>
@@ -1477,7 +1477,7 @@ function OfertaPageContent() {
                     {hasSeparateAddress ? (
                       <div className="mt-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
                         <div className="text-[11px] font-bold text-slate-700 flex items-center gap-1">
-                          <MapPin className="w-3 h-3 text-[#0e7490]" />
+                          <MapPin className="w-3 h-3 text-[#2c73ff]" />
                           Lokalizacja montażu
                         </div>
                         <div className="grid grid-cols-4 gap-2">
@@ -1488,7 +1488,7 @@ function OfertaPageContent() {
                               value={newOppInvestmentStreet}
                               onChange={(e) => setNewOppInvestmentStreet(e.target.value)}
                               placeholder="Ulica"
-                              className="w-full px-2 py-1.5 rounded-lg border border-slate-300 text-xs bg-white focus:outline-hidden focus:border-[#0e7490]"
+                              className="w-full px-2 py-1.5 rounded-lg border border-slate-300 text-xs bg-white focus:outline-hidden focus:border-[#2c73ff]"
                             />
                           </div>
                           <div>
@@ -1498,7 +1498,7 @@ function OfertaPageContent() {
                               value={newOppInvestmentBuildingNumber}
                               onChange={(e) => setNewOppInvestmentBuildingNumber(e.target.value)}
                               placeholder="Nr bud."
-                              className="w-full px-2 py-1.5 rounded-lg border border-slate-300 text-xs bg-white focus:outline-hidden focus:border-[#0e7490]"
+                              className="w-full px-2 py-1.5 rounded-lg border border-slate-300 text-xs bg-white focus:outline-hidden focus:border-[#2c73ff]"
                             />
                           </div>
                           <div>
@@ -1508,7 +1508,7 @@ function OfertaPageContent() {
                               value={newOppInvestmentApartmentNumber}
                               onChange={(e) => setNewOppInvestmentApartmentNumber(e.target.value)}
                               placeholder="Nr lok."
-                              className="w-full px-2 py-1.5 rounded-lg border border-slate-300 text-xs bg-white focus:outline-hidden focus:border-[#0e7490]"
+                              className="w-full px-2 py-1.5 rounded-lg border border-slate-300 text-xs bg-white focus:outline-hidden focus:border-[#2c73ff]"
                             />
                           </div>
                         </div>
@@ -1520,7 +1520,7 @@ function OfertaPageContent() {
                               value={newOppInvestmentPostalCode}
                               onChange={(e) => setNewOppInvestmentPostalCode(e.target.value)}
                               placeholder="np. 60-001"
-                              className="w-full px-2 py-1.5 rounded-lg border border-slate-300 text-xs bg-white focus:outline-hidden focus:border-[#0e7490]"
+                              className="w-full px-2 py-1.5 rounded-lg border border-slate-300 text-xs bg-white focus:outline-hidden focus:border-[#2c73ff]"
                             />
                           </div>
                           <div className="col-span-2">
@@ -1530,7 +1530,7 @@ function OfertaPageContent() {
                               value={newOppInvestmentCity}
                               onChange={(e) => setNewOppInvestmentCity(e.target.value)}
                               placeholder="Miejscowość"
-                              className="w-full px-2 py-1.5 rounded-lg border border-slate-300 text-xs bg-white focus:outline-hidden focus:border-[#0e7490]"
+                              className="w-full px-2 py-1.5 rounded-lg border border-slate-300 text-xs bg-white focus:outline-hidden focus:border-[#2c73ff]"
                             />
                           </div>
                         </div>
@@ -1547,7 +1547,7 @@ function OfertaPageContent() {
                     <div className="flex items-center justify-between">
                       <div>
                         <label className="block text-xs font-semibold text-[#0b1220] flex items-center gap-1.5">
-                          <Briefcase size={13} className="text-[#0e7490]" />
+                          <Briefcase size={13} className="text-[#2c73ff]" />
                           <span>Wybór usług *</span>
                         </label>
                         <span className="text-[10.5px] text-[#7c8597]">Możesz wybrać jedną lub kilka usług</span>
@@ -1564,7 +1564,7 @@ function OfertaPageContent() {
                           </button>
                         )}
                         {selectedServices.length > 0 ? (
-                          <span className="text-[10.5px] font-bold px-2 py-0.5 rounded-full bg-[#ecfeff] text-[#0e7490] border border-[#a5f3fc]">
+                          <span className="text-[10.5px] font-bold px-2 py-0.5 rounded-full bg-[#ecfeff] text-[#2c73ff] border border-[#a5f3fc]">
                             Wybrano: {selectedServices.length}
                           </span>
                         ) : (
@@ -1591,7 +1591,7 @@ function OfertaPageContent() {
                               onClick={() => toggleService(svc.name)}
                               className={`group px-2.5 py-2 rounded-lg border text-left flex items-center justify-between gap-2 transition cursor-pointer ${
                                 isSelected
-                                  ? "border-[#0e7490] bg-[#ecfeff] text-[#0e7490] shadow-2xs font-semibold ring-1 ring-[#0e7490]/30"
+                                  ? "border-[#2c73ff] bg-[#ecfeff] text-[#2c73ff] shadow-2xs font-semibold ring-1 ring-[#2c73ff]/30"
                                   : "border-[#e2e8f0] bg-white hover:border-[#cbd5e1] hover:bg-slate-50 text-[#334155]"
                               }`}
                             >
@@ -1599,7 +1599,7 @@ function OfertaPageContent() {
                                 <div
                                   className={`w-6 h-6 rounded-md flex items-center justify-center shrink-0 transition ${
                                     isSelected
-                                      ? "bg-[#0e7490] text-white"
+                                      ? "bg-[#2c73ff] text-white"
                                       : "bg-[#f1f5f9] text-[#64748b] group-hover:bg-[#e2e8f0]"
                                   }`}
                                 >
@@ -1613,7 +1613,7 @@ function OfertaPageContent() {
                               <div
                                 className={`w-4 h-4 rounded-full flex items-center justify-center shrink-0 transition ${
                                   isSelected
-                                    ? "bg-[#0e7490] text-white shadow-2xs"
+                                    ? "bg-[#2c73ff] text-white shadow-2xs"
                                     : "border border-[#cbd5e1] bg-white group-hover:border-[#94a3b8]"
                                 }`}
                               >
@@ -1636,7 +1636,7 @@ function OfertaPageContent() {
                       value={newOppComment}
                       onChange={(e) => setNewOppComment(e.target.value)}
                       placeholder="Dodatkowe informacje o kliencie lub zapytaniu..."
-                      className="w-full bg-[#f8fafc] hover:bg-white focus:bg-white border border-[#d4dae3] focus:border-[#4ABBC3] rounded-lg p-2 text-xs text-[#0b1220] focus:ring-2 focus:ring-[#4ABBC3]/20 focus:outline-none transition-all placeholder:text-[#94a3b8] resize-none"
+                      className="w-full bg-[#f8fafc] hover:bg-white focus:bg-white border border-[#d4dae3] focus:border-[#2c73ff] rounded-lg p-2 text-xs text-[#0b1220] focus:ring-2 focus:ring-[#2c73ff]/20 focus:outline-none transition-all placeholder:text-[#94a3b8] resize-none"
                     />
                   </div>
                 </div>
@@ -1701,7 +1701,7 @@ function OfertaPageContent() {
                   value={oppSearch}
                   onChange={(e) => setOppSearch(e.target.value)}
                   placeholder="Szukaj po nazwisku klienta, mieście, telefonie, temacie lub usłudze..."
-                  className="w-full bg-[#f8fafc] hover:bg-white focus:bg-white border border-[#d4dae3] focus:border-[#4ABBC3] rounded-lg pl-9 pr-8 py-2 text-xs text-[#0b1220] focus:ring-2 focus:ring-[#4ABBC3]/20 focus:outline-none transition-all placeholder:text-[#94a3b8]"
+                  className="w-full bg-[#f8fafc] hover:bg-white focus:bg-white border border-[#d4dae3] focus:border-[#2c73ff] rounded-lg pl-9 pr-8 py-2 text-xs text-[#0b1220] focus:ring-2 focus:ring-[#2c73ff]/20 focus:outline-none transition-all placeholder:text-[#94a3b8]"
                 />
                 {oppSearch && (
                   <button
@@ -1733,7 +1733,7 @@ function OfertaPageContent() {
                         onClick={() => setOppFilter(tab.key)}
                         className={`px-2.5 py-1 rounded-md text-[11px] font-medium transition-all flex items-center gap-1.5 cursor-pointer ${
                           active
-                            ? "bg-[#0e7490] text-white shadow-2xs"
+                            ? "bg-[#2c73ff] text-white shadow-2xs"
                             : "bg-[#f1f5f9] text-[#475569] hover:bg-[#e2e8f0] hover:text-[#0b1220]"
                         }`}
                       >
@@ -1762,7 +1762,7 @@ function OfertaPageContent() {
             <div className="flex-1 overflow-y-auto p-4 md:px-6 md:py-4 space-y-2 bg-[#f8fafc]/50">
               {opportunities === undefined ? (
                 <div className="py-12 flex flex-col items-center justify-center text-[#7c8597] gap-2">
-                  <Loader2 className="animate-spin text-[#4ABBC3]" size={24} />
+                  <Loader2 className="animate-spin text-[#2c73ff]" size={24} />
                   <span className="text-xs">Ładowanie szans sprzedaży...</span>
                 </div>
               ) : opportunities.length === 0 ? (
@@ -1840,7 +1840,7 @@ function OfertaPageContent() {
                       }}
                       className={`group rounded-lg p-3 transition-all cursor-pointer flex items-center justify-between gap-3 border ${
                         isSelected
-                          ? "bg-[#f0fdff] border-[#4ABBC3] ring-2 ring-[#4ABBC3]/20 shadow-xs"
+                          ? "bg-[#f0fdff] border-[#2c73ff] ring-2 ring-[#2c73ff]/20 shadow-xs"
                           : "bg-white hover:bg-[#fafbfd] border-[#e3e7ee] hover:border-[#cbd5e1] shadow-2xs"
                       }`}
                     >
@@ -1849,8 +1849,8 @@ function OfertaPageContent() {
                         <div
                           className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 mt-0.5 border transition-colors ${
                             isSelected
-                              ? "bg-[#0e7490] text-white border-[#0e7490]"
-                              : "bg-[#f1f5f9] text-[#64748b] border-[#e2e8f0] group-hover:text-[#0e7490]"
+                              ? "bg-[#2c73ff] text-white border-[#2c73ff]"
+                              : "bg-[#f1f5f9] text-[#64748b] border-[#e2e8f0] group-hover:text-[#2c73ff]"
                           }`}
                         >
                           {isSelected ? <Check size={15} strokeWidth={2.5} /> : <User size={15} />}
@@ -1858,12 +1858,12 @@ function OfertaPageContent() {
 
                         <div className="min-w-0 flex-1">
                           <div className="flex flex-wrap items-center gap-1.5">
-                            <span className="font-bold text-xs text-[#0b1220] group-hover:text-[#0e7490] transition-colors truncate">
+                            <span className="font-bold text-xs text-[#0b1220] group-hover:text-[#2c73ff] transition-colors truncate">
                               {opp.clientName}
                             </span>
 
                             {opp.customText && (
-                              <span className="text-[11px] font-medium text-[#0e7490] bg-[rgba(74,187,195,0.12)] border border-[rgba(74,187,195,0.25)] px-1.5 py-0.2 rounded truncate max-w-[220px]">
+                              <span className="text-[11px] font-medium text-[#2c73ff] bg-[rgba(44, 115, 255,0.12)] border border-[rgba(44, 115, 255,0.25)] px-1.5 py-0.2 rounded truncate max-w-[220px]">
                                 {opp.customText}
                               </span>
                             )}
@@ -1931,7 +1931,7 @@ function OfertaPageContent() {
                               setActiveOfferId(latestOffer._id);
                               router.push(`/admin/oferta?offerId=${latestOffer._id}`);
                             }}
-                            className="btn ghost border border-[#d4dae3] hover:border-[#4ABBC3]"
+                            className="btn ghost border border-[#d4dae3] hover:border-[#2c73ff]"
                             style={{ padding: "5px 9px", fontSize: 11 }}
                             title="Otwórz ostatnią ofertę"
                           >
@@ -2033,7 +2033,7 @@ export default function OfertaPage() {
     <Suspense
       fallback={
         <div className="h-64 flex items-center justify-center text-[#7c8597]">
-          <Loader2 className="animate-spin text-[#4ABBC3] mr-2" size={24} />
+          <Loader2 className="animate-spin text-[#2c73ff] mr-2" size={24} />
           <span className="text-xs">Ładowanie konfiguratora ofert...</span>
         </div>
       }

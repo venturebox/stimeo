@@ -9,7 +9,6 @@ import {
   Plus,
   Edit,
   Trash2,
-  Sparkles,
   Search,
   ArrowUp,
   ArrowDown,
@@ -28,7 +27,7 @@ import { CadConstructionDesignerModal } from "@/components/cad-configurator/CadC
 import { PricingRangeItem } from "@/lib/pricingRanges";
 
 const CATEGORY_COLORS: Record<string, { bg: string; text: string; border: string; dot: string; label: string }> = {
-  cyan: { bg: "bg-cyan-50", text: "text-cyan-700", border: "border-cyan-200", dot: "bg-cyan-500", label: "Morski (Cyan)" },
+  cyan: { bg: "bg-blue-50", text: "text-blue-700", border: "border-blue-200", dot: "bg-blue-500", label: "Morski (Cyan)" },
   blue: { bg: "bg-blue-50", text: "text-blue-700", border: "border-blue-200", dot: "bg-blue-500", label: "Niebieski" },
   emerald: { bg: "bg-emerald-50", text: "text-emerald-700", border: "border-emerald-200", dot: "bg-emerald-500", label: "Szmaragdowy" },
   indigo: { bg: "bg-indigo-50", text: "text-indigo-700", border: "border-indigo-200", dot: "bg-indigo-500", label: "Indygo" },
@@ -374,7 +373,7 @@ export function ConstructionsTab() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h2 className="text-lg font-bold text-[#0b1220] flex items-center gap-2">
-            <Layers className="text-[#4ABBC3]" size={20} />
+            <Layers className="text-[#2c73ff]" size={20} />
             Baza szablonów i kategorii konstrukcji CAD
           </h2>
           <p className="text-xs text-[#7c8597] mt-0.5">
@@ -396,7 +395,7 @@ export function ConstructionsTab() {
                   {seeding ? (
                     <Loader2 size={14} className="animate-spin" />
                   ) : (
-                    <Sparkles size={14} className="text-[#4ABBC3]" />
+                    <Layers size={14} className="text-[#2c73ff]" />
                   )}
                   <span>Zainicjuj przykładowe konstrukcje</span>
                 </button>
@@ -437,11 +436,11 @@ export function ConstructionsTab() {
               : "bg-slate-100 text-slate-600 hover:bg-slate-200"
           }`}
         >
-          <Layers size={14} className={activeView === "constructions" ? "text-[#4ABBC3]" : "text-slate-400"} />
+          <Layers size={14} className={activeView === "constructions" ? "text-[#2c73ff]" : "text-slate-400"} />
           <span>Szablony konstrukcji</span>
           <span
             className={`px-1.5 py-0.2 rounded-full text-[10px] ${
-              activeView === "constructions" ? "bg-slate-800 text-cyan-300" : "bg-slate-200 text-slate-600"
+              activeView === "constructions" ? "bg-slate-800 text-blue-300" : "bg-slate-200 text-slate-600"
             }`}
           >
             {constructions?.length ?? 0}
@@ -457,11 +456,11 @@ export function ConstructionsTab() {
               : "bg-slate-100 text-slate-600 hover:bg-slate-200"
           }`}
         >
-          <FolderTree size={14} className={activeView === "categories" ? "text-[#4ABBC3]" : "text-slate-400"} />
+          <FolderTree size={14} className={activeView === "categories" ? "text-[#2c73ff]" : "text-slate-400"} />
           <span>Kategorie konstrukcji</span>
           <span
             className={`px-1.5 py-0.2 rounded-full text-[10px] ${
-              activeView === "categories" ? "bg-slate-800 text-cyan-300" : "bg-slate-200 text-slate-600"
+              activeView === "categories" ? "bg-slate-800 text-blue-300" : "bg-slate-200 text-slate-600"
             }`}
           >
             {categories?.length ?? 0}
@@ -483,7 +482,7 @@ export function ConstructionsTab() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Szukaj po nazwie, kodzie, systemie..."
-                className="w-full pl-9 pr-3 py-1.5 text-xs rounded-lg border border-slate-200 bg-slate-50 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition-colors"
+                className="w-full pl-9 pr-3 py-1.5 text-xs rounded-lg border border-slate-200 bg-slate-50 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors"
               />
             </div>
             <div className="text-xs text-slate-500 flex items-center gap-2">
@@ -500,7 +499,7 @@ export function ConstructionsTab() {
           <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs">
             {constructions === undefined ? (
               <div className="py-12 flex justify-center text-slate-400">
-                <Loader2 className="animate-spin text-cyan-600 mr-2" size={20} />
+                <Loader2 className="animate-spin text-blue-600 mr-2" size={20} />
                 <span className="text-xs">Ładowanie szablonów konstrukcji...</span>
               </div>
             ) : constructions.length === 0 ? (
@@ -519,7 +518,7 @@ export function ConstructionsTab() {
                   className="btn primary"
                   style={{ padding: "6px 14px", fontSize: 12 }}
                 >
-                  <Sparkles size={14} />
+                  <Plus size={14} />
                   <span>Zainicjuj przykłady bazowe</span>
                 </button>
               </div>
@@ -613,7 +612,7 @@ export function ConstructionsTab() {
                               <button
                                 type="button"
                                 onClick={() => setPreviewConstruction(c)}
-                                className="group relative w-14 h-9 bg-white rounded border border-slate-200 hover:border-cyan-500 hover:shadow-xs p-0.5 flex-shrink-0 flex items-center justify-center transition-all cursor-pointer"
+                                className="group relative w-14 h-9 bg-white rounded border border-slate-200 hover:border-blue-500 hover:shadow-xs p-0.5 flex-shrink-0 flex items-center justify-center transition-all cursor-pointer"
                                 title="Kliknij, aby otworzyć podgląd konstrukcji CAD"
                               >
                                 <svg
@@ -709,14 +708,14 @@ export function ConstructionsTab() {
                                       {isPergola6Posts && (
                                         <rect x="77" y="12" width="6" height="66" fill="#29323d" stroke="#1e242b" strokeWidth="0.8" />
                                       )}
-                                      <rect x="4" y="4" width="12" height="12" fill="#0f172a" stroke="#4ABBC3" strokeWidth="1.2" />
-                                      <rect x="144" y="4" width="12" height="12" fill="#0f172a" stroke="#4ABBC3" strokeWidth="1.2" />
-                                      <rect x="4" y="74" width="12" height="12" fill="#0f172a" stroke="#4ABBC3" strokeWidth="1.2" />
-                                      <rect x="144" y="74" width="12" height="12" fill="#0f172a" stroke="#4ABBC3" strokeWidth="1.2" />
+                                      <rect x="4" y="4" width="12" height="12" fill="#0f172a" stroke="#2c73ff" strokeWidth="1.2" />
+                                      <rect x="144" y="4" width="12" height="12" fill="#0f172a" stroke="#2c73ff" strokeWidth="1.2" />
+                                      <rect x="4" y="74" width="12" height="12" fill="#0f172a" stroke="#2c73ff" strokeWidth="1.2" />
+                                      <rect x="144" y="74" width="12" height="12" fill="#0f172a" stroke="#2c73ff" strokeWidth="1.2" />
                                       {isPergola6Posts && (
                                         <>
-                                          <rect x="74" y="4" width="12" height="12" fill="#0f172a" stroke="#4ABBC3" strokeWidth="1.2" />
-                                          <rect x="74" y="74" width="12" height="12" fill="#0f172a" stroke="#4ABBC3" strokeWidth="1.2" />
+                                          <rect x="74" y="4" width="12" height="12" fill="#0f172a" stroke="#2c73ff" strokeWidth="1.2" />
+                                          <rect x="74" y="74" width="12" height="12" fill="#0f172a" stroke="#2c73ff" strokeWidth="1.2" />
                                         </>
                                       )}
                                     </g>
@@ -729,8 +728,8 @@ export function ConstructionsTab() {
                                       ))}
                                       <rect x="4" y="4" width="152" height="7" fill="#1e293b" />
                                       <rect x="4" y="77" width="152" height="9" fill="#29323d" />
-                                      <rect x="4" y="74" width="12" height="12" fill="#0f172a" stroke="#4ABBC3" strokeWidth="1.2" />
-                                      <rect x="144" y="74" width="12" height="12" fill="#0f172a" stroke="#4ABBC3" strokeWidth="1.2" />
+                                      <rect x="4" y="74" width="12" height="12" fill="#0f172a" stroke="#2c73ff" strokeWidth="1.2" />
+                                      <rect x="144" y="74" width="12" height="12" fill="#0f172a" stroke="#2c73ff" strokeWidth="1.2" />
                                     </g>
                                   ) : isDoubleDoor ? (
                                     <g>
@@ -751,9 +750,9 @@ export function ConstructionsTab() {
                                       <rect x="52" y="2" width="56" height="86" fill="none" stroke="#dc2626" strokeWidth="1.5" />
                                       <rect x="53.5" y="3.5" width="53" height="83" fill="#29323d" stroke="#1e242b" strokeWidth="1" />
                                       <rect x="58" y="8" width="44" height="74" fill="#ffffff" />
-                                      <line x1="72" y1="38" x2="88" y2="38" stroke="#0e7490" strokeWidth="1.8" />
-                                      <line x1="80" y1="30" x2="80" y2="46" stroke="#0e7490" strokeWidth="1.8" />
-                                      <text x="80" y="66" fill="#0e7490" fontSize="13" fontWeight="800" textAnchor="middle">FIX</text>
+                                      <line x1="72" y1="38" x2="88" y2="38" stroke="#2c73ff" strokeWidth="1.8" />
+                                      <line x1="80" y1="30" x2="80" y2="46" stroke="#2c73ff" strokeWidth="1.8" />
+                                      <text x="80" y="66" fill="#2c73ff" fontSize="13" fontWeight="800" textAnchor="middle">FIX</text>
                                     </g>
                                   ) : (
                                     <>
@@ -788,7 +787,7 @@ export function ConstructionsTab() {
 
                               <div className="min-w-0">
                                 <div className="flex items-center gap-2">
-                                  <span className="font-mono text-[10px] font-bold text-cyan-700 bg-cyan-50 border border-cyan-200 px-1.5 py-0.5 rounded">
+                                  <span className="font-mono text-[10px] font-bold text-blue-700 bg-blue-50 border border-blue-200 px-1.5 py-0.5 rounded">
                                     {c.code}
                                   </span>
                                   <span className="font-bold text-slate-900 text-xs truncate">
@@ -836,7 +835,7 @@ export function ConstructionsTab() {
                           <td className="px-3 py-3 text-[11px] space-y-0.5">
                             <div className="flex items-center gap-1.5 font-mono text-[10px] text-slate-700">
                               <span className="text-slate-400 font-sans">Szklenie:</span>
-                              <span className="text-cyan-700 font-semibold">{c.defaultFillType || "—"}</span>
+                              <span className="text-blue-700 font-semibold">{c.defaultFillType || "—"}</span>
                             </div>
                             <div className="flex items-center gap-1.5 font-mono text-[10px] text-slate-600">
                               <span className="text-slate-400 font-sans">Kolor:</span>
@@ -938,7 +937,7 @@ export function ConstructionsTab() {
                               <button
                                 type="button"
                                 onClick={() => handleOpenEdit(c)}
-                                className="p-1 rounded text-slate-400 hover:text-cyan-700 hover:bg-cyan-50"
+                                className="p-1 rounded text-slate-400 hover:text-blue-700 hover:bg-blue-50"
                                 title="Projektuj / Edytuj w CAD"
                               >
                                 <Edit size={14} />
@@ -978,7 +977,7 @@ export function ConstructionsTab() {
                 value={categorySearchQuery}
                 onChange={(e) => setCategorySearchQuery(e.target.value)}
                 placeholder="Szukaj kategorii po nazwie, kodzie, opisie..."
-                className="w-full pl-9 pr-3 py-1.5 text-xs rounded-lg border border-slate-200 bg-slate-50 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition-colors"
+                className="w-full pl-9 pr-3 py-1.5 text-xs rounded-lg border border-slate-200 bg-slate-50 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors"
               />
             </div>
             <div className="text-xs text-slate-500 flex items-center gap-2">
@@ -995,7 +994,7 @@ export function ConstructionsTab() {
           <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs">
             {categories === undefined ? (
               <div className="py-12 flex justify-center text-slate-400">
-                <Loader2 className="animate-spin text-cyan-600 mr-2" size={20} />
+                <Loader2 className="animate-spin text-blue-600 mr-2" size={20} />
                 <span className="text-xs">Ładowanie kategorii konstrukcji...</span>
               </div>
             ) : categories.length === 0 ? (
@@ -1013,7 +1012,7 @@ export function ConstructionsTab() {
                   className="btn primary"
                   style={{ padding: "6px 14px", fontSize: 12 }}
                 >
-                  <Sparkles size={14} />
+                  <Plus size={14} />
                   <span>Zainicjuj domyślne kategorie</span>
                 </button>
               </div>
@@ -1134,7 +1133,7 @@ export function ConstructionsTab() {
                               <button
                                 type="button"
                                 onClick={() => handleOpenEditCategory(cat)}
-                                className="p-1 rounded text-slate-400 hover:text-cyan-700 hover:bg-cyan-50"
+                                className="p-1 rounded text-slate-400 hover:text-blue-700 hover:bg-blue-50"
                                 title="Edytuj kategorię"
                               >
                                 <Edit size={14} />
@@ -1164,11 +1163,11 @@ export function ConstructionsTab() {
       {/* MODAL: DODAJ / EDYTUJ KATEGORIĘ                                        */}
       {/* ════════════════════════════════════════════════════════════════════════ */}
       {categoryModalOpen && (
-        <div className="fixed inset-0 bg-slate-950/50 backdrop-blur-xs z-50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-xl shadow-2xl max-w-md w-full p-6 border border-slate-200 space-y-4 max-h-[90vh] overflow-y-auto">
+        <div className="fixed inset-0 bg-slate-950/50 z-50 flex items-center justify-center p-4">
+          <div className="bg-white rounded-xl shadow-lg max-w-md w-full p-6 border border-slate-200 space-y-4 max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between">
               <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
-                <FolderTree className="text-cyan-600" size={18} />
+                <FolderTree className="text-blue-600" size={18} />
                 <span>{editingCategoryId ? "Edytuj kategorię konstrukcji" : "Nowa kategoria konstrukcji"}</span>
               </h3>
               <button
@@ -1191,7 +1190,7 @@ export function ConstructionsTab() {
                   value={categoryFormName}
                   onChange={(e) => setCategoryFormName(e.target.value)}
                   placeholder="np. Systemy szklane"
-                  className="w-full p-2 border border-slate-300 rounded-lg focus:outline-none focus:border-cyan-500"
+                  className="w-full p-2 border border-slate-300 rounded-lg focus:outline-none focus:border-blue-500"
                 />
               </div>
 
@@ -1204,7 +1203,7 @@ export function ConstructionsTab() {
                   value={categoryFormCode}
                   onChange={(e) => setCategoryFormCode(e.target.value.toUpperCase())}
                   placeholder="np. SZKLO"
-                  className="w-full p-2 border border-slate-300 rounded-lg font-mono focus:outline-none focus:border-cyan-500 uppercase"
+                  className="w-full p-2 border border-slate-300 rounded-lg font-mono focus:outline-none focus:border-blue-500 uppercase"
                 />
               </div>
 
@@ -1223,7 +1222,7 @@ export function ConstructionsTab() {
                         type="button"
                         onClick={() => setCategoryFormColor(colorKey)}
                         className={`flex items-center gap-1.5 p-1.5 rounded-lg border text-[11px] font-medium transition-all ${style.bg} ${style.text} ${
-                          isSelected ? `${style.border} ring-2 ring-cyan-500/50 shadow-xs font-bold` : "border-slate-200 hover:border-slate-300"
+                          isSelected ? `${style.border} ring-2 ring-blue-500/50 shadow-xs font-bold` : "border-slate-200 hover:border-slate-300"
                         }`}
                       >
                         <span className={`w-2 h-2 rounded-full ${style.dot}`} />
@@ -1243,7 +1242,7 @@ export function ConstructionsTab() {
                   value={categoryFormDescription}
                   onChange={(e) => setCategoryFormDescription(e.target.value)}
                   placeholder="Krótki opis jakie systemy wchodzą w skład tej kategorii"
-                  className="w-full p-2 border border-slate-300 rounded-lg focus:outline-none focus:border-cyan-500 resize-none"
+                  className="w-full p-2 border border-slate-300 rounded-lg focus:outline-none focus:border-blue-500 resize-none"
                 />
               </div>
 
@@ -1253,7 +1252,7 @@ export function ConstructionsTab() {
                     type="checkbox"
                     checked={categoryFormIsActive}
                     onChange={(e) => setCategoryFormIsActive(e.target.checked)}
-                    className="rounded border-slate-300 text-cyan-600 focus:ring-cyan-500 h-4 w-4"
+                    className="rounded border-slate-300 text-blue-600 focus:ring-blue-500 h-4 w-4"
                   />
                   <span className="font-semibold text-slate-700 text-xs">Kategoria aktywna (dostępna w konfiguratorze)</span>
                 </label>
@@ -1286,16 +1285,16 @@ export function ConstructionsTab() {
       {/* ════════════════════════════════════════════════════════════════════════ */}
       {previewConstruction && (
         <div
-          className="fixed inset-0 bg-slate-950/60 backdrop-blur-xs z-50 flex items-center justify-center p-4 animate-in fade-in duration-150"
+          className="fixed inset-0 bg-slate-950/60 z-50 flex items-center justify-center p-4 animate-in fade-in duration-150"
           onClick={(e) => {
             if (e.target === e.currentTarget) setPreviewConstruction(null);
           }}
         >
-          <div className="bg-white rounded-2xl shadow-2xl max-w-6xl w-full border border-slate-200 overflow-hidden flex flex-col h-[88vh] max-h-[88vh]">
+          <div className="bg-white rounded-xl shadow-lg max-w-6xl w-full border border-slate-200 overflow-hidden flex flex-col h-[88vh] max-h-[88vh]">
             {/* Modal Header */}
             <div className="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between bg-slate-50 shrink-0">
               <div className="flex items-center gap-2.5">
-                <span className="font-mono text-xs font-bold text-cyan-700 bg-cyan-100/70 border border-cyan-200 px-2 py-0.5 rounded">
+                <span className="font-mono text-xs font-bold text-blue-700 bg-blue-100/70 border border-blue-200 px-2 py-0.5 rounded">
                   {previewConstruction.code}
                 </span>
                 <div>
@@ -1366,7 +1365,7 @@ export function ConstructionsTab() {
               <div className="h-3 w-px bg-slate-200" />
               <div className="flex items-center gap-1.5">
                 <span className="text-slate-400 text-[11px]">Szklenie:</span>
-                <span className="font-mono font-medium text-cyan-700">
+                <span className="font-mono font-medium text-blue-700">
                   {previewConstruction.defaultFillType || "HART 10"}
                 </span>
               </div>

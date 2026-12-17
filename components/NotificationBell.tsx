@@ -263,12 +263,12 @@ export function NotificationBell() {
                   ? "rgba(124, 58, 237, 0.05)"
                   : isMessage
                     ? "rgba(59, 130, 246, 0.05)"
-                    : "rgba(74, 187, 195, 0.05)";
+                    : "rgba(44, 115, 255, 0.05)";
                 const unreadHoverBg = isTask
                   ? "rgba(124, 58, 237, 0.09)"
                   : isMessage
                     ? "rgba(59, 130, 246, 0.09)"
-                    : "rgba(74, 187, 195, 0.09)";
+                    : "rgba(44, 115, 255, 0.09)";
                 return (
                   <div
                     key={item._id}
@@ -293,7 +293,7 @@ export function NotificationBell() {
                             ? "rgba(124, 58, 237, 0.15)"
                             : isMessage
                               ? "rgba(59, 130, 246, 0.15)"
-                              : "rgba(74, 187, 195, 0.15)"
+                              : "rgba(44, 115, 255, 0.15)"
                           : "var(--panel-3)",
                         color: isUnread
                           ? isTask

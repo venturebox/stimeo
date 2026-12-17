@@ -308,7 +308,7 @@ export function SzablonyTab() {
         <ModalPortal>
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
             <div
-              className="absolute inset-0 bg-slate-950/50 backdrop-blur-sm"
+              className="absolute inset-0 bg-slate-950/50"
               onClick={() => setShowModal(false)}
             />
             <div className="relative w-full max-w-2xl rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl">

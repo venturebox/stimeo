@@ -191,8 +191,8 @@ export function renderCadConstructionSvg(item: CadConstructionItem): string {
         modulesSvg += `
           <rect x="${effModX + 10}" y="${sy + 7}" width="${effModW - 20}" height="${slatH}" rx="4" fill="${sIdx % 2 === 0 ? "#e2e8f0" : "#eef2f6"}" stroke="#64748b" stroke-width="1.5" />
           <line x1="${effModX + 20}" y1="${cy}" x2="${effModX + effModW - 20}" y2="${cy}" stroke="#94a3b8" stroke-width="1" stroke-dasharray="8 6" />
-          <circle cx="${effModX + 18}" cy="${cy}" r="4.5" fill="#0e7490" />
-          <circle cx="${effModX + effModW - 18}" cy="${cy}" r="4.5" fill="#0e7490" />
+          <circle cx="${effModX + 18}" cy="${cy}" r="4.5" fill="#2c73ff" />
+          <circle cx="${effModX + effModW - 18}" cy="${cy}" r="4.5" fill="#2c73ff" />
         `;
       }
     }
@@ -220,7 +220,7 @@ export function renderCadConstructionSvg(item: CadConstructionItem): string {
     const postsSvg = posts
       .map(
         (post) => `
-          <rect x="${post.x}" y="${post.y}" width="${postSize}" height="${postSize}" fill="#0f172a" stroke="#4ABBC3" stroke-width="3" />
+          <rect x="${post.x}" y="${post.y}" width="${postSize}" height="${postSize}" fill="#0f172a" stroke="#2c73ff" stroke-width="3" />
           <line x1="${post.x}" y1="${post.y}" x2="${post.x + postSize}" y2="${post.y + postSize}" stroke="#334155" stroke-width="2" />
           <line x1="${post.x + postSize}" y1="${post.y}" x2="${post.x}" y2="${post.y + postSize}" stroke="#334155" stroke-width="2" />
           ${post.drain ? `<circle cx="${post.x + postSize / 2}" cy="${post.y + postSize / 2}" r="${Math.round(postSize * 0.22)}" fill="#0284c7" stroke="#bae6fd" stroke-width="2" />` : ""}
@@ -273,7 +273,7 @@ export function renderCadConstructionSvg(item: CadConstructionItem): string {
       fieldsSvg += `
         <rect x="${fx + 4}" y="${innerY + 4}" width="${Math.max(10, fw - 8)}" height="${Math.max(10, innerH - 8)}" fill="${isGlassRoof ? "#ffffff" : "#f1f5f9"}" stroke="${isGlassRoof ? "#38bdf8" : "#94a3b8"}" stroke-width="1.5" />
         ${detailSvg}
-        <line x1="${cx}" y1="${cy - Math.min(180, innerH * 0.14)}" x2="${cx}" y2="${cy + Math.min(180, innerH * 0.14)}" stroke="#0e7490" stroke-width="2.5" marker-end="url(#cadArrowEnd)" stroke-opacity="0.55" />
+        <line x1="${cx}" y1="${cy - Math.min(180, innerH * 0.14)}" x2="${cx}" y2="${cy + Math.min(180, innerH * 0.14)}" stroke="#2c73ff" stroke-width="2.5" marker-end="url(#cadArrowEnd)" stroke-opacity="0.55" />
       `;
     }
 
@@ -289,7 +289,7 @@ export function renderCadConstructionSvg(item: CadConstructionItem): string {
         const px = originX + Math.round((width - postSize) * ratio);
         const py = originY + height - postSize;
         return `
-          <rect x="${px}" y="${py}" width="${postSize}" height="${postSize}" fill="#0f172a" stroke="#4ABBC3" stroke-width="3" />
+          <rect x="${px}" y="${py}" width="${postSize}" height="${postSize}" fill="#0f172a" stroke="#2c73ff" stroke-width="3" />
           ${idx === 0 ? `<circle cx="${px + postSize / 2}" cy="${py + postSize / 2}" r="${Math.round(postSize * 0.22)}" fill="#0284c7" stroke="#bae6fd" stroke-width="2" />` : ""}
           <text x="${px + postSize / 2}" y="${py + postSize / 2 + 8}" fill="#ffffff" font-size="26" font-weight="900" text-anchor="middle">S${idx + 1}</text>
         `;
@@ -337,9 +337,9 @@ export function renderCadConstructionSvg(item: CadConstructionItem): string {
       const crossArm = Math.min(segW, openingH) * 0.12;
       const fixSymbolSvg = isFixedWindow
         ? `
-          <line x1="${centerX - crossArm}" y1="${centerY - 46}" x2="${centerX + crossArm}" y2="${centerY - 46}" stroke="#0e7490" stroke-width="2.5" stroke-opacity="0.7" />
-          <line x1="${centerX}" y1="${centerY - 46 - crossArm}" x2="${centerX}" y2="${centerY - 46 + crossArm}" stroke="#0e7490" stroke-width="2.5" stroke-opacity="0.7" />
-          <text x="${centerX}" y="${centerY + 62}" fill="#0e7490" font-size="${Math.min(34, Math.max(20, Math.round(segW * 0.08)))}" font-weight="800" text-anchor="middle" letter-spacing="2px">FIX</text>
+          <line x1="${centerX - crossArm}" y1="${centerY - 46}" x2="${centerX + crossArm}" y2="${centerY - 46}" stroke="#2c73ff" stroke-width="2.5" stroke-opacity="0.7" />
+          <line x1="${centerX}" y1="${centerY - 46 - crossArm}" x2="${centerX}" y2="${centerY - 46 + crossArm}" stroke="#2c73ff" stroke-width="2.5" stroke-opacity="0.7" />
+          <text x="${centerX}" y="${centerY + 62}" fill="#2c73ff" font-size="${Math.min(34, Math.max(20, Math.round(segW * 0.08)))}" font-weight="800" text-anchor="middle" letter-spacing="2px">FIX</text>
         `
         : "";
 
@@ -450,8 +450,8 @@ export function renderCadConstructionSvg(item: CadConstructionItem): string {
   // Tytuł i metryka w lewym górnym rogu
   const headerSvg = `
     <g transform="translate(${originX}, ${Math.max(30, originY - 120)})">
-      <rect x="-10" y="-22" width="${Math.min(width, 700)}" height="44" rx="6" fill="#0e7490" fill-opacity="0.08" stroke="#a5f3fc" stroke-width="1" />
-      <text x="10" y="8" fill="#0e7490" font-size="24" font-weight="900" font-family="monospace">POZ. #${item.positionIndex || 1}: ${(item.name || "Konstrukcja").toUpperCase()}</text>
+      <rect x="-10" y="-22" width="${Math.min(width, 700)}" height="44" rx="6" fill="#2c73ff" fill-opacity="0.08" stroke="#a5f3fc" stroke-width="1" />
+      <text x="10" y="8" fill="#2c73ff" font-size="24" font-weight="900" font-family="monospace">POZ. #${item.positionIndex || 1}: ${(item.name || "Konstrukcja").toUpperCase()}</text>
     </g>
   `;
 

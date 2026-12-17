@@ -19,7 +19,6 @@ import {
   Phone,
   Mail,
   ChevronRight,
-  Sparkles,
 } from "lucide-react";
 
 interface NewOpportunityFormProps {
@@ -544,7 +543,7 @@ export default function NewOpportunityForm({
                       <div className="space-y-1.5 pt-1">
                         <div className="flex items-center justify-between text-[11px] font-semibold text-slate-600 px-0.5">
                           <span className="flex items-center gap-1.5 text-slate-700">
-                            <Sparkles className="w-3.5 h-3.5 text-amber-500" />
+                            <span className="inline-block w-1.5 h-1.5 rounded-full bg-slate-400" />
                             Najczęściej wybierani
                           </span>
                           <span className="text-[10px] text-slate-400 font-normal">Szybki wybór</span>

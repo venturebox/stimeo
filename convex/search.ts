@@ -278,7 +278,7 @@ export const querySearch = query({
 
           const tags: string[] = [];
           if (c.nip) tags.push(`NIP: ${c.nip}`);
-          if (c.email) tags.push(`📧 ${c.email}`);
+          if (c.email) tags.push(c.email);
           if (c.source) tags.push(`Źródło: ${c.source}`);
           if (c._creationTime) tags.push(`Dodano: ${new Date(c._creationTime).toLocaleDateString("pl-PL")}`);
 
@@ -287,7 +287,7 @@ export const querySearch = query({
             type: "klienci",
             title: clientName || c.companyName || "Brak nazwy",
             subtitle: subtitleParts.join(" • "),
-            details: c.phone ? `📞 ${c.phone}` : undefined,
+            details: c.phone || undefined,
             tags,
             status: c.status ? {
               label: formatStatus(c.status),
@@ -399,9 +399,9 @@ export const querySearch = query({
             id: o._id,
             type: "szanse",
             title: clientName || "Szansa sprzedaży",
-            subtitle: (o.email ? `📧 ${o.email}` : "") + (addr ? ` • ${addr}` : ""),
+            subtitle: (o.email ? o.email : "") + (addr ? ` • ${addr}` : ""),
             customText: o.customText || undefined,
-            details: o.phone ? `📞 ${o.phone}` : undefined,
+            details: o.phone || undefined,
             tags,
             status: o.archived ? {
               label: "Archiwum",

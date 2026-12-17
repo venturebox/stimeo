@@ -85,7 +85,7 @@ function clearRecentSearches() {
 export function GlobalSearchCommand({ isOpen, onClose }: GlobalSearchCommandProps) {
   const router = useRouter();
   const [query, setQuery] = useState("");
-  const [activeTab, setActiveTab] = useState<"all" | "klienci" | "zlecenia" | "szanse" | "zadania" | "reklamacje">("all");
+  const [activeTab, setActiveTab] = useState<"all" | "klienci" | "zlecenia" | "szanse" | "zadania">("all");
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [recentItems, setRecentItems] = useState<RecentSearch[]>([]);
   const [favoriteItems, setFavoriteItems] = useState<RecentSearch[]>([]);
@@ -100,7 +100,7 @@ export function GlobalSearchCommand({ isOpen, onClose }: GlobalSearchCommandProp
   }, [query]);
 
   // Determine query types arg
-  const typesArg = activeTab === "all" ? ["klienci", "zlecenia", "szanse", "zadania", "reklamacje"] : [activeTab];
+  const typesArg = activeTab === "all" ? ["klienci", "zlecenia", "szanse", "zadania"] : [activeTab];
 
   // Convex Query
   const searchResults = useQuery(
@@ -150,7 +150,6 @@ export function GlobalSearchCommand({ isOpen, onClose }: GlobalSearchCommandProp
           if (prev === "klienci") return "zlecenia";
           if (prev === "zlecenia") return "szanse";
           if (prev === "szanse") return "zadania";
-          if (prev === "zadania") return "reklamacje";
           return "all";
         });
         return;
@@ -287,17 +286,10 @@ export function GlobalSearchCommand({ isOpen, onClose }: GlobalSearchCommandProp
             >
               Zadania
             </button>
-            <button
-              type="button"
-              className={`search-tab-btn ${activeTab === "reklamacje" ? "active" : ""}`}
-              onClick={() => setActiveTab("reklamacje")}
-            >
-              Reklamacje
-            </button>
           </div>
 
           <div className="search-quick-hint">
-            Użyj <code>k:</code> <code>z:</code> <code>s:</code> <code>zad:</code> <code>r:</code>
+            Użyj <code>k:</code> <code>z:</code> <code>s:</code> <code>zad:</code>
           </div>
         </div>
 

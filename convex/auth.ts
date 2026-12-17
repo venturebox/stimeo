@@ -72,16 +72,6 @@ const basePassword = Password<DataModel>({
   },
 });
 
-const passwordWithRecaptcha: typeof basePassword = {
-  ...basePassword,
-  authorize: async (params, ctx) => {
-    if (params.flow === "signIn") {
-      await verifyRecaptchaToken(params.recaptchaToken);
-    }
-    return basePassword.authorize(params, ctx);
-  },
-};
-
 export const { auth, signIn, signOut, store, isAuthenticated } = convexAuth({
-  providers: [passwordWithRecaptcha],
+  providers: [basePassword],
 });

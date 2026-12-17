@@ -143,8 +143,8 @@ export default function OfferPriceListsPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <div className="p-2 bg-[rgba(74,187,195,0.12)] text-[#0e7490] rounded-lg border border-[rgba(74,187,195,0.3)]">
-            <TableProperties size={22} className="text-[#4ABBC3]" />
+          <div className="p-2 bg-[rgba(44, 115, 255,0.12)] text-[#2c73ff] rounded-lg border border-[rgba(44, 115, 255,0.3)]">
+            <TableProperties size={22} className="text-[#2c73ff]" />
           </div>
           <div>
             <h1 className="text-2xl font-bold text-[#0b1220]">
@@ -170,7 +170,7 @@ export default function OfferPriceListsPage() {
       <div className="panel p-4 space-y-3 border border-[#d4dae3]">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <Percent size={15} className="text-[#0e7490]" />
+            <Percent size={15} className="text-[#2c73ff]" />
             <h2 className="text-sm font-bold text-[#0b1220]">
               Konfiguracja narzutu na materiał
             </h2>
@@ -210,7 +210,7 @@ export default function OfferPriceListsPage() {
                   setGlassDraft(e.target.value);
                   setSaveError(null);
                 }}
-                className="w-28 px-2.5 py-1.5 text-sm font-semibold text-[#0b1220] bg-[#f8fafc] border border-[#cbd5e1] rounded-md focus:outline-none focus:border-[#4ABBC3] focus:bg-white disabled:opacity-60 tabular-nums"
+                className="w-28 px-2.5 py-1.5 text-sm font-semibold text-[#0b1220] bg-[#f8fafc] border border-[#cbd5e1] rounded-md focus:outline-none focus:border-[#2c73ff] focus:bg-white disabled:opacity-60 tabular-nums"
               />
               <span className="text-xs text-[#64748b] tabular-nums">
                 % (mnożnik ×{effectiveGlassMultiplier.toFixed(2)})
@@ -234,7 +234,7 @@ export default function OfferPriceListsPage() {
                   setRoofDraft(e.target.value);
                   setSaveError(null);
                 }}
-                className="w-28 px-2.5 py-1.5 text-sm font-semibold text-[#0b1220] bg-[#f8fafc] border border-[#cbd5e1] rounded-md focus:outline-none focus:border-[#4ABBC3] focus:bg-white disabled:opacity-60 tabular-nums"
+                className="w-28 px-2.5 py-1.5 text-sm font-semibold text-[#0b1220] bg-[#f8fafc] border border-[#cbd5e1] rounded-md focus:outline-none focus:border-[#2c73ff] focus:bg-white disabled:opacity-60 tabular-nums"
               />
               <span className="text-xs text-[#64748b] tabular-nums">
                 % (mnożnik ×{effectiveRoofMultiplier.toFixed(2)})
@@ -294,7 +294,7 @@ export default function OfferPriceListsPage() {
         )}
 
         <div className="flex items-start gap-2 pt-1 border-t border-[#eef2f6]">
-          <Info size={14} className="text-[#0e7490] shrink-0 mt-0.5" />
+          <Info size={14} className="text-[#2c73ff] shrink-0 mt-0.5" />
           <p className="text-[11px] text-[#64748b] leading-relaxed">
             Zmiana narzutu obowiązuje dla nowo dodawanych pozycji i przeliczeń wymiarów. Istniejące zapisane
             oferty oraz ręcznie nadpisane ceny materiału i montażu w konfiguratorze CAD pozostają bez zmian.
@@ -309,7 +309,7 @@ export default function OfferPriceListsPage() {
           onClick={() => setActiveTab("zabudowa")}
           className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
             activeTab === "zabudowa"
-              ? "bg-[#0e7490] text-white shadow-xs"
+              ? "bg-[#2c73ff] text-white shadow-xs"
               : "bg-white text-[#475569] border border-[#d4dae3] hover:bg-[#f8fafc]"
           }`}
         >
@@ -322,7 +322,7 @@ export default function OfferPriceListsPage() {
           onClick={() => setActiveTab("zadaszenia")}
           className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
             activeTab === "zadaszenia"
-              ? "bg-[#0e7490] text-white shadow-xs"
+              ? "bg-[#2c73ff] text-white shadow-xs"
               : "bg-white text-[#475569] border border-[#d4dae3] hover:bg-[#f8fafc]"
           }`}
         >
@@ -344,7 +344,7 @@ export default function OfferPriceListsPage() {
                   Źródło: arkusz „OFERTOWANIE ŚCIANKI / WYLICZENIE SZKŁO” (kwoty netto)
                 </p>
               </div>
-              <span className="text-[11px] font-medium text-[#0e7490] bg-[rgba(74,187,195,0.12)] px-2.5 py-1 rounded-full">
+              <span className="text-[11px] font-medium text-[#2c73ff] bg-[rgba(44, 115, 255,0.12)] px-2.5 py-1 rounded-full">
                 Narzut materiału: +{effectiveGlassPercent}%
               </span>
             </div>
@@ -429,7 +429,7 @@ export default function OfferPriceListsPage() {
                   Montaż trójkątów: 200 zł/mb koszt ekipy · 250 zł/mb cena dla klienta (od rzeczywistej szerokości B)
                 </p>
               </div>
-              <span className="text-[11px] font-medium text-[#0e7490] bg-[rgba(74,187,195,0.12)] px-2.5 py-1 rounded-full">
+              <span className="text-[11px] font-medium text-[#2c73ff] bg-[rgba(44, 115, 255,0.12)] px-2.5 py-1 rounded-full">
                 9 progów szerokości · narzut +{effectiveGlassPercent}%
               </span>
             </div>
@@ -489,7 +489,7 @@ export default function OfferPriceListsPage() {
                     onClick={() => setRoofCover("polycarbonate")}
                     className={`px-2.5 py-1 rounded font-medium cursor-pointer transition-colors ${
                       roofCover === "polycarbonate"
-                        ? "bg-[#0e7490] text-white"
+                        ? "bg-[#2c73ff] text-white"
                         : "text-[#475569] hover:text-[#0b1220]"
                     }`}
                   >
@@ -500,7 +500,7 @@ export default function OfferPriceListsPage() {
                     onClick={() => setRoofCover("glass")}
                     className={`px-2.5 py-1 rounded font-medium cursor-pointer transition-colors ${
                       roofCover === "glass"
-                        ? "bg-[#0e7490] text-white"
+                        ? "bg-[#2c73ff] text-white"
                         : "text-[#475569] hover:text-[#0b1220]"
                     }`}
                   >

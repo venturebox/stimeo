@@ -149,7 +149,7 @@ export function UserMenu({ compact = false }: { compact?: boolean }) {
               : (me?.login ?? "Konto")
         }
         className="relative flex size-8 items-center justify-center rounded-full text-[12px] font-semibold text-white cursor-pointer"
-        style={{ background: me?.color ?? "var(--accent, #50253F)" }}
+        style={{ background: me?.color ?? "var(--accent, #2c73ff)" }}
       >
         {initials}
         {showDriveAlertDot && (
@@ -205,7 +205,7 @@ export function UserMenu({ compact = false }: { compact?: boolean }) {
               <div className="px-3 pb-3">
                 <input
                   type="color"
-                  defaultValue={me?.color ?? "#50253F"}
+                  defaultValue={me?.color ?? "#2c73ff"}
                   onChange={(e) => {
                     void setColor({ color: e.target.value });
                   }}
@@ -322,7 +322,7 @@ export function UserMenu({ compact = false }: { compact?: boolean }) {
                   <button
                     type="button"
                     onClick={handleDriveOAuth}
-                    className="inline-flex w-full items-center justify-center gap-1.5 rounded bg-[#0e7490] px-2.5 py-1.5 text-[11.5px] font-semibold text-white hover:bg-[#0c637a] transition-colors cursor-pointer"
+                    className="inline-flex w-full items-center justify-center gap-1.5 rounded bg-[#2c73ff] px-2.5 py-1.5 text-[11.5px] font-semibold text-white hover:bg-[#0c637a] transition-colors cursor-pointer"
                   >
                     <KeyRound size={12} />
                     <span>
